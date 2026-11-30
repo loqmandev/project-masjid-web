@@ -5,10 +5,11 @@ import type {
   PublicProgramDetail,
 } from './masjid-types'
 import { isProvenFacility, publicFacilityDetails } from './masjid-facilities'
-import { SITE } from './site'
+import { SITE, absoluteUrl } from './site'
 import { directionsUrl, localISO, placeParts } from './masjid-format'
 import { trustedImage } from './masjid-seo'
 import { confirmedGalleryUrls } from './masjid-gallery'
+import { hubVenue, venueHubLabel } from './venue-rooms'
 
 export function countryAddress(state: string) {
   const malaysianStates = new Set([
@@ -170,5 +171,25 @@ export function venueJsonLd(p: PublicVenuePage) {
       name: x.name,
       url: `${SITE.url}/masjid/${x.slug}`,
     })),
+  }
+}
+
+/** BreadcrumbList for a room page inside a multi-place venue hub; null otherwise. */
+export function venueBreadcrumbJsonLd(page: PublicMasjidPage): object | null {
+  const venue = hubVenue(page)
+  if (!venue) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Jejak Masjid', item: absoluteUrl('/') },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: venueHubLabel(venue.name),
+        item: `${SITE.url}/surau/${venue.slug}`,
+      },
+      { '@type': 'ListItem', position: 3, name: page.masjid.name },
+    ],
   }
 }

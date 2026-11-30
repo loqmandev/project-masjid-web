@@ -13,6 +13,8 @@ import { Address, AppCard, MapLinks, PlaceCard, StickyBar } from './PlaceCards'
 import PrayerTimes from './PrayerTimes'
 import Reviews from './Reviews'
 import { RoomsBlock } from './RoomsBlock'
+import { VenueBreadcrumb } from './VenueBreadcrumb'
+import { hubVenue } from '@/lib/venue-rooms'
 
 /**
  * The public masjid page, sketch 108 variant A "Place card". Two columns from lg
@@ -41,6 +43,7 @@ export default function MasjidPlacePage({
   const place = placeParts(m.districtName, m.stateName)
   const venue = venueLabel(m.type, m.name)
   const address = titleCaseAddress(m.address)
+  const hub = hubVenue(page)
   const hasPhotos = photos.length > 0
   // Only a key that yields a valid embed URL for this masjid counts as a map.
   const key = mapKey && googleMapEmbedUrl(mapKey, m.lat, m.lng) ? mapKey : null
@@ -49,10 +52,14 @@ export default function MasjidPlacePage({
       <Header />
       <main>
         <Container>
-          <p className="m-0 pt-3.5 text-[0.8rem] text-muted-foreground">
-            {venue}
-            {place.line ? ` · ${place.line}` : ''}
-          </p>
+          {hub ? (
+            <VenueBreadcrumb venue={hub} name={m.name} />
+          ) : (
+            <p className="m-0 pt-3.5 text-[0.8rem] text-muted-foreground">
+              {venue}
+              {place.line ? ` · ${place.line}` : ''}
+            </p>
+          )}
 
           {hasPhotos ? (
             <Gallery photos={photos} name={m.name} />

@@ -9,7 +9,7 @@ import { Route as program } from '@/routes/masjid.$slug_.p.$programId'
 import { Route as venueRoute } from '@/routes/surau.$slug'
 import { Route as venueSitemapRoute } from '@/routes/sitemaps.venues'
 import { Route as root } from '@/routes/__root'
-import { page, program as programFixture, venuePage } from './masjid-fixture'
+import { page, program as programFixture, venue, venuePage } from './masjid-fixture'
 import { SITE, absoluteUrl } from './site'
 
 // Merge the actual root and page heads by name/property, as TanStack does.
@@ -86,4 +86,21 @@ it('venue sitemap route serves GET and HEAD', () => {
   const h = venueSitemapRoute.options.server?.handlers as Record<string, unknown>
   expect(typeof h.GET).toBe('function')
   expect(typeof h.HEAD).toBe('function')
+})
+
+it('masjid route emits a second ld+json script (BreadcrumbList) only in a multi-place hub', () => {
+  const head = masjid.options.head as (ctx: { loaderData: unknown }) => { scripts: { type: string; children: string }[] }
+  const scripts = (p: unknown) => head({ loaderData: { page: p, prayers: null, ajk: false, facilityCatalogue: [] } }).scripts
+  const inScope = scripts({ ...page, venue })
+  expect(inScope).toHaveLength(2)
+  expect(inScope.every((x) => x.type === 'application/ld+json')).toBe(true)
+  expect(JSON.parse(inScope[0].children)['@type']).toBe('Mosque')
+  expect(JSON.parse(inScope[1].children)['@type']).toBe('BreadcrumbList')
+  expect(scripts(page)).toHaveLength(1)
+  expect(scripts({ ...page, venue: { ...venue, placeCount: 1 } })).toHaveLength(1)
+})
+
+it('masjid route head without loader data still returns an empty meta list', () => {
+  const head = masjid.options.head as (ctx: { loaderData: unknown }) => unknown
+  expect(head({ loaderData: undefined })).toEqual({ meta: [] })
 })

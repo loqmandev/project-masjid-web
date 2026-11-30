@@ -10,6 +10,7 @@ import {
   MissingProgram,
   VenuePage,
 } from '@/components/MasjidPages'
+import { venueBreadcrumbJsonLd, jsonLdScript } from './jsonld'
 import { page, program, allRoom, menRoom, womenRoom, unverifiedRoom, venue, venuePage } from './masjid-fixture'
 import type { PublicMasjidPage, PublicMasjidPost } from './masjid-types'
 const render = (p: PublicMasjidPage = page, ajk = true) =>
@@ -314,4 +315,37 @@ it('venue page cards render way-finding photos', () => {
   expect(html).toContain('w1.jpg')
   expect(html).toContain('Way to the surau, photo 1 of 3')
   expect(html).toContain('Confirmed by visitors Oct 2026')
+})
+
+it('room page in a multi-place hub shows a breadcrumb to the hub, with or without rooms', () => {
+  for (const rooms of [undefined, [], [allRoom]]) {
+    const html = render({ ...page, venue, rooms })
+    expect(html.match(/<nav aria-label="Breadcrumb"/g)).toHaveLength(1)
+    expect(html).toMatch(/<a class="[^"]*" href="\/surau\/mall-fixture">Surau di Mall Fixture<\/a>/)
+    expect(html).toMatch(/<a class="[^"]*" href="\/">Jejak Masjid<\/a>/)
+    expect(html).toContain(`aria-current="page"`)
+  }
+})
+it('no breadcrumb out of scope; the type and district line stays', () => {
+  for (const p of [page, { ...page, venue: null }, { ...page, venue: { ...venue, placeCount: 1 } }]) {
+    const html = render(p)
+    expect(html).not.toContain('aria-label="Breadcrumb"')
+    expect(html).toMatch(/<p class="m-0 pt-3\.5 text-\[0\.8rem\] text-muted-foreground">/)
+  }
+})
+
+it('breadcrumb labels match the JSON-LD names; a hostile venue name is escaped in both', () => {
+  const hostile = '</script><script>alert(1)</script> & Co'
+  const p = { ...page, venue: { ...venue, name: hostile }, masjid: { ...page.masjid, name: 'Surau <b>X</b> & Y' } }
+  const html = render(p)
+  const nav = /<nav aria-label="Breadcrumb".*?<\/nav>/s.exec(html)![0]
+  const visible = [...nav.matchAll(/<li[^>]*>(.*?)<\/li>/gs)].map((m) =>
+    m[1].replace(/<span aria-hidden="true"[^>]*>.*?<\/span>/gs, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'"),
+  )
+  const ld = venueBreadcrumbJsonLd(p) as { itemListElement: { name: string }[] }
+  expect(visible).toEqual(ld.itemListElement.map((i) => i.name))
+  expect(nav).not.toContain('</script><script>')
+  expect(nav).not.toContain('<b>X</b>')
+  expect(nav).toContain('&lt;/script&gt;')
+  expect(jsonLdScript(ld)).not.toMatch(/[<>&]/)
 })
