@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { jsonLdScript, mosqueJsonLd, eventJsonLd, venueJsonLd } from './jsonld'
+import { jsonLdScript, mosqueJsonLd, eventJsonLd, venueJsonLd, venueBreadcrumbJsonLd } from './jsonld'
 import { facilityCatalogue, publicFacilities, page, program, venue, venuePage, unverifiedRoom, allRoom } from './masjid-fixture'
 import type { PublicFacility } from './masjid-types'
 it('omits addressLocality when the cleaned district equals the region', () => {
@@ -161,4 +161,21 @@ it('JSON-LD image never contains an unconfirmed photo; only unconfirmed means no
   expect(mosqueJsonLd({ ...page, photos }).image).toEqual(['https://bucket.jejakmasjid.my/c1.jpg', 'https://bucket.jejakmasjid.my/c2.jpg'])
   expect(JSON.stringify(mosqueJsonLd({ ...page, photos }))).not.toContain('/u')
   expect(mosqueJsonLd({ ...page, photos: [photos[0], photos[2]] })).not.toHaveProperty('image')
+})
+
+it('venueBreadcrumbJsonLd: three items in a multi-place hub, escaped; null otherwise', () => {
+  const inScope = { ...page, venue, masjid: { ...page.masjid, name: 'Surau <A> & B' } }
+  const b = venueBreadcrumbJsonLd(inScope) as { itemListElement: Record<string, unknown>[] }
+  expect(b).toMatchObject({ '@context': 'https://schema.org', '@type': 'BreadcrumbList' })
+  expect(b.itemListElement).toEqual([
+    { '@type': 'ListItem', position: 1, name: 'Jejak Masjid', item: 'https://jejakmasjid.my/' },
+    { '@type': 'ListItem', position: 2, name: 'Surau di Mall Fixture', item: 'https://jejakmasjid.my/surau/mall-fixture' },
+    { '@type': 'ListItem', position: 3, name: 'Surau <A> & B' },
+  ])
+  const script = jsonLdScript(b)
+  expect(script).not.toMatch(/[<>&]/)
+  expect(JSON.parse(script)).toEqual(b)
+  expect(venueBreadcrumbJsonLd({ ...page, venue: null })).toBeNull()
+  expect(venueBreadcrumbJsonLd({ ...page })).toBeNull()
+  expect(venueBreadcrumbJsonLd({ ...page, venue: { ...venue, placeCount: 1 } })).toBeNull()
 })

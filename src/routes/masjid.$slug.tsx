@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { loadMasjid } from '@/lib/masjid-server'
 import { masjidSeo } from '@/lib/masjid-seo'
-import { jsonLdScript, mosqueJsonLd } from '@/lib/jsonld'
+import { jsonLdScript, mosqueJsonLd, venueBreadcrumbJsonLd } from '@/lib/jsonld'
 import {
   MasjidPage,
   MissingMasjid,
@@ -10,24 +10,28 @@ import {
 export const Route = createFileRoute('/masjid/$slug')({
   loader: ({ params }) => loadMasjid({ data: { slug: params.slug } }),
   headers: () => ({ 'Cache-Control': 'no-store' }),
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          ...masjidSeo(loaderData.page, loaderData.ajk),
-          scripts: [
-            {
-              type: 'application/ld+json',
-              children: jsonLdScript(
-                mosqueJsonLd(
-                  loaderData.page,
-                  loaderData.ajk,
-                  loaderData.facilityCatalogue,
-                ),
-              ),
-            },
-          ],
-        }
-      : { meta: [] },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [] }
+    const breadcrumb = venueBreadcrumbJsonLd(loaderData.page)
+    return {
+      ...masjidSeo(loaderData.page, loaderData.ajk),
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: jsonLdScript(
+            mosqueJsonLd(
+              loaderData.page,
+              loaderData.ajk,
+              loaderData.facilityCatalogue,
+            ),
+          ),
+        },
+        ...(breadcrumb
+          ? [{ type: 'application/ld+json', children: jsonLdScript(breadcrumb) }]
+          : []),
+      ],
+    }
+  },
   component: Page,
   notFoundComponent: MissingMasjid,
   errorComponent: RestingPage,
