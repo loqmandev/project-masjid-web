@@ -376,3 +376,10 @@ export function venueDescription(name: string, placeCount: number, floors: strin
   }
   return `Tempat solat di ${name}: aras, tempat wudhu dan arah ke surau di Jejak Masjid.`
 }
+
+/** Hub page label, shared by the venue title and the room-page breadcrumb so they cannot drift. */
+export const venueHubLabel = (name: string) => `Surau di ${name}`
+
+/** The venue summary when a room page sits in a hub of two or more places, else null. */
+export const hubVenue = (page: { venue?: VenueSummary | null }): VenueSummary | null =>
+  page.venue && page.venue.placeCount > 1 ? page.venue : null

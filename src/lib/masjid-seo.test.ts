@@ -1,4 +1,5 @@
 import { it, expect } from 'vitest'
+import { venueHubLabel } from './venue-rooms'
 import { holdsJumaat, masjidSeo, programSeo, searchName, trustedImage, venueSeo } from './masjid-seo'
 import { page, program, allRoom, menRoom, womenRoom, unverifiedRoom, venuePage } from './masjid-fixture'
 it('does not repeat equal district/state in the title or description', () => {
@@ -227,4 +228,8 @@ it('search titles keep RnR and R&R as people type them', () => {
   expect(searchName('Surau Ar-Rahman')).toBe('Surau Ar-Rahman')
   const s = masjidSeo({ ...page, masjid: { ...page.masjid, name: 'Surau Rnr Dengkil Arah Utara', districtName: 'Sepang', stateName: 'Selangor' } })
   expect(title(s)).toBe('Surau RnR Dengkil Arah Utara · Sepang | Jejak Masjid')
+})
+
+it('venue title starts with the shared hub label', () => {
+  expect(title(venueSeo(venuePage)).startsWith(venueHubLabel(venuePage.venue.name))).toBe(true)
 })

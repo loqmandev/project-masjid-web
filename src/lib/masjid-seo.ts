@@ -1,7 +1,7 @@
 import type { PublicMasjidPage, PublicProgramDetail } from './masjid-types'
 import { seo } from './seo'
 import { placeParts } from './masjid-format'
-import { roomDescription, roomTitle, venueDescription, verifiedRooms } from './venue-rooms'
+import { roomDescription, roomTitle, venueDescription, venueHubLabel, verifiedRooms } from './venue-rooms'
 import type { PublicVenuePage } from './masjid-types'
 import { countryAddress } from './jsonld'
 export function trustedImage(url: string | null | undefined, program = false) {
@@ -129,9 +129,9 @@ export function venueSeo(p: PublicVenuePage) {
   return seo({
     // Drop the district when the title would pass 60 characters; the venue name stays whole.
     title:
-      short && `Surau di ${v.name} · ${short}`.length <= 60
-        ? `Surau di ${v.name} · ${short}`
-        : `Surau di ${v.name}`,
+      short && `${venueHubLabel(v.name)} · ${short}`.length <= 60
+        ? `${venueHubLabel(v.name)} · ${short}`
+        : venueHubLabel(v.name),
     description: venueDescription(v.name, p.places.length, floors),
     // A venue with one prayer space repeats its place page, and the two split the same
     // searches ("surau mitsui outlet"). Point the canonical at the place page instead.
