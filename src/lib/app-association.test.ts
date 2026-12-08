@@ -52,13 +52,13 @@ describe('parseAndroidFingerprints', () => {
 })
 
 describe('buildAppleAppSiteAssociation', () => {
-  it('claims only the invite path for the app', () => {
+  it('claims only the invite and JM Wishlist paths for the app', () => {
     expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID })).toEqual({
       applinks: {
         details: [
           {
             appIDs: ['ABCDE12345.my.lonasoft.jejakmasjidmobile'],
-            components: [{ '/': '/prayer-circles/invite/*' }],
+            components: [{ '/': '/prayer-circles/invite/*' }, { '/': '/wishlist/*' }],
           },
         ],
       },

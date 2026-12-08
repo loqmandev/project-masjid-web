@@ -2,7 +2,7 @@ import { APP_BUNDLE_ID } from './app'
 
 /**
  * iOS Universal Links (apple-app-site-association) and Android App Links
- * (assetlinks.json) for the Prayer Circle invite path.
+ * (assetlinks.json) for the Prayer Circle invite and JM Wishlist paths.
  *
  * Fail closed: each builder returns `null` when its Worker var is missing or
  * malformed, and the route answers 404. A document with a placeholder or wrong
@@ -10,8 +10,15 @@ import { APP_BUNDLE_ID } from './app'
  * better to publish nothing at all.
  */
 
-/** The only path the app claims. Everything else on the site stays on the web. */
+/** Prayer Circle invites. */
 export const INVITE_PATH_PATTERN = '/prayer-circles/invite/*'
+/**
+ * JM Wishlist share/import pages (JM-008). The app handles them from the first store build after 2.6.3 (native
+ * associated-domains / intent-filter paths). Until then the pages use the custom-scheme fallback.
+ */
+export const WISHLIST_PATH_PATTERN = '/wishlist/*'
+/** The only paths the app claims. Everything else on the site stays on the web. */
+export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN] as const
 
 const TEAM_ID = /^[A-Z0-9]{10}$/
 const SHA256_FINGERPRINT = /^[0-9A-F]{2}(?::[0-9A-F]{2}){31}$/
@@ -51,7 +58,7 @@ export function buildAppleAppSiteAssociation(env: AssociationEnv) {
       details: [
         {
           appIDs: [`${teamId}.${APP_BUNDLE_ID}`],
-          components: [{ '/': INVITE_PATH_PATTERN }],
+          components: APP_PATH_PATTERNS.map((path) => ({ '/': path })),
         },
       ],
     },

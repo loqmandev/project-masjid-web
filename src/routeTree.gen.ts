@@ -20,12 +20,15 @@ import { Route as DownloadRouteImport } from './routes/download'
 import { Route as BetaIosRouteImport } from './routes/beta-ios'
 import { Route as BetaAndroidRouteImport } from './routes/beta-android'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WishlistCodeRouteImport } from './routes/wishlist.$code'
 import { Route as SurauSlugRouteImport } from './routes/surau.$slug'
 import { Route as SitemapsVenuesRouteImport } from './routes/sitemaps.venues'
 import { Route as MasjidSlugRouteImport } from './routes/masjid.$slug'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known.apple-app-site-association'
+import { Route as WishlistStesenSlugRouteImport } from './routes/wishlist.stesen.$slug'
+import { Route as WishlistLaluanCodeRouteImport } from './routes/wishlist.laluan.$code'
 import { Route as SitemapsMasjidPageRouteImport } from './routes/sitemaps.masjid.$page'
 import { Route as PrayerCirclesInviteCodeRouteImport } from './routes/prayer-circles.invite.$code'
 import { Route as MasjidSlugPProgramIdRouteImport } from './routes/masjid.$slug_.p.$programId'
@@ -85,6 +88,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WishlistCodeRoute = WishlistCodeRouteImport.update({
+  id: '/wishlist/$code',
+  path: '/wishlist/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SurauSlugRoute = SurauSlugRouteImport.update({
   id: '/surau/$slug',
   path: '/surau/$slug',
@@ -117,6 +125,16 @@ const DotwellKnownAppleAppSiteAssociationRoute =
     path: '/.well-known/apple-app-site-association',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WishlistStesenSlugRoute = WishlistStesenSlugRouteImport.update({
+  id: '/wishlist/stesen/$slug',
+  path: '/wishlist/stesen/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishlistLaluanCodeRoute = WishlistLaluanCodeRouteImport.update({
+  id: '/wishlist/laluan/$code',
+  path: '/wishlist/laluan/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapsMasjidPageRoute = SitemapsMasjidPageRouteImport.update({
   id: '/sitemaps/masjid/$page',
   path: '/sitemaps/masjid/$page',
@@ -151,8 +169,11 @@ export interface FileRoutesByFullPath {
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
   '/surau/$slug': typeof SurauSlugRoute
+  '/wishlist/$code': typeof WishlistCodeRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
+  '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug/p/$programId': typeof MasjidSlugPProgramIdRoute
 }
 export interface FileRoutesByTo {
@@ -173,8 +194,11 @@ export interface FileRoutesByTo {
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
   '/surau/$slug': typeof SurauSlugRoute
+  '/wishlist/$code': typeof WishlistCodeRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
+  '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug/p/$programId': typeof MasjidSlugPProgramIdRoute
 }
 export interface FileRoutesById {
@@ -196,8 +220,11 @@ export interface FileRoutesById {
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
   '/surau/$slug': typeof SurauSlugRoute
+  '/wishlist/$code': typeof WishlistCodeRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
+  '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug_/p/$programId': typeof MasjidSlugPProgramIdRoute
 }
 export interface FileRouteTypes {
@@ -220,8 +247,11 @@ export interface FileRouteTypes {
     | '/masjid/$slug'
     | '/sitemaps/venues'
     | '/surau/$slug'
+    | '/wishlist/$code'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/wishlist/laluan/$code'
+    | '/wishlist/stesen/$slug'
     | '/masjid/$slug/p/$programId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -242,8 +272,11 @@ export interface FileRouteTypes {
     | '/masjid/$slug'
     | '/sitemaps/venues'
     | '/surau/$slug'
+    | '/wishlist/$code'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/wishlist/laluan/$code'
+    | '/wishlist/stesen/$slug'
     | '/masjid/$slug/p/$programId'
   id:
     | '__root__'
@@ -264,8 +297,11 @@ export interface FileRouteTypes {
     | '/masjid/$slug'
     | '/sitemaps/venues'
     | '/surau/$slug'
+    | '/wishlist/$code'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/wishlist/laluan/$code'
+    | '/wishlist/stesen/$slug'
     | '/masjid/$slug_/p/$programId'
   fileRoutesById: FileRoutesById
 }
@@ -287,8 +323,11 @@ export interface RootRouteChildren {
   MasjidSlugRoute: typeof MasjidSlugRoute
   SitemapsVenuesRoute: typeof SitemapsVenuesRoute
   SurauSlugRoute: typeof SurauSlugRoute
+  WishlistCodeRoute: typeof WishlistCodeRoute
   PrayerCirclesInviteCodeRoute: typeof PrayerCirclesInviteCodeRoute
   SitemapsMasjidPageRoute: typeof SitemapsMasjidPageRoute
+  WishlistLaluanCodeRoute: typeof WishlistLaluanCodeRoute
+  WishlistStesenSlugRoute: typeof WishlistStesenSlugRoute
   MasjidSlugPProgramIdRoute: typeof MasjidSlugPProgramIdRoute
 }
 
@@ -371,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wishlist/$code': {
+      id: '/wishlist/$code'
+      path: '/wishlist/$code'
+      fullPath: '/wishlist/$code'
+      preLoaderRoute: typeof WishlistCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/surau/$slug': {
       id: '/surau/$slug'
       path: '/surau/$slug'
@@ -411,6 +457,20 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/apple-app-site-association'
       fullPath: '/.well-known/apple-app-site-association'
       preLoaderRoute: typeof DotwellKnownAppleAppSiteAssociationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist/stesen/$slug': {
+      id: '/wishlist/stesen/$slug'
+      path: '/wishlist/stesen/$slug'
+      fullPath: '/wishlist/stesen/$slug'
+      preLoaderRoute: typeof WishlistStesenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist/laluan/$code': {
+      id: '/wishlist/laluan/$code'
+      path: '/wishlist/laluan/$code'
+      fullPath: '/wishlist/laluan/$code'
+      preLoaderRoute: typeof WishlistLaluanCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemaps/masjid/$page': {
@@ -456,8 +516,11 @@ const rootRouteChildren: RootRouteChildren = {
   MasjidSlugRoute: MasjidSlugRoute,
   SitemapsVenuesRoute: SitemapsVenuesRoute,
   SurauSlugRoute: SurauSlugRoute,
+  WishlistCodeRoute: WishlistCodeRoute,
   PrayerCirclesInviteCodeRoute: PrayerCirclesInviteCodeRoute,
   SitemapsMasjidPageRoute: SitemapsMasjidPageRoute,
+  WishlistLaluanCodeRoute: WishlistLaluanCodeRoute,
+  WishlistStesenSlugRoute: WishlistStesenSlugRoute,
   MasjidSlugPProgramIdRoute: MasjidSlugPProgramIdRoute,
 }
 export const routeTree = rootRouteImport
