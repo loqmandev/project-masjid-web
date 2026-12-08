@@ -52,8 +52,23 @@ describe('parseAndroidFingerprints', () => {
 })
 
 describe('buildAppleAppSiteAssociation', () => {
-  it('claims only the invite and JM Wishlist paths for the app', () => {
-    expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID })).toEqual({
+  it('claims only the invite path by default: /wishlist/* waits for WISHLIST_APP_LINKS', () => {
+    for (const off of [undefined, 'false', 'TRUE', '1', ' true', true]) {
+      expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID, WISHLIST_APP_LINKS: off })).toEqual({
+        applinks: {
+          details: [
+            {
+              appIDs: ['ABCDE12345.my.lonasoft.jejakmasjidmobile'],
+              components: [{ '/': '/prayer-circles/invite/*' }],
+            },
+          ],
+        },
+      })
+    }
+  })
+
+  it('claims the invite and JM Wishlist paths with WISHLIST_APP_LINKS="true"', () => {
+    expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID, WISHLIST_APP_LINKS: 'true' })).toEqual({
       applinks: {
         details: [
           {
@@ -68,6 +83,7 @@ describe('buildAppleAppSiteAssociation', () => {
   it('fails closed without a valid team ID', () => {
     expect(buildAppleAppSiteAssociation({})).toBeNull()
     expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: 'TEAMID' })).toBeNull()
+    expect(buildAppleAppSiteAssociation({ WISHLIST_APP_LINKS: 'true' })).toBeNull()
   })
 })
 

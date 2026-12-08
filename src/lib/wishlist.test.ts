@@ -81,7 +81,7 @@ describe('payload validation', () => {
 })
 
 describe('wishlistApiGet', () => {
-  it('reads through the service binding, forwards the visitor IP, never caches, maps non-200 to a status', async () => {
+  it('reads through the service binding, forwards the visitor IP as X-JM-Client-IP, never caches, maps non-200 to a status', async () => {
     const { wishlistApiGet } = await import('./wishlist-api')
     const seen: Request[] = []
     const env = {
@@ -95,7 +95,19 @@ describe('wishlistApiGet', () => {
     expect(await wishlistApiGet('/api/public/wishlists/share/ABCDE12345', env)).toEqual({ status: 200, body: { name: 'L', masjids: [] } })
     expect(await wishlistApiGet('/api/public/wishlists/share/ZZZZZ12345', env)).toEqual({ status: 404, body: null })
     expect(seen[0].url).toBe('https://apiv2.jejakmasjid.my/api/public/wishlists/share/ABCDE12345')
-    expect(seen[0].headers.get('x-forwarded-for')).toBe('198.51.100.9')
+    expect(seen[0].headers.get('x-jm-client-ip')).toBe('198.51.100.9')
+    expect(seen[0].headers.get('x-forwarded-for')).toBeNull()
+    // Over the public URL (no binding) no client IP is sent: the backend would not trust it there.
+    const pub: Request[] = []
+    const realFetch = globalThis.fetch
+    globalThis.fetch = (async (r: Request) => { pub.push(r); return new Response('{}', { status: 404 }) }) as typeof fetch
+    try {
+      expect(await wishlistApiGet('/api/public/wishlists/share/ABCDE12345', {})).toEqual({ status: 404, body: null })
+    } finally {
+      globalThis.fetch = realFetch
+    }
+    expect(pub[0].headers.get('x-jm-client-ip')).toBeNull()
+    expect(pub[0].headers.get('x-forwarded-for')).toBeNull()
     const broken = { JM_API: { fetch: async () => { throw new Error('down') } } }
     expect(await wishlistApiGet('/api/public/wishlists/share/ABCDE12345', broken)).toEqual({ status: 503, body: null })
   })
