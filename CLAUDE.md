@@ -179,6 +179,10 @@ the loader carries only `{ flags }`, the client keeps the server DOM (innerHTML 
 fetches the HTML with `loadStationPostHtml`. The sheet is opened by one delegated click handler that reads the page text
 (`sheetFor`). Keep the island markup terse (short classes under `.sp-track`, badge colours in one `<style>`): rows repeat ~430
 times. Do not put station data back into loader data or head(). 9 Dec 2026: 508 KB -> 200 KB raw (60 KB -> 30 KB gzip).
+`/laluan/<code>` uses the same idea with async data: `lineIslandLoader` returns head fields + body HTML (with the JSON-LD);
+during SSR the route stashes the HTML (`lib/island.ts`) and the loader data carries only an id, a client-side navigation
+gets the HTML in the loader data. Place rows (`.sx-r`) and the line list (`.sx-st`) use terse markup + CSS in styles.css.
+/laluan/kj: 269 KB -> 99 KB raw. /stesen pages stay normally hydrated (map, prayer times; ~30 KB).
 
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`

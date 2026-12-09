@@ -294,7 +294,8 @@ const publisher = {
 
 /**
  * What the JSON-LD needs, and nothing else: it travels in the route's loader data (head() runs on the client too), so it
- * stays small. Per line: anchor, heading and [station name, station page or null] in line order.
+ * stays small. Per line: anchor, heading and [station name, station page or null] in line order, for stations with at
+ * least one place.
  */
 export type StationPostLd = {
   updated: string
@@ -308,7 +309,8 @@ export function stationPostLd(view: StationPostView): StationPostLd {
     lines: view.lines.map((l) => ({
       anchor: l.anchor,
       heading: l.heading,
-      stations: l.stationViews.map((s): [string, string | null] => [s.name, s.stationHref]),
+      // Stations with nothing within 15 minutes stay on the page (greyed) but are left out of the list.
+      stations: l.stationViews.filter((s) => s.total > 0).map((s): [string, string | null] => [s.name, s.stationHref]),
     })),
     faq: view.faq,
   }

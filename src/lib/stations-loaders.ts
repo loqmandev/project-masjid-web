@@ -11,6 +11,8 @@ import {
   validateLinePage,
   validateStationPage,
 } from './stations'
+import { renderLinePageHtml } from './line-page-html'
+import { lineHeadMeta } from './station-seo'
 import { getWorkerEnv } from './worker-env'
 
 /**
@@ -52,4 +54,10 @@ export async function lineLoader(raw: string) {
   const page = r.status === 200 ? validateLinePage(r.body) : null
   if (!page) return unavailable()
   return { page, wishlist: env.WISHLIST_APP_LINKS === 'true' }
+}
+
+/** /laluan for the route: head fields + the body as static HTML (the page data itself is not sent to the client). */
+export async function lineIslandLoader(raw: string) {
+  const { page, wishlist } = await lineLoader(raw)
+  return { head: lineHeadMeta(page), html: renderLinePageHtml(page, wishlist) }
 }

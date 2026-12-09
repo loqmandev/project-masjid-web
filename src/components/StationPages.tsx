@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import PageLayout from '@/components/PageLayout'
@@ -56,41 +57,26 @@ function Estimate() {
   )
 }
 
-function KindChip({ p }: { p: StationPlace }) {
-  const masjid = placeKind(p) === 'masjid'
-  return (
-    <span
-      className={`mr-2 inline-block rounded-md px-1.5 py-px align-[0.1em] text-[0.66rem] font-extrabold uppercase tracking-wide ${
-        masjid ? 'bg-[#06766F] text-white' : 'bg-[#e3f3f1] text-[#06766F]'
-      }`}
-    >
-      {masjid ? 'Masjid' : 'Surau'}
-    </span>
-  )
-}
-
-/** One row: type chip, name, area, exit + walk time (with "anggaran" when confidence=check), Jumaat. */
+/**
+ * One row: type chip, name, area, exit + walk time (with "anggaran" when confidence=check), Jumaat. Terse markup with
+ * `.sx-r` CSS (styles.css): a line page repeats it a few hundred times.
+ */
 function PlaceRow({ p }: { p: StationPlace }) {
   const area = placeArea(p)
   const jumaat = placeHoldsJumaat(p)
+  const masjid = placeKind(p) === 'masjid'
   return (
-    <li className="rounded-[16px] border border-border bg-surface px-4 py-3">
-      <p className="font-semibold leading-snug text-foreground">
-        <KindChip p={p} />
-        {p.slug ? (
-          <a href={`/masjid/${p.slug}`} className="hover:underline">
-            {p.name}
-          </a>
-        ) : (
-          p.name
-        )}
+    <li className="sx-r">
+      <p>
+        <em className={masjid ? undefined : 's'}>{masjid ? 'Masjid' : 'Surau'}</em>
+        {p.slug ? <a href={`/masjid/${p.slug}`}>{p.name}</a> : p.name}
       </p>
-      <p className="mt-1 text-sm text-foreground">
+      <p className="w">
         {walkLabel(p)}
-        <span className="text-muted-foreground"> · {distanceLabel(p.walkM)}</span>
-        {isEstimate(p) && <Estimate />}
+        <span> · {distanceLabel(p.walkM)}</span>
+        {isEstimate(p) && <b title="Masa berjalan ini belum disemak. Laluan sebenar mungkin lebih jauh.">anggaran</b>}
       </p>
-      <p className="mt-0.5 text-sm text-muted-foreground">
+      <p className="a">
         {area ? `${area} · ` : ''}Solat Jumaat: {jumaat ? 'Ya' : 'Tidak'}
       </p>
     </li>
@@ -217,58 +203,66 @@ export function StationPageView({
   )
 }
 
-export function LinePageView({ page, wishlist = false }: { page: LinePage; wishlist?: boolean }) {
+const LINE_BODY_ID = 'lp-body'
+
+/**
+ * The line page's content, rendered once on the server as a static island (`lib/line-page-html.ts`): a long line has a
+ * few hundred rows, and as React-hydrated content they were sent twice (markup + loader data, ~270 KB for KJ).
+ */
+export function LinePageBody({ page, wishlist = false }: { page: LinePage; wishlist?: boolean }) {
   const l = page.line
   const withPlaces = page.stations.filter((s) => s.places.length > 0).length
   return (
+    <main lang="ms">
+      <Container className="max-w-3xl pt-6 pb-14">
+        <span className="m-tag inline-flex items-center gap-1.5">
+          <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: l.colour ?? 'currentColor' }} />
+          {lineDisplayName(l.name)}
+        </span>
+        <h1 className="mt-3 mb-2 text-[2rem] leading-[1.1] text-primary text-balance lg:text-[2.6rem]">{lineTitle(l)}</h1>
+        <p className="text-muted-foreground">
+          {page.stations.length} stesen, mengikut susunan laluan. {withPlaces} daripadanya ada masjid atau surau dalam 15
+          minit berjalan kaki.
+        </p>
+        {wishlist && withPlaces > 0 && (
+          <div className="mt-6">
+            <WishlistLink href={`/wishlist/laluan/${l.code.toLowerCase()}`} />
+          </div>
+        )}
+
+        <ol className="sx-st" style={{ ['--lc' as string]: l.colour ?? 'var(--color-border)' }}>
+          {page.stations.map((s) => (
+            <li key={s.slug}>
+              <h2>{s.places.length ? <a href={stationPath(s.slug)}>{stationLabel(s)}</a> : stationLabel(s)}</h2>
+              {s.places.length ? (
+                <ol>
+                  {s.places.map((p, i) => (
+                    <PlaceRow key={`${p.slug ?? p.name}-${i}`} p={p} />
+                  ))}
+                </ol>
+              ) : (
+                <p>Tiada masjid atau surau dalam 15 minit berjalan kaki.</p>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10">
+          <SourceNote attribution={page.attribution} />
+        </div>
+      </Container>
+    </main>
+  )
+}
+
+/** /laluan/<code>: chrome around the static island (server HTML on first load, loader HTML on client navigation). */
+export function LinePageView({ html }: { html: string | null }) {
+  const [body] = useState(
+    () => html ?? (typeof document !== 'undefined' ? document.getElementById(LINE_BODY_ID)?.innerHTML : null) ?? '',
+  )
+  return (
     <>
       <Header />
-      <main lang="ms">
-        <Container className="max-w-3xl pt-6 pb-14">
-          <span className="m-tag inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: l.colour ?? 'currentColor' }} />
-            {lineDisplayName(l.name)}
-          </span>
-          <h1 className="mt-3 mb-2 text-[2rem] leading-[1.1] text-primary text-balance lg:text-[2.6rem]">{lineTitle(l)}</h1>
-          <p className="text-muted-foreground">
-            {page.stations.length} stesen, mengikut susunan laluan. {withPlaces} daripadanya ada masjid atau surau dalam 15
-            minit berjalan kaki.
-          </p>
-          {wishlist && withPlaces > 0 && (
-            <div className="mt-6">
-              <WishlistLink href={`/wishlist/laluan/${l.code.toLowerCase()}`} />
-            </div>
-          )}
-
-          <ol className="mt-8 grid list-none gap-6 p-0">
-            {page.stations.map((s) => (
-              <li key={s.slug} className="border-l-4 pl-4" style={{ borderColor: l.colour ?? 'var(--color-border)' }}>
-                <h2 className="m-0 text-xl leading-tight text-foreground">
-                  {s.places.length ? (
-                    <a href={stationPath(s.slug)} className="hover:underline">
-                      {stationLabel(s)}
-                    </a>
-                  ) : (
-                    stationLabel(s)
-                  )}
-                </h2>
-                {s.places.length ? (
-                  <ol className="m-0 mt-2 grid list-none gap-2 p-0">
-                    {s.places.map((p, i) => (
-                      <PlaceRow key={`${p.slug ?? p.name}-${i}`} p={p} />
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="mt-1 text-sm text-muted-foreground">Tiada masjid atau surau dalam 15 minit berjalan kaki.</p>
-                )}
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10">
-            <SourceNote attribution={page.attribution} />
-          </div>
-        </Container>
-      </main>
+      <div id={LINE_BODY_ID} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
       <Footer />
     </>
   )

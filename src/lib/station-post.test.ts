@@ -173,7 +173,13 @@ describe('JSON-LD', () => {
       name: 'Stesen Putra Heights',
       url: 'https://jejakmasjid.my/stesen/putra-heights',
     })
-    expect(jsonLdScript(ld).length).toBeLessThan(36_000)
+    const kjLine = v.lines.find((l) => l.code === 'KJ')!
+    expect(kj.numberOfItems).toBe(kjLine.withPlaces)
+    const sa = ld['@graph'].find((n) => String(n['@id']).endsWith('#laluan-sa'))!
+    const empty = v.lines.find((l) => l.code === 'SA')!.stationViews.filter((s) => s.total === 0).map((s) => `Stesen ${s.name}`)
+    expect(empty.length).toBeGreaterThan(0)
+    expect((sa.itemListElement as Array<{ name: string }>).some((i) => empty.includes(i.name))).toBe(false)
+    expect(jsonLdScript(ld).length).toBeLessThan(33_000)
   })
 })
 
