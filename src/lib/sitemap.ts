@@ -14,7 +14,7 @@ export const xmlEscape = (s: string) =>
       })[c]!,
   )
 export function sitemapIndex(total = 0, pageSize = 5000, venues = false) {
-  return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/sitemap-pages.xml', ...Array.from({ length: Math.min(999, Math.ceil(total / pageSize)) }, (_, i) => `/sitemaps/masjid/${i + 1}`), ...(venues ? ['/sitemaps/venues'] : [])].map((p) => `<sitemap><loc>${SITE.url}${p}</loc></sitemap>`).join('')}</sitemapindex>`
+  return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/sitemap-pages.xml', '/sitemaps/blog', ...Array.from({ length: Math.min(999, Math.ceil(total / pageSize)) }, (_, i) => `/sitemaps/masjid/${i + 1}`), ...(venues ? ['/sitemaps/venues'] : [])].map((p) => `<sitemap><loc>${SITE.url}${p}</loc></sitemap>`).join('')}</sitemapindex>`
 }
 export function sitemapUrls(items: { slug: string; lastmod: string }[]) {
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.map((i) => `<url><loc>${xmlEscape(`${SITE.url}/masjid/${i.slug}`)}</loc><lastmod>${xmlEscape(i.lastmod)}</lastmod></url>`).join('')}</urlset>`

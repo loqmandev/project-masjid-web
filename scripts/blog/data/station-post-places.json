@@ -1,0 +1,449 @@
+{
+ "source": "prod masjid table, read only",
+ "places": {
+  "0f047289b5e440e0bac91d858dcf5b09": {
+   "name": "Masjid Al-Ehsan SS4A Kelana Jaya",
+   "type": "masjid"
+  },
+  "1001018": {
+   "name": "MASJID JAMEK AL-AMANIAH BATU CAVES",
+   "type": "masjid"
+  },
+  "1001021": {
+   "name": "MASJID JAMEK AL - HIKMAH",
+   "type": "masjid"
+  },
+  "1001025": {
+   "name": "MASJID JAMEK PEKAN SG. BULOH",
+   "type": "masjid"
+  },
+  "1001027": {
+   "name": "MASJID NURUL IMAN",
+   "type": "masjid"
+  },
+  "1002012": {
+   "name": "MASJID AS - SOLIHIN",
+   "type": "masjid"
+  },
+  "1002014": {
+   "name": "MASJID INDIA MUSLIM KLANG",
+   "type": "masjid"
+  },
+  "1002016": {
+   "name": "MASJID DIRAJA SULTAN SULEIMAN",
+   "type": "masjid"
+  },
+  "1002018": {
+   "name": "MASJID NURUL IMAN",
+   "type": "masjid"
+  },
+  "1002021": {
+   "name": "MASJID JAMEK AR-RAHIMIAH",
+   "type": "masjid"
+  },
+  "1002022": {
+   "name": "MASJID KAMPUNG RAJA UDA",
+   "type": "masjid"
+  },
+  "1002027": {
+   "name": "MASJID AL - HIDAYAH",
+   "type": "masjid"
+  },
+  "1002040": {
+   "name": "MASJID BANDAR DIRAJA KLANG",
+   "type": "masjid"
+  },
+  "1003047": {
+   "name": "MASJID AL-SULTAN ABDULLAH",
+   "type": "masjid"
+  },
+  "1005007": {
+   "name": "MASJID AL - ISLAH",
+   "type": "masjid"
+  },
+  "1005010": {
+   "name": "MASJID AL - UBUDIAH",
+   "type": "masjid"
+  },
+  "1005014": {
+   "name": "MASJID AL -HUSNA",
+   "type": "masjid"
+  },
+  "1005022": {
+   "name": "MASJID AN-NUR GLENMARIE",
+   "type": "masjid"
+  },
+  "1005025": {
+   "name": "MASJID AR -RAHMAN KG. TUNKU",
+   "type": "masjid"
+  },
+  "1005027": {
+   "name": "MASJID AS-SALAM",
+   "type": "masjid"
+  },
+  "1005043": {
+   "name": "MASJID AL-IKHLAS SEKSYEN 13",
+   "type": "masjid"
+  },
+  "1005047": {
+   "name": "MASJID TENGKU KELANA JAYA PETRA KELANA",
+   "type": "masjid"
+  },
+  "1005049": {
+   "name": "MASJID JUMHURIAH",
+   "type": "masjid"
+  },
+  "1005053": {
+   "name": "MASJID AMINAH AL - MUHAIRI",
+   "type": "masjid"
+  },
+  "1005054": {
+   "name": "MASJID AL - MAKMURIAH",
+   "type": "masjid"
+  },
+  "1005056": {
+   "name": "MASJID JAMEK BATU 12 PUCHONG",
+   "type": "masjid"
+  },
+  "1005064": {
+   "name": "MASJID JAMEK RAJA TUN UDA",
+   "type": "masjid"
+  },
+  "1005066": {
+   "name": "MASJID NAHDHAH AL ISLAM",
+   "type": "masjid"
+  },
+  "1005069": {
+   "name": "MASJID BAITUL MAHABBAH",
+   "type": "masjid"
+  },
+  "1005071": {
+   "name": "MASJID AL - MUKMINUN",
+   "type": "masjid"
+  },
+  "1005082": {
+   "name": "MASJID DARUL EHSAN",
+   "type": "masjid"
+  },
+  "1005089": {
+   "name": "MASJID DARUL EHSAN SUBANG JAYA",
+   "type": "masjid"
+  },
+  "1005090": {
+   "name": "MASJID AL-FALAH USJ 9",
+   "type": "masjid"
+  },
+  "1005091": {
+   "name": "MASJID AL-MADANIAH",
+   "type": "masjid"
+  },
+  "1007048": {
+   "name": "MASJID PUTRA HEIGHTS",
+   "type": "masjid"
+  },
+  "1008019": {
+   "name": "MASJID JAMEK PEKAN KAJANG",
+   "type": "masjid"
+  },
+  "1008020": {
+   "name": "MASJID JAMI'IL HUDA",
+   "type": "masjid"
+  },
+  "1008023": {
+   "name": "MASJID KARIAH BANGI",
+   "type": "masjid"
+  },
+  "1008034": {
+   "name": "MASJID KARIAH SUNGAI SEKAMAT",
+   "type": "masjid"
+  },
+  "1008057": {
+   "name": "MASJID KARIAH BATU 10 CHERAS",
+   "type": "masjid"
+  },
+  "1008059": {
+   "name": "MASJID INDIA KAJANG",
+   "type": "masjid"
+  },
+  "100912070": {
+   "name": "MASJID KAMPUNG MELAYU RASA",
+   "type": "masjid"
+  },
+  "1203004": {
+   "name": "MASJID AL-MULIA",
+   "type": "masjid"
+  },
+  "1203107": {
+   "name": "MASJID HARMONI",
+   "type": "masjid"
+  },
+  "1216004": {
+   "name": "MASJID NUR EHSAN, KG.TEMPURONG, KUALA PENYU",
+   "type": "masjid"
+  },
+  "1400001": {
+   "name": "MASJID NEGARA",
+   "type": "masjid"
+  },
+  "1401001": {
+   "name": "MASJID AL-FIRDAUS",
+   "type": "masjid"
+  },
+  "1401005": {
+   "name": "MASJID AMANIAH",
+   "type": "masjid"
+  },
+  "1401011": {
+   "name": "MASJID ABU HURAIRAH KG BATU",
+   "type": "masjid"
+  },
+  "1402002": {
+   "name": "MASJID SALAHUDDIN AL-AYYUBI TAMAN MELATI",
+   "type": "masjid"
+  },
+  "1402003": {
+   "name": "MASJID JAMEK PEKAN SENTUL",
+   "type": "masjid"
+  },
+  "1402011": {
+   "name": "MASJID AMRU IBNI AL-AS",
+   "type": "masjid"
+  },
+  "1402012": {
+   "name": "MASJID AL-HIDAYAH (SENTUL)",
+   "type": "masjid"
+  },
+  "1403003": {
+   "name": "MASJID INDIA",
+   "type": "masjid"
+  },
+  "1403005": {
+   "name": "MASJID JAMEK KG. BARU",
+   "type": "masjid"
+  },
+  "1403006": {
+   "name": "MASJID JAMEK PAKISTAN,",
+   "type": "masjid"
+  },
+  "1403008": {
+   "name": "MASJID NURUL ISLAM",
+   "type": "masjid"
+  },
+  "1403010": {
+   "name": "MASJID JAMEK sultan Abdul samad",
+   "type": "masjid"
+  },
+  "1403012": {
+   "name": "MASJID JAMEK ALAM SHAH",
+   "type": "masjid"
+  },
+  "1403013": {
+   "name": "MASJID AL-BUKHARY",
+   "type": "masjid"
+  },
+  "1403016": {
+   "name": "MASJID BUKIT AMAN",
+   "type": "masjid"
+  },
+  "1403017": {
+   "name": "MASJID AS-SODIQIN",
+   "type": "masjid"
+  },
+  "1404003": {
+   "name": "MASJID MUADZ BIN JABAL",
+   "type": "masjid"
+  },
+  "1404006": {
+   "name": "MASJID KHALID BIN AL-WALID",
+   "type": "masjid"
+  },
+  "1404013": {
+   "name": "MASJID USAMAH BIN ZAID",
+   "type": "masjid"
+  },
+  "1405003": {
+   "name": "MASJID AL-KHASYI'IN,",
+   "type": "masjid"
+  },
+  "1405007": {
+   "name": "MASJID AL-NAJIHIN",
+   "type": "masjid"
+  },
+  "1405008": {
+   "name": "MASJID AZ-ZUBAIR IBNU AWWAM",
+   "type": "masjid"
+  },
+  "1405009": {
+   "name": "MASJID JAMEK IBNU KHALDUN",
+   "type": "masjid"
+  },
+  "1405011": {
+   "name": "MASJID SAIDINA OTHMAN IBNU AFFAN",
+   "type": "masjid"
+  },
+  "1405013": {
+   "name": "MASJID ZAID BIN THABIT",
+   "type": "masjid"
+  },
+  "1405021": {
+   "name": "MASJID ABDUL RAHMAN BIN AUF",
+   "type": "masjid"
+  },
+  "1405022": {
+   "name": "MASJID AL-MUBARAKAH",
+   "type": "masjid"
+  },
+  "1406001": {
+   "name": "MASJID MUHAMMADI",
+   "type": "masjid"
+  },
+  "1406007": {
+   "name": "MASJID SAIDINA ABU BAKAR AS-SIDDIQ",
+   "type": "masjid"
+  },
+  "1406009": {
+   "name": "MASJID JAMEK AL-KHADIJIAH",
+   "type": "masjid"
+  },
+  "1406012": {
+   "name": "MASJID AR-RAHMAN",
+   "type": "masjid"
+  },
+  "1406014": {
+   "name": "MASJID AL-IKHLASIAH",
+   "type": "masjid"
+  },
+  "1406016": {
+   "name": "MASJID AR-RAHAH",
+   "type": "masjid"
+  },
+  "1406017": {
+   "name": "MASJID JAMEK ABDULLAH HUKUM ECO CITY",
+   "type": "masjid"
+  },
+  "1406018": {
+   "name": "MASJID BALAI ISLAM (BULATAN PAHANG)",
+   "type": "masjid"
+  },
+  "1406021": {
+   "name": "SURAU IPD DANG WANGI (MASJID BESAR)",
+   "type": "masjid"
+  },
+  "1406022": {
+   "name": "MASJID TENAGA NASIONAL BERHAD",
+   "type": "masjid"
+  },
+  "14e018ee-8fda-4ae2-9492-705a34f1389d": {
+   "name": "Masjid Nahdatuddiniah",
+   "type": "masjid"
+  },
+  "2c6f3fbac43346fcb6ea920723b5bb76": {
+   "name": "MASJID RAJAIYAH",
+   "type": "masjid"
+  },
+  "4e7c4d7c01a6427d9263aef1dc1d5af6": {
+   "name": "MASJID AL-HUDA",
+   "type": "masjid"
+  },
+  "601b94f4-dbc8-4cdf-9e0b-0e7be412e5bd": {
+   "name": "Prayer Room Asia School of Business",
+   "type": "masjid"
+  },
+  "7047de166ab44bd4": {
+   "name": "MASJID MSU",
+   "type": "masjid"
+  },
+  "7d48ac36-e314-4b71-a661-94fdb5072424": {
+   "name": "The Majestic Hotel Kuala Lumpur",
+   "type": "masjid"
+  },
+  "9775853a3e7a42b1a607bdcb8de19ee0": {
+   "name": "MASJID AS-SAJIDIN",
+   "type": "masjid"
+  },
+  "9901007": {
+   "name": "MASJID ASY-SYAKIRIN",
+   "type": "masjid"
+  },
+  "9901010": {
+   "name": "MASJID AZ-ZAHRAWI HOSPITAL KUALA LUMPUR",
+   "type": "masjid"
+  },
+  "9901025": {
+   "name": "MASJID JAMEK CINA KLANG",
+   "type": "masjid"
+  },
+  "9901059": {
+   "name": "MASJID JAMEK TANJONG MALIM",
+   "type": "masjid"
+  },
+  "9901167": {
+   "name": "MASJID KARIAH PEKAN LABU BATU 10",
+   "type": "masjid"
+  },
+  "9908739": {
+   "name": "MASJID ISTANA DIRAJA",
+   "type": "masjid"
+  },
+  "b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8": {
+   "name": "MASJID AL NAHDAH SEKSYEN 18",
+   "type": "masjid"
+  },
+  "b59aa670dafb46a995c5ae3571d00d2f": {
+   "name": "MASJID AL-KHADIJAH",
+   "type": "masjid"
+  },
+  "bc6352e7b0ee4cd69ef588503e232fd3": {
+   "name": "MASJID IJN (BARU ATAS BUMBUNG BLOK D)",
+   "type": "masjid"
+  },
+  "bede1fb9-5e5c-4583-a931-89d8362b6b2d": {
+   "name": "Petronas Dataran Kuala Kubu Bharu",
+   "type": "masjid"
+  },
+  "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9": {
+   "name": "MASJID AL EHSAN",
+   "type": "masjid"
+  },
+  "cfd70fb5687a9554": {
+   "name": "Al furqan",
+   "type": "masjid"
+  },
+  "dd65160e48004a65817fab0eaabae18d": {
+   "name": "Masjid Al-Akram Datuk Keramat",
+   "type": "masjid"
+  },
+  "ef45834dfac2a1f3430d42cc0b9b1c43": {
+   "name": "MASJID SAUJANA IMPIAN",
+   "type": "masjid"
+  },
+  "fbd57a25fed7464d8afc5e2792993962": {
+   "name": "MASJID UBUDIAH BATU 9 CHERAS",
+   "type": "masjid"
+  },
+  "ns_n02": {
+   "name": "Masjid Pekan Nilai",
+   "type": "masjid"
+  },
+  "ns_n03": {
+   "name": "Masjid India Nilai",
+   "type": "masjid"
+  },
+  "ns_r01": {
+   "name": "Masjid Jamek Annur Rembau",
+   "type": "masjid"
+  },
+  "ns_s01": {
+   "name": "Seremban State Mosque",
+   "type": "masjid"
+  },
+  "w22wn20": {
+   "name": "MASJID AL A'LEYAH TAMPIN",
+   "type": "masjid"
+  },
+  "w283b9t": {
+   "name": "MASJID AR-RAHMAH SEKSYEN 17",
+   "type": "masjid"
+  }
+ }
+}
