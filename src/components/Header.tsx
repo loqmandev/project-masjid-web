@@ -68,7 +68,7 @@ export function HeaderContent({ path }: { path: string }) {
       <Container className="header-bar flex h-16 items-center gap-3 sm:h-20">
         <a href={home} aria-label={copy.nav.home} className="shrink-0">
           <LogoMark className="h-10 w-10 sm:hidden" />
-          <Wordmark className="hidden sm:block" />
+          <Wordmark size="w-[140px]" className="hidden sm:block" />
         </a>
         <nav className="header-navigation ml-6 hidden items-center gap-1 lg:flex xl:ml-10" aria-label={copy.nav.main}>
           <details ref={products} className="product-nav">

@@ -105,7 +105,7 @@ describe('logos stay out of the LCP window', () => {
 
   it('keeps the compact symbol eager and the header lockup hidden on phones', () => {
     expect(attr(tags(renderToStaticMarkup(createElement(LogoMark, {})), 'img')[0], 'loading')).toBeUndefined()
-    expect(read('src/components/Header.tsx')).toContain('<Wordmark className="hidden sm:block" />')
+    expect(read('src/components/Header.tsx')).toContain('<Wordmark size="w-[140px]" className="hidden sm:block" />')
     expect(read('src/components/Footer.tsx')).toContain('<Wordmark tone="dark"')
   })
 

@@ -29,9 +29,12 @@ export function LogoMark({
 export function Wordmark({
   className = '',
   tone = 'light',
+  size = 'w-[184px]',
 }: {
   className?: string
   tone?: LogoTone
+  /** Tailwind width class; the height follows the artwork's aspect ratio. */
+  size?: string
 }) {
   return (
     <img
@@ -41,7 +44,7 @@ export function Wordmark({
       height={174}
       loading="lazy"
       decoding="async"
-      className={`h-auto w-[184px] max-w-none shrink-0 ${className}`}
+      className={`h-auto ${size} max-w-none shrink-0 ${className}`}
     />
   )
 }
