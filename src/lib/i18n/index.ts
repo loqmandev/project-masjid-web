@@ -15,6 +15,8 @@ export function htmlLangForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
   if (path === '/' || path === '/kolaborasi') return 'ms'
   if (path === '/en' || path === '/en/collaboration') return 'en'
+  // JM Wishlist pages (JM-008) are written in Malay.
+  if (path.startsWith('/wishlist/')) return 'ms'
   return 'en-MY'
 }
 

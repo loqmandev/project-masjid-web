@@ -125,10 +125,31 @@ nofollow`, plus `noindex` robots meta. "Open in Jejak Masjid" links to
 this page. When the association documents are live and the app is installed, the OS opens the
 app and this page is not shown at all.
 
+**JM Wishlist pages** (JM-008, `SPEC_jm-wishlist.md` §6 in project-masjid-gsd). `lib/wishlist.ts` (code/slug/line
+normalisers, payload validators, `jejakmasjidmobile://wishlist/import?source=<share|station|line>&ref=` + Android intent
+URL), `lib/wishlist-server.ts` (server fns; uncached reads of the backend's `/api/public/wishlists/*` through `JM_API`,
+`components/WishlistPages.tsx`. Through the `JM_API` service binding the visitor IP (this Worker's cf-connecting-ip) is
+sent as `X-JM-Client-IP`; the backend trusts it only on its `WebGateway` entrypoint, so the share-lookup limit (60/min)
+counts visitors. Over the public URL no IP is sent and every visitor shares this Worker's bucket. **Owner step:** after
+the backend with `WebGateway` is deployed, add `"services": [{ "binding": "JM_API", "service": "project-masjid-backend-cf",
+"entrypoint": "WebGateway" }]` here (no secret). It moves every `JM_API` read onto the gateway, which also skips the
+backend's masjid read limits (designed phase 2), and `embed-map.test.ts` currently asserts wrangler has no `services`:
+update that assertion in the same change.
+- `/wishlist/$code`: a shared list, fetched server-side and shown (name + masjids with area; never owner, ticks or
+  visits). `private, no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, no canonical, the code
+  shown with Copy + "Import dengan kod" steps. A revoked/unknown code, or a backend with `WISHLIST_ENABLED` off, is a 404.
+- `/wishlist/stesen/$slug`, `/wishlist/laluan/$code`: station/line templates with "Simpan ke JM Wishlist", noindex
+  (follow), no canonical, `public, max-age=300`, links back to `/stesen/<slug>` / `/laluan/<code lower-case>` (JM-005).
+- "Perlukan Jejak Masjid versi terkini" under every button: older apps ignore the scheme and open on Home. Malay copy,
+  `lang="ms"`. The site's own import buttons (blog, station/line pages) stay hidden until the app build with `/wishlist`
+  links is live in both stores. Never log the code.
+
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`
 otherwise. Never publish placeholder IDs — the OS caches a bad document. The app claims only
-`/prayer-circles/invite/*`. Nothing in `public/` or `_headers` may touch `/.well-known/*`
+`/prayer-circles/invite/*`, plus `/wishlist/*` only when the `WISHLIST_APP_LINKS` var is exactly `"true"` (unset = off;
+`appPathPatterns`). Turn it on, the same way as `APPLE_TEAM_ID`, only once the app build that handles `/wishlist` links is
+live in both stores, so older builds are never sent links they cannot open. Nothing in `public/` or `_headers` may touch `/.well-known/*`
 (a static file there would shadow the Worker route).
 
 **Path Aliases**: `@/` → `src/`.
