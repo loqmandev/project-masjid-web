@@ -10,11 +10,12 @@ import {
   WishlistUnavailable,
   wishlistHead,
 } from '@/components/WishlistPages'
+import { placeCounts } from '@/lib/stations'
 import { loadLineTemplate } from '@/lib/wishlist-server'
 
 /**
  * Hands a line template to the app (JM-008, SPEC_jm-wishlist.md §6): stations in line order, each with its masjids by
- * walk time (masjid only for now, owner 9 Dec 2026). noindex only (no canonical); the indexable page is /laluan/<code> (JM-005).
+ * walk time (masjid, then surau; owner 9 Dec 2026). noindex only (no canonical); the indexable page is /laluan/<code> (JM-005).
  */
 export const Route = createFileRoute('/wishlist/laluan/$code')({
   loader: ({ params }) => loadLineTemplate({ data: { code: params.code } }),
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/wishlist/laluan/$code')({
   head: ({ loaderData }) =>
     wishlistHead({
       title: loaderData ? loaderData.template.name : 'JM Wishlist',
-      description: 'Masjid sepanjang laluan, stesen demi stesen. Simpan senarai ini ke JM Wishlist.',
+      description: 'Masjid dan surau sepanjang laluan, stesen demi stesen. Simpan senarai ini ke JM Wishlist.',
       robots: 'noindex, follow',
     }),
   component: LineTemplatePage,
@@ -36,7 +37,7 @@ function LineTemplatePage() {
     <WishlistShell>
       <WishlistHeading
         title={template.name}
-        subtitle={`${template.count} masjid di ${template.stations.length} stesen, dalam 15 minit berjalan kaki.`}
+        subtitle={`${placeCounts(template.stations.flatMap((s) => s.places)) || '0 masjid'} di ${template.stations.length} stesen, dalam 15 minit berjalan kaki.`}
       />
       <OpenInAppButton source="line" refValue={template.line.code} label="Simpan ke JM Wishlist" />
       {template.dropped > 0 ? (

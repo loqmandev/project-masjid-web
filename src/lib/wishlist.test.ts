@@ -54,7 +54,7 @@ describe('payload validation', () => {
   })
   it('station template keeps walk time and the estimate flag', () => {
     const t = validateStationTemplate({
-      kind: 'station', name: 'Masjid dekat Stesen Masjid Jamek', station: { slug: 'masjid-jamek', name: 'Masjid Jamek', lines: [] },
+      kind: 'station', name: 'Masjid & Surau dekat Stesen Masjid Jamek', station: { slug: 'masjid-jamek', name: 'Masjid Jamek', lines: [] },
       places: [{ ...place, walkMin: 3, confidence: 'check' }, { ...place, walkMin: 'x' }], count: 2, dropped: 0,
     })
     expect(t?.places).toEqual([expect.objectContaining({ name: 'Masjid India', walkMin: 3, confidence: 'check' })])
@@ -63,7 +63,7 @@ describe('payload validation', () => {
   })
   it('line template: stations in order, empty stations dropped, count recomputed', () => {
     const t = validateLineTemplate({
-      kind: 'line', name: 'Masjid sepanjang LRT Kelana Jaya', line: { code: 'KJ', name: 'LRT Kelana Jaya Line', colour: '#E0115F' },
+      kind: 'line', name: 'Masjid & Surau sepanjang LRT Kelana Jaya', line: { code: 'KJ', name: 'LRT Kelana Jaya Line', colour: '#E0115F' },
       stations: [
         { slug: 'pasar-seni', name: 'Pasar Seni', seq: 14, places: [{ ...place, walkMin: 5, confidence: 'high' }] },
         { slug: 'kl-sentral', name: 'KL Sentral', seq: 15, places: [] },

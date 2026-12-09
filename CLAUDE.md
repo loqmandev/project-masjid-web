@@ -144,6 +144,52 @@ update that assertion in the same change.
   `lang="ms"`. The site's own import buttons (blog, station/line pages) stay hidden until the app build with `/wishlist`
   links is live in both stores. Never log the code.
 
+**Station and line pages** (JM-005, masjid-transit SPEC §2/§3; backend JM-003 `/api/public/stations|lines|station-sitemap`).
+Gate: Worker var `STATION_PAGES_ENABLED`, exactly `"true"` = on; ships `"false"` in `wrangler.jsonc`. Off = `/stesen/*`,
+`/laluan/*` and `/sitemaps/stations` 404 before any backend call, the sitemap index leaves it out, and the masjid page has no
+"Stesen terdekat" block. JM-006 (blog) reads the same var to decide whether to link `/stesen` pages: do not rename it.
+The backend's `TRANSIT_STATIONS_ENABLED` must be on too (off = backend 404 = page 404). **Masjid and surau** (owner, 9 Dec
+2026, backend JM-012): the backend lists `masjid`, `surau`, `mini surau` (never `institution`), masjids first; the web keeps that
+order (`placeKind`), shows a "Masjid berhampiran" then a "Surau berhampiran" section with a type chip per row, titles say
+"Masjid & Surau dekat ...", and JSON-LD types a surau as `PlaceOfWorship` (a masjid stays `Mosque`).
+- `lib/stations.ts` (validators, Malay labels, JSON-LD, sitemap list), `lib/stations-loaders.ts` (loaders; kept out of
+  `stations-server.ts` so the client bundle never imports `worker-env`), `lib/station-seo.ts`, `components/StationPages.tsx`.
+- `/stesen/<slug>`: "Masjid & Surau dekat Stesen LRT Pasar Seni" (mode from line codes, none for 3+ modes); masjids by walk with
+  "Pintu A · 5 min jalan kaki · 420 m", an "anggaran" pill when `confidence` is `check`, Solat Jumaat Ya/Tidak (`holdsJumaat`),
+  Google embed map on the station point, today's prayer times at the station, links to its lines, the attribution
+  ("Data GTFS: data.gov.my") plus an OpenStreetMap credit. JSON-LD TrainStation + ItemList.
+- `/laluan/<code>`: stations in line order (`seq`), each with its masjids (<= 20). Lower-case URL; upper case 301s. JSON-LD ItemList.
+- Indexing: a station with no masjid in 15 min, or a line with < 3 such stations, is `noindex, follow`; `/sitemaps/stations`
+  lists only the backend's sitemap items (lines first, then stations).
+- Masjid page: `nearestStations` (<= 3) is stripped from the page payload and validated beside it; shown as "Stesen terdekat"
+  (`<stesen>, <n> minit (<pintu>)`, linking `/stesen/<slug>`) only when the key is present and the web flag is on.
+- "Simpan ke JM Wishlist" (to `/wishlist/stesen|laluan/...`) shows only with `WISHLIST_APP_LINKS="true"`.
+
+**Blog** (JM-006): `/blog`, `/blog/<slug>` from `src/content/blog/*.md` (front matter + small markdown subset, `lib/blog.ts`),
+`/sitemaps/blog` in the sitemap index. A post with `layout: stations` renders from `<slug>.stations.json` with
+`components/StationPost.tsx` instead of markdown: the station post "Masjid & Surau Berdekatan Stesen LRT, MRT & KTM" (design A,
+gsd sketch 096). Regenerate its data with `scripts/blog/build-station-post.mjs` (header lists the steps; the prod read for
+place names/types/slugs is a read-only SELECT the owner's tooling runs). Pure logic in `lib/station-post.ts` (view, FAQ, English
+lines, JSON-LD), QR code for the desktop import sheet in `lib/qr.ts` (no dependency). Gates: `STATION_PAGES_ENABLED` links
+`/stesen`/`/laluan` and trims each station to 2 places + "Lihat semua"; off = every place shown, no station links.
+`WISHLIST_APP_LINKS` shows "Import laluan ini" / "+ Stesen" (sheet: "Buka dalam Jejak Masjid" -> `/wishlist/...`, store
+badges, QR on desktop); off = no import UI and the FAQ answer says so. All names, minutes and exits are server-rendered text.
+Page weight: the station post body (and its JSON-LD) is a static island. `lib/station-post-html.ts` renders it server-side;
+the loader carries only `{ flags }`, the client keeps the server DOM (innerHTML read back), and a client-side navigation
+fetches the HTML with `loadStationPostHtml`. The sheet is opened by one delegated click handler that reads the page text
+(`sheetFor`). Keep the island markup terse (short classes under `.sp-track`, badge colours in one `<style>`): rows repeat ~430
+times. Do not put station data back into loader data or head(). 9 Dec 2026: 508 KB -> 200 KB raw (60 KB -> 30 KB gzip).
+Line picker (owner, 9 Dec 2026): the first screen is the header, counts and a wrapping tile grid (2 columns mobile, 3 from
+640px; no sideways scrolling). Every line card stays in the server HTML (SEO, and readable without JS); an inline script adds
+`js` to `<main>` before paint and CSS hides every card but `.on`. A tile tap opens its card below the picker and sets the
+hash (`#kj`; old `#laluan-kj` still works) with `History.prototype.replaceState`, because TanStack's wrapped replaceState
+would re-run the loader and re-mount the island; for the same reason the route has `shouldReload: false`. Each card ends
+with a sticky "Tukar laluan" pill back to `#pilih-laluan`. `html` already has `scroll-padding-top`, so no scroll-margin.
+`/laluan/<code>` uses the same idea with async data: `lineIslandLoader` returns head fields + body HTML (with the JSON-LD);
+during SSR the route stashes the HTML (`lib/island.ts`) and the loader data carries only an id, a client-side navigation
+gets the HTML in the loader data. Place rows (`.sx-r`) and the line list (`.sx-st`) use terse markup + CSS in styles.css.
+/laluan/kj: 269 KB -> 99 KB raw. /stesen pages stay normally hydrated (map, prayer times; ~30 KB).
+
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`
 otherwise. Never publish placeholder IDs — the OS caches a bad document. The app claims only

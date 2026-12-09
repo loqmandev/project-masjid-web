@@ -158,6 +158,9 @@ export type PublicMasjidPage = {
   // Optional reviews summary (backend flag). Untrusted until validateReviews() accepts it;
   // the loader strips it from `page` and returns the validated copy separately.
   reviews?: unknown
+  // JM-005: up to 3 nearby rail stations, only when the backend's TRANSIT_STATIONS_ENABLED is on (absent = no block).
+  // Untrusted; the loader strips it and returns validateNearestStations() beside the page.
+  nearestStations?: unknown
   profile: null | {
     description: string | null
     contactPhone: string | null

@@ -13,6 +13,8 @@ export function localeForPath(path: string): Locale {
 
 export function htmlLangForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
+  // Blog posts (JM-006) are written in Malay.
+  if (path === '/blog' || path.startsWith('/blog/')) return 'ms'
   if (path === '/' || path === '/kolaborasi') return 'ms'
   if (path === '/en' || path === '/en/collaboration') return 'en'
   // JM Wishlist pages (JM-008) are written in Malay.

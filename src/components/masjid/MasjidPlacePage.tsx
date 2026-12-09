@@ -29,6 +29,7 @@ export default function MasjidPlacePage({
   facilityCatalogue,
   about,
   ajk,
+  stations,
 }: {
   page: PublicMasjidPage
   prayers: Record<string, string> | null
@@ -37,6 +38,8 @@ export default function MasjidPlacePage({
   facilityCatalogue: FacilityCatalogueDetails[]
   about?: ReactNode
   ajk?: ReactNode
+  /** JM-005 "Stesen terdekat" block, already flag-gated. */
+  stations?: ReactNode
 }) {
   const m = page.masjid
   const photos = galleryPhotos(page)
@@ -87,6 +90,8 @@ export default function MasjidPlacePage({
               {about}
 
               {prayers && <PrayerTimes prayers={prayers} />}
+
+              {stations}
 
               {Array.isArray(page.facilities) ? (
                 <MasjidFacilities
