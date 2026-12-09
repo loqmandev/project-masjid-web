@@ -136,11 +136,28 @@ describe('server-rendered HTML', () => {
     expect(html).toMatch(/\.sp \.b-KD\{background:#[0-9A-Fa-f]{6};color:#[0-9a-f]{6}\}/)
     // What the import sheet reads from the island.
     expect(html).toContain('<a class="sb" href="/wishlist/stesen/masjid-jamek">+ Stesen</a>')
-    expect(html).toMatch(/<section class="sp-line" id="laluan-kj" data-c="#[0-9A-Fa-f]{6}"/)
+    expect(html).toMatch(/<section class="sp-line" id="kj" data-c="#[0-9A-Fa-f]{6}"/)
     expect(html).toMatch(/<a class="mr" href="\/stesen\/[a-z0-9-]+">Lihat semua \d+ \(\d+ (masjid|surau)( · \d+ surau)?\) →<\/a>/)
     expect(html).toContain('Lihat semua')
     // Page weight guard: the island body was ~148 KB on 9 Dec 2026 (station pages on, 2 places per station).
     expect(html.length).toBeLessThan(160_000)
+  })
+  it('line picker: a tile per line, every line card still in the HTML, JS collapses them', () => {
+    const html = render(ON)
+    const tiles = [...html.matchAll(/<a href="#([a-z]+)" class="sp-tile"[^>]*><i>([A-Z]+)<\/i><b>([^<]+)<\/b><small>(\d+) masjid · (\d+) surau · (\d+) stesen<\/small><\/a>/g)]
+    expect(tiles.map((t) => t[2])).toEqual(data.lines.map((l) => l.code))
+    expect(tiles.find((t) => t[2] === 'KJ')![3]).toBe('LRT Kelana Jaya')
+    expect(tiles.find((t) => t[2] === 'MR')![3]).toBe('Monorel KL')
+    for (const l of data.lines) {
+      expect(html).toContain(`<section class="sp-line" id="${l.code.toLowerCase()}"`)
+      expect(html).toContain(`<a class="sp-swap" href="#pilih-laluan">Tukar laluan</a>`)
+    }
+    expect(html).toMatch(/^<main lang="ms" class="sp"><script>document\.currentScript\.parentNode\.classList\.add\('js'\)<\/script>/)
+    expect(html).toContain("location.hash.slice(1).replace(/^laluan-/,'')")
+    expect(html).not.toContain('sp-chips')
+    // The picker comes before the cards, the Jumaat block and the FAQ after them.
+    expect(html.indexOf('id="pilih-laluan"')).toBeLessThan(html.indexOf('class="sp-line"'))
+    expect(html.indexOf('id="solat-jumaat"')).toBeGreaterThan(html.lastIndexOf('class="sp-line"'))
   })
   it('the Solat Jumaat block lists masjids only, office stations first', () => {
     const v = stationPostView(data, OFF)
@@ -166,7 +183,7 @@ describe('JSON-LD', () => {
     expect(types).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage']))
     expect(ld['@graph'][0]).toMatchObject({ dateModified: data.updated, author: { name: 'Jejak Masjid' } })
     expect(jsonLdScript(ld)).not.toContain('<')
-    const kj = ld['@graph'].find((n) => n['@id'] === 'https://jejakmasjid.my/blog/masjid-dekat-stesen-lrt-mrt-ktm#laluan-kj')!
+    const kj = ld['@graph'].find((n) => n['@id'] === 'https://jejakmasjid.my/blog/masjid-dekat-stesen-lrt-mrt-ktm#kj')!
     expect((kj.itemListElement as unknown[])[0]).toEqual({
       '@type': 'ListItem',
       position: 1,
@@ -175,7 +192,7 @@ describe('JSON-LD', () => {
     })
     const kjLine = v.lines.find((l) => l.code === 'KJ')!
     expect(kj.numberOfItems).toBe(kjLine.withPlaces)
-    const sa = ld['@graph'].find((n) => String(n['@id']).endsWith('#laluan-sa'))!
+    const sa = ld['@graph'].find((n) => String(n['@id']).endsWith('#sa'))!
     const empty = v.lines.find((l) => l.code === 'SA')!.stationViews.filter((s) => s.total === 0).map((s) => `Stesen ${s.name}`)
     expect(empty.length).toBeGreaterThan(0)
     expect((sa.itemListElement as Array<{ name: string }>).some((i) => empty.includes(i.name))).toBe(false)

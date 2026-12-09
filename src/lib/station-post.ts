@@ -41,7 +41,11 @@ export function lineHeading(l: Pick<PostLine, 'code' | 'mode' | 'name'>) {
   const prefixed = l.name.startsWith(l.mode) || !l.name.startsWith('Laluan') ? l.name : `${l.mode} ${l.name}`
   return `${prefixed} (${l.code})`
 }
-export const lineAnchor = (code: string) => `laluan-${code.toLowerCase()}`
+/** The line card's id, and the blog deep link: /blog/masjid-dekat-stesen-lrt-mrt-ktm#kj opens that line. */
+export const lineAnchor = (code: string) => code.toLowerCase()
+/** Picker tile name: "LRT Kelana Jaya", "MRT Kajang", "Monorel KL", "KLIA Transit". */
+export const lineShortName = (l: Pick<PostLine, 'mode' | 'name'>) =>
+  l.name.startsWith('Laluan ') ? `${l.mode} ${l.name.slice('Laluan '.length)}` : l.name
 export const stationAnchor = (slug: string) => `stesen-${slug}`
 export const kindLabel = (k: PlaceKind) => (k === 'masjid' ? 'Masjid' : 'Surau')
 

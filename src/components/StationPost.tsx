@@ -1,11 +1,11 @@
-import { type MouseEvent, useCallback, useEffect, useState } from 'react'
+import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { createIsomorphicFn } from '@tanstack/react-start'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { BLOG_PATH, type BlogFlags, type BlogMeta } from '@/lib/blog'
 import { qrSvgPath } from '@/lib/qr'
 import { APP_STORE_URL, PLAY_STORE_URL, absoluteUrl } from '@/lib/site'
-import { type StationPostView, type ViewLine, type ViewPlace, type ViewStation, kindLabel, onColour } from '@/lib/station-post'
+import { type StationPostView, type ViewLine, type ViewPlace, type ViewStation, kindLabel, lineShortName, onColour } from '@/lib/station-post'
 import { renderStationPostHtml } from '@/lib/station-post-html'
 
 /**
@@ -19,11 +19,42 @@ import { renderStationPostHtml } from '@/lib/station-post-html'
  * client-side navigation the loader fetches the same HTML from the server. Import links carry what the sheet needs
  * (`data-s`, plus the line card's `data-c`) and one delegated click handler opens the sheet. Markup inside the island is
  * terse on purpose (short class names, CSS for the walk pill suffix) because rows repeat ~430 times.
+ *
+ * Line picker (owner 9 Dec 2026): the first screen is the header, the counts and a wrapping grid of line tiles. Every
+ * line card stays in the HTML (Google reads them all, and without JS every card shows and the tiles are plain anchors);
+ * an inline script marks <main> with `js` before first paint and CSS then shows only the open card (`.on`). Tapping a
+ * tile opens that card below the picker, closes the others and sets the hash with replaceState, so #kj deep links work.
+ * Each open card has a sticky "Tukar laluan" pill back to the picker.
  */
 
 export type Sheet = { title: string; sub: string; href: string; colour: string; code: string }
 
 const BODY_ID = 'sp-body'
+const PICKER_ID = 'pilih-laluan'
+
+/** Runs before first paint (first child of <main>): with JS only the open line card shows. */
+const JS_ON = "document.currentScript.parentNode.classList.add('js')"
+/** Runs right after the cards: opens the #kj (or old #laluan-kj) line before paint, so the browser can scroll to it. */
+const OPEN_FROM_HASH =
+  "(function(){var c=location.hash.slice(1).replace(/^laluan-/,'').toLowerCase(),s=c&&document.getElementById(c);" +
+  "if(s&&s.classList.contains('sp-line')){s.classList.add('on');var t=document.querySelector('.sp-tile[href=\"#'+c+'\"]');if(t)t.classList.add('on')}})()"
+
+/** Open one line card (closing any other) and mark its tile. Returns the card, or null for an unknown code. */
+function openLine(root: HTMLElement, code: string): HTMLElement | null {
+  const sec = code ? root.ownerDocument.getElementById(code) : null
+  if (!sec || !sec.classList.contains('sp-line') || !root.contains(sec)) return null
+  for (const el of root.querySelectorAll('.sp-line.on, .sp-tile.on')) {
+    el.classList.remove('on')
+    el.removeAttribute('aria-current')
+  }
+  sec.classList.add('on')
+  const tile = root.querySelector(`.sp-tile[href="#${code}"]`)
+  tile?.classList.add('on')
+  tile?.setAttribute('aria-current', 'true')
+  return sec
+}
+const hashCode = () => location.hash.slice(1).replace(/^laluan-/, '').toLowerCase()
+const scrollBehavior = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 function Badge({ code }: { code: string }) {
   return <i className={`b-${code}`}>{code}</i>
@@ -110,6 +141,9 @@ function LineCard({ l }: { l: ViewLine }) {
           <StationRow key={s.slug} s={s} />
         ))}
       </ol>
+      <a className="sp-swap" href={`#${PICKER_ID}`}>
+        Tukar laluan
+      </a>
     </section>
   )
 }
@@ -159,9 +193,44 @@ export function StationPost({ slug, flags, html }: { slug: string; flags: BlogFl
       '',
   )
   const [sheet, setSheet] = useState<Sheet | null>(null)
+  // The inline script does not run when the island arrives by client navigation, so mark <main> here too, then open
+  // the line named in the hash.
+  useLayoutEffect(() => {
+    const main = document.querySelector<HTMLElement>(`#${BODY_ID} > main.sp`)
+    if (!main) return
+    main.classList.add('js')
+    const fromHash = (behavior: ScrollBehavior) => {
+      const sec = openLine(main, hashCode())
+      if (sec) sec.scrollIntoView({ behavior, block: 'start' })
+    }
+    fromHash('auto')
+    const onHash = () => fromHash(scrollBehavior())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [body])
   const onClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
-    const s = sheetFor(e.target as Element)
+    const target = e.target as Element
+    const main = e.currentTarget.querySelector<HTMLElement>('main.sp')
+    const tile = target.closest<HTMLAnchorElement>('a.sp-tile')
+    if (tile && main) {
+      const code = tile.hash.slice(1)
+      const sec = openLine(main, code)
+      if (!sec) return
+      e.preventDefault()
+      // One history entry for the page, not one per tap. TanStack Router wraps history.replaceState and would re-run
+      // the loader (re-fetching and re-mounting the island) on each tap, so call the unwrapped method; the router's
+      // state object is kept.
+      History.prototype.replaceState.call(history, history.state, '', `#${code}`)
+      sec.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+      return
+    }
+    if (target.closest('a.sp-swap')) {
+      e.preventDefault()
+      document.getElementById(PICKER_ID)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+      return
+    }
+    const s = sheetFor(target)
     if (!s) return
     e.preventDefault()
     setSheet(s)
@@ -236,6 +305,7 @@ export function StationPostBody({ meta, view }: { meta: Pick<BlogMeta, 'title'>;
   const c = view.counts
   return (
     <main lang="ms" className="sp">
+      <script dangerouslySetInnerHTML={{ __html: JS_ON }} />
       <style>{badgeCss(view.colours)}</style>
       <article>
         <header className="sp-head">
@@ -245,12 +315,6 @@ export function StationPostBody({ meta, view }: { meta: Pick<BlogMeta, 'title'>;
           <h1>{meta.title}</h1>
           <p className="sp-updated">
             Dikemas kini <time dateTime={view.updated}>{view.updatedLabel}</time>
-          </p>
-          <p className="sp-lede">
-            {c.masjid} masjid dan {c.surau} surau dalam 15 minit jalan kaki dari {c.stations} stesen LRT, MRT, KTM, Monorel,
-            KLIA Transit dan BRT di Lembah Klang, disusun ikut {c.lines} laluan. Setiap stesen ada minit berjalan kaki dan
-            pintu keluar, masjid dahulu kemudian surau. Berbuka dekat tempat kerja, tarawih di masjid baharu, atau Maghrib
-            sebelum pulang.
           </p>
           <div className="sp-stats">
             <div>
@@ -272,16 +336,31 @@ export function StationPostBody({ meta, view }: { meta: Pick<BlogMeta, 'title'>;
           </div>
         </header>
 
-        <nav className="sp-chips" aria-label="Laluan">
-          {view.lines.map((l) => (
-            <a key={l.code} href={`#${l.anchor}`} className="sp-chip">
-              <span className="sp-chip-code" style={{ background: l.colour, color: l.onColour }}>
-                {l.code}
-              </span>
-              {l.mode === 'Monorel' ? 'Monorel' : l.name.replace(/^Laluan /, '')}
-            </a>
-          ))}
+        <nav className="sp-pick" id={PICKER_ID} aria-label="Pilih laluan">
+          <h2>Pilih laluan</h2>
+          <p className="sp-note">Ketik laluan untuk lihat stesen, masjid dan surau.</p>
+          <div className="sp-tiles">
+            {view.lines.map((l) => (
+              <a
+                key={l.code}
+                href={`#${l.anchor}`}
+                className="sp-tile"
+                style={{ ['--c' as string]: l.colour, ['--on' as string]: l.onColour }}
+              >
+                <i>{l.code}</i>
+                <b>{lineShortName(l)}</b>
+                <small>
+                  {l.masjid} masjid · {l.surau} surau · {l.stationViews.length} stesen
+                </small>
+              </a>
+            ))}
+          </div>
         </nav>
+
+        {view.lines.map((l) => (
+          <LineCard key={l.code} l={l} />
+        ))}
+        <script dangerouslySetInnerHTML={{ __html: OPEN_FROM_HASH }} />
 
         {view.jumaat.length > 0 && (
           <section className="sp-jumaat" aria-labelledby="solat-jumaat">
@@ -314,12 +393,13 @@ export function StationPostBody({ meta, view }: { meta: Pick<BlogMeta, 'title'>;
           </section>
         )}
 
-        {view.lines.map((l) => (
-          <LineCard key={l.code} l={l} />
-        ))}
-
         <section className="sp-prose" aria-labelledby="cara-membaca">
           <h2 id="cara-membaca">Cara membaca senarai ini</h2>
+          <p>
+            {c.masjid} masjid dan {c.surau} surau dalam 15 minit jalan kaki dari {c.stations} stesen LRT, MRT, KTM, Monorel,
+            KLIA Transit dan BRT di Lembah Klang, disusun ikut {c.lines} laluan. Setiap stesen ada minit berjalan kaki dan pintu keluar, masjid dahulu kemudian surau. Berbuka dekat tempat kerja,
+            tarawih di masjid baharu, atau Maghrib sebelum pulang.
+          </p>
           <ul>
             <li>Minit berjalan kaki dikira ikut laluan pejalan kaki sebenar dari pintu stesen, bukan jarak garis lurus.</li>
             <li>

@@ -179,6 +179,12 @@ the loader carries only `{ flags }`, the client keeps the server DOM (innerHTML 
 fetches the HTML with `loadStationPostHtml`. The sheet is opened by one delegated click handler that reads the page text
 (`sheetFor`). Keep the island markup terse (short classes under `.sp-track`, badge colours in one `<style>`): rows repeat ~430
 times. Do not put station data back into loader data or head(). 9 Dec 2026: 508 KB -> 200 KB raw (60 KB -> 30 KB gzip).
+Line picker (owner, 9 Dec 2026): the first screen is the header, counts and a wrapping tile grid (2 columns mobile, 3 from
+640px; no sideways scrolling). Every line card stays in the server HTML (SEO, and readable without JS); an inline script adds
+`js` to `<main>` before paint and CSS hides every card but `.on`. A tile tap opens its card below the picker and sets the
+hash (`#kj`; old `#laluan-kj` still works) with `History.prototype.replaceState`, because TanStack's wrapped replaceState
+would re-run the loader and re-mount the island; for the same reason the route has `shouldReload: false`. Each card ends
+with a sticky "Tukar laluan" pill back to `#pilih-laluan`. `html` already has `scroll-padding-top`, so no scroll-margin.
 `/laluan/<code>` uses the same idea with async data: `lineIslandLoader` returns head fields + body HTML (with the JSON-LD);
 during SSR the route stashes the HTML (`lib/island.ts`) and the loader data carries only an id, a client-side navigation
 gets the HTML in the loader data. Place rows (`.sx-r`) and the line list (`.sx-st`) use terse markup + CSS in styles.css.

@@ -16,6 +16,9 @@ export const Route = createFileRoute('/blog/$slug')({
       return { ...post, html: await loadStationPostHtml({ data: { slug: params.slug } }) }
     return { ...post, html: undefined }
   },
+  // A hash change (the station post's #kj line links) must not re-run the loader: that would re-fetch and re-mount the
+  // static island. A different slug is a new match and still loads.
+  shouldReload: false,
   headers: () => ({ 'Cache-Control': 'public, max-age=300' }),
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] }
