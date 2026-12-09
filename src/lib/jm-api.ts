@@ -119,6 +119,19 @@ export const getVenuePage = (slug: string) =>
     : Promise.resolve({ status: 404, body: null })
 export const getVenueSitemap = () =>
   apiGet<VenueSitemap>('/api/public/venue-sitemap', { ttl: 60 })
+// JM-005 station/line pages. Same 60 s cache and purge tag as the masjid pages; the backend flag
+// TRANSIT_STATIONS_ENABLED off answers 404 (cached as a 404 for up to 60 s, like a missing masjid).
+const STATION_SLUG_SHAPE = /^(?!-)(?!.*--)(?!.*-$)[a-z0-9-]{2,100}$/
+export const getStationPage = (slug: string) =>
+  STATION_SLUG_SHAPE.test(slug)
+    ? apiGet<unknown>(`/api/public/stations/${slug}`, { ttl: 60 })
+    : Promise.resolve({ status: 404, body: null })
+export const getLinePage = (code: string) =>
+  /^[A-Z]{2,5}$/.test(code)
+    ? apiGet<unknown>(`/api/public/lines/${code}`, { ttl: 60 })
+    : Promise.resolve({ status: 404, body: null })
+export const getStationSitemap = () =>
+  apiGet<unknown>('/api/public/station-sitemap', { ttl: 60 })
 export const getFacilityCatalogue = () =>
   apiGet<FacilityCatalogueItem[]>('/api/facilities', { ttl: 60 })
 export const getProgram = (id: string) =>

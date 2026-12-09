@@ -144,6 +144,25 @@ update that assertion in the same change.
   `lang="ms"`. The site's own import buttons (blog, station/line pages) stay hidden until the app build with `/wishlist`
   links is live in both stores. Never log the code.
 
+**Station and line pages** (JM-005, masjid-transit SPEC §2/§3; backend JM-003 `/api/public/stations|lines|station-sitemap`).
+Gate: Worker var `STATION_PAGES_ENABLED`, exactly `"true"` = on; ships `"false"` in `wrangler.jsonc`. Off = `/stesen/*`,
+`/laluan/*` and `/sitemaps/stations` 404 before any backend call, the sitemap index leaves it out, and the masjid page has no
+"Stesen terdekat" block. JM-006 (blog) reads the same var to decide whether to link `/stesen` pages: do not rename it.
+The backend's `TRANSIT_STATIONS_ENABLED` must be on too (off = backend 404 = page 404). **Masjid only** (owner, 9 Dec 2026):
+the backend filters to `masjid`; copy says "masjid", never "masjid dan surau"; never add surau back on the web side.
+- `lib/stations.ts` (validators, Malay labels, JSON-LD, sitemap list), `lib/stations-loaders.ts` (loaders; kept out of
+  `stations-server.ts` so the client bundle never imports `worker-env`), `lib/station-seo.ts`, `components/StationPages.tsx`.
+- `/stesen/<slug>`: "Masjid dekat Stesen LRT Pasar Seni" (mode from line codes, none for 3+ modes); masjids by walk with
+  "Pintu A · 5 min jalan kaki · 420 m", an "anggaran" pill when `confidence` is `check`, Solat Jumaat Ya/Tidak (`holdsJumaat`),
+  Google embed map on the station point, today's prayer times at the station, links to its lines, the attribution
+  ("Data GTFS: data.gov.my") plus an OpenStreetMap credit. JSON-LD TrainStation + ItemList.
+- `/laluan/<code>`: stations in line order (`seq`), each with its masjids (<= 20). Lower-case URL; upper case 301s. JSON-LD ItemList.
+- Indexing: a station with no masjid in 15 min, or a line with < 3 such stations, is `noindex, follow`; `/sitemaps/stations`
+  lists only the backend's sitemap items (lines first, then stations).
+- Masjid page: `nearestStations` (<= 3) is stripped from the page payload and validated beside it; shown as "Stesen terdekat"
+  only when the key is present and the web flag is on.
+- "Simpan ke JM Wishlist" (to `/wishlist/stesen|laluan/...`) shows only with `WISHLIST_APP_LINKS="true"`.
+
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`
 otherwise. Never publish placeholder IDs — the OS caches a bad document. The app claims only

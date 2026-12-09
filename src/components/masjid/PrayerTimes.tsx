@@ -13,7 +13,14 @@ import {
  * because the visitor's clock is unknown until hydration. After hydration the next
  * prayer is marked and the countdown updates once a minute.
  */
-export default function PrayerTimes({ prayers }: { prayers: Record<string, string> }) {
+export default function PrayerTimes({
+  prayers,
+  title = 'Prayer times today',
+}: {
+  prayers: Record<string, string>
+  /** Section heading; the Malay station pages pass "Waktu solat hari ini". */
+  title?: string
+}) {
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
@@ -30,7 +37,7 @@ export default function PrayerTimes({ prayers }: { prayers: Record<string, strin
   return (
     <section aria-labelledby="prayer-times-title">
       <h2 id="prayer-times-title" className="m-h2">
-        Prayer times today
+        {title}
       </h2>
       <dl className="m-pt">
         {PRAYER_KEYS.map((key) => {
