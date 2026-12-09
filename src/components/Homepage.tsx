@@ -10,6 +10,7 @@ import Cta from './Cta'
 import Footer from './Footer'
 import PublicStats from './PublicStats'
 import CollaborationBand from './CollaborationBand'
+import BlogTeaser from './BlogTeaser'
 import type { PublicStats as Stats } from '@/lib/public-stats'
 import { t, type Locale, HOME_ALTERNATES } from '@/lib/i18n'
 import { faqStructuredData, seo } from '@/lib/seo'
@@ -21,7 +22,7 @@ export function homepageHead(locale: Locale) {
 }
 
 export default function Homepage({ locale, stats = null }: { locale: Locale; stats?: Stats | null }) {
-  return <><Header /><main id="main-content"><Hero locale={locale} /><TrustStrip locale={locale} /><PublicStats locale={locale} stats={stats} /><Features locale={locale} /><Reviews locale={locale} /><Media locale={locale} /><CollaborationBand locale={locale} /><Ecosystem locale={locale} /><Faq locale={locale} /><Cta locale={locale} /></main><Footer />
+  return <><Header /><main id="main-content"><Hero locale={locale} /><TrustStrip locale={locale} /><PublicStats locale={locale} stats={stats} /><Features locale={locale} /><Reviews locale={locale} /><BlogTeaser locale={locale} /><Media locale={locale} /><CollaborationBand locale={locale} /><Ecosystem locale={locale} /><Faq locale={locale} /><Cta locale={locale} /></main><Footer />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData(t(locale).faq.items)) }} />
   </>
 }
