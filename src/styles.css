@@ -912,3 +912,111 @@
 
 .public-stats { font-variant-numeric: tabular-nums; }
 .stats-bar { background: #00A9A5; }
+
+/* JM-006 blog post "Masjid & Surau Berdekatan Stesen", design A (sketch 096). Prefix sp-. */
+@layer components {
+  .sp, .sp-sheet-wrap { --jm: #06766f; --jm-soft: #e3f3f1; --ink: #172320; --faint: #8a9490; --paper: #fbfaf6; }
+  .sp { background: var(--paper); font-family: var(--font-display); color: var(--ink); }
+  .sp article { max-width: 44rem; margin: 0 auto; padding: 0 0 3rem; }
+  .sp-head { padding: 1.25rem 1.1rem 0.5rem; }
+  .sp-crumb { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--faint); }
+  .sp-crumb a:hover { color: var(--jm); }
+  .sp h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 900; margin: 0.4rem 0 0.35rem; color: var(--ink); text-wrap: balance; }
+  .sp-updated { font-size: 0.8rem; font-weight: 700; color: var(--jm); margin-bottom: 0.6rem; }
+  .sp-lede { font-size: 0.95rem; line-height: 1.6; color: #33413d; margin-bottom: 0.9rem; }
+  .sp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+  .sp-stats div { background: #fff; border: 1px solid #e6ebe9; border-radius: 14px; padding: 0.5rem 0.3rem; text-align: center; }
+  .sp-stats b { display: block; font-size: 1.25rem; font-weight: 900; color: var(--jm); }
+  .sp-stats span { font-size: 0.7rem; font-weight: 700; color: #5e6b67; }
+  .sp-chips { position: sticky; top: var(--sp-sticky, 4rem); z-index: 5; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.6rem 1.1rem; margin-top: 0.9rem; background: rgb(251 250 246 / 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e6ebe9; scrollbar-width: none; }
+  .sp-chip { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.3rem 0.7rem 0.3rem 0.3rem; background: #fff; border: 1.5px solid #e6ebe9; font-weight: 800; font-size: 0.78rem; color: var(--ink); }
+  .sp-chip-code { min-width: 1.75rem; height: 1.4rem; padding: 0 0.35rem; border-radius: 999px; display: grid; place-items: center; font-size: 0.68rem; font-weight: 900; }
+  .sp h2 { font-weight: 900; }
+  .sp-jumaat { margin: 1rem 0.9rem 0.5rem; background: #fff; border: 1px solid #e6ebe9; border-radius: 22px; padding: 1rem; }
+  .sp-jumaat h2 { font-size: 1.2rem; color: var(--ink); }
+  .sp-note { font-size: 0.8rem; color: #5e6b67; margin: 0.15rem 0 0.6rem; }
+  .sp-jumaat li { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0; border-top: 1px dashed #e6ebe9; }
+  .sp-jumaat li:first-child { border-top: 0; }
+  .sp-jumaat .sp-xl { flex: none; width: 4.6rem; flex-wrap: wrap; margin-top: 0.1rem; }
+  .sp-line { margin: 1rem 0.9rem 0.5rem; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid #e6ebe9; box-shadow: 0 6px 18px rgb(20 40 35 / 0.06); scroll-margin-top: 7.5rem; }
+  .sp-linehead { background: var(--c); color: var(--on); padding: 1rem 1rem 0.9rem; position: relative; }
+  .sp-linehead h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 3.4rem 0.2rem 0; color: inherit; }
+  .sp-linehead h2 a { color: inherit; }
+  .sp-linehead h2 a:hover { text-decoration: underline; }
+  .sp-meta { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
+  .sp-code { position: absolute; right: 0.9rem; top: 0.9rem; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: rgb(255 255 255 / 0.22); display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; }
+  .sp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-weight: 800; border-radius: 14px; cursor: pointer; text-decoration: none; }
+  .sp-btn-import { margin-top: 0.75rem; width: 100%; padding: 0.75rem; background: #fff; color: var(--ink); font-size: 0.9rem; }
+  .sp-btn-import:hover { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6); }
+  .sp-btn-small { flex: none; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: #fff; color: var(--jm); border: 1.5px solid var(--jm); }
+  .sp-btn-primary { width: 100%; padding: 0.8rem; background: var(--jm); color: #fff; font-size: 0.95rem; margin-top: 0.4rem; }
+  .sp-track { padding: 0.5rem 0.9rem 0.4rem; }
+  .sp-stn { position: relative; padding: 0.35rem 0 0.75rem 1.9rem; }
+  .sp-stn::before { content: ''; position: absolute; left: 0.56rem; top: 0; bottom: 0; width: 6px; background: var(--c); }
+  .sp-stn:first-child::before { top: 0.9rem; border-radius: 6px 6px 0 0; }
+  .sp-stn:last-child::before { bottom: calc(100% - 1.1rem); }
+  .sp-node { position: absolute; left: 0.19rem; top: 0.5rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; border: 4px solid var(--c); z-index: 1; }
+  .sp-xchg .sp-node { width: 1.375rem; height: 1.375rem; left: 0.06rem; top: 0.38rem; border-color: var(--ink); }
+  .sp-empty { padding-bottom: 0.35rem; }
+  .sp-empty .sp-node { border-color: #c9d0cd; background: #f3f5f4; width: 0.875rem; height: 0.875rem; left: 0.31rem; top: 0.62rem; border-width: 3px; }
+  .sp-empty.sp-xchg .sp-node { border-color: #9aa4a0; width: 1.125rem; height: 1.125rem; left: 0.19rem; top: 0.5rem; }
+  .sp-row1 { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; }
+  .sp-sname { flex: 1; font-weight: 900; font-size: 1rem; line-height: 1.25; color: var(--ink); margin: 0; }
+  .sp-sname a:hover { color: var(--jm); text-decoration: underline; }
+  .sp-empty .sp-sname { color: #9aa4a0; font-weight: 800; font-size: 0.9rem; }
+  .sp-none { font-size: 0.75rem; color: #aab3af; font-weight: 700; margin-top: 0.05rem; }
+  .sp-xl { display: inline-flex; gap: 0.2rem; }
+  .sp-badge { display: inline-flex; align-items: center; height: 1.25rem; padding: 0 0.4rem; border-radius: 6px; font-size: 0.66rem; font-weight: 900; }
+  .sp-badge.sp-dim { opacity: 0.55; }
+  .sp-places { margin-top: 0.35rem; display: grid; gap: 0.4rem; }
+  .sp-place { background: #fff; border: 1px solid #e6ebe9; border-radius: 14px; padding: 0.55rem 0.7rem; }
+  .sp-place-top { display: flex; align-items: flex-start; gap: 0.45rem; }
+  .sp-kind { flex: none; margin-top: 0.1rem; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.1rem 0.4rem; border-radius: 6px; }
+  .sp-kind-masjid { background: var(--jm); color: #fff; }
+  .sp-kind-surau { background: var(--jm-soft); color: var(--jm); }
+  .sp-pname { flex: 1; font-weight: 800; font-size: 0.92rem; line-height: 1.3; color: var(--ink); }
+  a.sp-pname:hover { color: var(--jm); text-decoration: underline; }
+  .sp-walk { flex: none; font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--jm-soft); color: var(--jm); white-space: nowrap; }
+  .sp-walk.sp-est { background: #fbf1dc; color: #8a5d00; }
+  .sp-wording { font-size: 0.78rem; color: #5e6b67; margin-top: 0.2rem; line-height: 1.4; }
+  .sp-est-tag { font-size: 0.66rem; font-weight: 800; color: #8a5d00; text-transform: uppercase; letter-spacing: 0.04em; }
+  .sp-more { display: inline-block; margin-top: 0.4rem; font-size: 0.8rem; font-weight: 800; color: var(--jm); }
+  .sp-more:hover { text-decoration: underline; }
+  .sp-prose { margin: 1.5rem 1.1rem 0; color: #33413d; font-size: 0.95rem; line-height: 1.65; }
+  .sp-prose h2 { font-size: 1.3rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .sp-prose h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin: 1rem 0 0.25rem; }
+  .sp-prose p { margin-bottom: 0.7rem; }
+  .sp-prose ul { list-style: disc; padding-left: 1.2rem; }
+  .sp-prose li { margin-bottom: 0.4rem; }
+  .sp-prose a { color: var(--jm); font-weight: 700; text-decoration: underline; }
+  .sp-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; font-family: var(--font-display); color: var(--ink); }
+  .sp-scrim { position: absolute; inset: 0; background: rgb(10 20 18 / 0.45); border: 0; }
+  .sp-sheet { position: relative; width: 100%; max-width: 28rem; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 0.6rem 1.1rem 1.3rem; animation: sp-up 0.25s ease; }
+  @keyframes sp-up { from { transform: translateY(40px); opacity: 0.4; } }
+  .sp-grab { width: 2.5rem; height: 5px; border-radius: 3px; background: #d6dcda; margin: 0 auto 0.75rem; }
+  .sp-ticket { border-radius: 18px; padding: 0.9rem; position: relative; overflow: hidden; }
+  .sp-ticket h3 { font-size: 1.1rem; font-weight: 900; margin: 0 2.5rem 0 0; }
+  .sp-ticket p { font-size: 0.8rem; font-weight: 700; opacity: 0.92; margin-top: 0.2rem; }
+  .sp-stamp { position: absolute; right: 0.75rem; bottom: -0.5rem; font-size: 3.2rem; opacity: 0.2; font-weight: 900; }
+  .sp-steps { margin: 0.8rem 0 0.5rem; display: grid; gap: 0.45rem; counter-reset: sp; }
+  .sp-steps li { counter-increment: sp; display: flex; gap: 0.6rem; font-size: 0.85rem; color: #33413d; }
+  .sp-steps li::before { content: counter(sp); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--jm-soft); color: var(--jm); display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; }
+  .sp-qr { display: none; }
+  .sp-fine { font-size: 0.75rem; color: var(--faint); margin-top: 0.7rem; text-align: center; }
+  .sp-stores { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+  .sp-stores img { height: 2.5rem; width: auto; }
+  .sp-close { display: block; margin: 0.8rem auto 0; font-weight: 800; font-size: 0.85rem; color: #5e6b67; }
+  @media (min-width: 640px) {
+    .sp-chips { top: 6rem; }
+    .sp-line, .sp-jumaat { scroll-margin-top: 10rem; }
+  }
+  @media (min-width: 768px) {
+    .sp h1 { font-size: 2.4rem; }
+    .sp-sheet-wrap { align-items: center; }
+    .sp-sheet { border-radius: 24px; }
+    .sp-grab { display: none; }
+    .sp-qr { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.9rem; padding: 0.75rem; border: 1px solid #e6ebe9; border-radius: 16px; }
+    .sp-qr svg { width: 7.5rem; height: 7.5rem; flex: none; }
+    .sp-qr p { font-size: 0.82rem; color: #5e6b67; }
+  }
+}

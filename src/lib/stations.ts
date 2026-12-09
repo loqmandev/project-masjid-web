@@ -4,8 +4,9 @@ import { holdsJumaat } from './masjid-seo'
 /**
  * Station and line pages (JM-005, masjid-transit SPEC §2 and §3). Pure helpers: payload validation, labels,
  * JSON-LD and sitemap XML. The backend (`/api/public/stations/:slug`, `/api/public/lines/:code`,
- * `/api/public/station-sitemap`) lists masjid only (owner, 9 Dec 2026): copy here says "masjid", never
- * "masjid dan surau". Gate: web var STATION_PAGES_ENABLED, exactly "true" = on (JM-006 reads the same var).
+ * `/api/public/station-sitemap`) lists masjid, surau and mini surau (owner, 9 Dec 2026, backend JM-012), masjids first;
+ * pages show a Masjid section then a Surau section ("mini surau" shows as Surau). Gate: web var STATION_PAGES_ENABLED,
+ * exactly "true" = on (JM-006 reads the same var).
  */
 
 export const STATION_SLUG = /^(?!-)(?!.*--)(?!.*-$)[a-z0-9-]{2,100}$/
@@ -111,12 +112,17 @@ export function validatePlace(v: unknown): StationPlace | null {
     confidence: confidence(v.confidence),
   }
 }
+/** "masjid" for a masjid (or no type), "surau" for surau / mini surau. */
+export const placeKind = (p: Pick<StationPlace, 'type'>): 'masjid' | 'surau' =>
+  p.type == null || p.type === 'masjid' ? 'masjid' : 'surau'
+const kindRank = (p: Pick<StationPlace, 'type'>) => (placeKind(p) === 'masjid' ? 0 : 1)
+/** Masjids first, then suraus; each by walk, then name (same order as the backend). */
 const places = (v: unknown, max: number) =>
   (Array.isArray(v) ? v : [])
     .slice(0, max)
     .map(validatePlace)
     .filter((p): p is StationPlace => p !== null)
-    .sort((a, b) => a.walkM - b.walkM || a.name.localeCompare(b.name))
+    .sort((a, b) => kindRank(a) - kindRank(b) || a.walkM - b.walkM || a.name.localeCompare(b.name))
 
 function station(v: unknown): Station | null {
   if (!isObj(v)) return null
@@ -134,7 +140,7 @@ export function validateStationPage(body: unknown): StationPage | null {
   const st = station(body.station)
   if (!st) return null
   const list = places(body.places, 100)
-  // Index only with at least one masjid in walking distance, whatever the payload says.
+  // Index only with at least one masjid or surau in walking distance, whatever the payload says.
   return { station: st, places: list, indexable: body.indexable === true && list.length > 0, attribution: attribution(body.attribution) }
 }
 
@@ -215,12 +221,23 @@ export function stationLabel(s: { name: string; lines: Array<Pick<LineRef, 'code
 /** "LRT Kelana Jaya Line" → "LRT Kelana Jaya" (same rule as the JM Wishlist line template). */
 export const lineDisplayName = (name: string) => name.replace(/\s+line$/i, '').trim()
 
-export const stationTitle = (s: Station) => `Masjid dekat ${stationLabel(s)}`
-export const lineTitle = (l: LineRef) => `Masjid sepanjang laluan ${lineDisplayName(l.name)}`
+export const stationTitle = (s: Station) => `Masjid & Surau dekat ${stationLabel(s)}`
+export const lineTitle = (l: LineRef) => `Masjid & Surau sepanjang laluan ${lineDisplayName(l.name)}`
+
+/** "2 masjid dan 3 surau", "2 masjid", "3 surau" (empty for none). */
+export function placeCounts(list: Array<Pick<StationPlace, 'type'>>) {
+  const m = list.filter((p) => placeKind(p) === 'masjid').length
+  const s = list.length - m
+  return [m && `${m} masjid`, s && `${s} surau`].filter(Boolean).join(' dan ')
+}
 
 /** "Pintu A · 5 min jalan kaki", or "5 min jalan kaki" without a named exit. */
 export function walkLabel(p: { exitName: string | null; walkMin: number }) {
   return `${p.exitName ? `${p.exitName} · ` : ''}${p.walkMin} min jalan kaki`
+}
+/** Masjid page "Stesen terdekat": "6 minit (Pintu A)", or "6 minit" without a named exit. */
+export function nearestWalkLabel(p: { exitName: string | null; walkMin: number }) {
+  return `${p.walkMin} minit${p.exitName ? ` (${p.exitName})` : ''}`
 }
 /** confidence=check: the walk is shown with the "anggaran" label (SPEC §3, distance honesty). */
 export const isEstimate = (p: { confidence: Confidence }) => p.confidence !== 'high'
@@ -241,16 +258,17 @@ export const placeHoldsJumaat = (p: Pick<StationPlace, 'type' | 'name'>) => hold
 
 export function stationDescription(p: StationPage) {
   const label = stationLabel(p.station)
-  if (!p.places.length) return `Masjid dalam jarak berjalan kaki dari ${label}, dengan waktu solat hari ini.`
+  if (!p.places.length) return `Masjid dan surau dalam jarak berjalan kaki dari ${label}, dengan waktu solat hari ini.`
   const first = p.places[0]
   const more = p.places.length > 1 ? ` dan ${p.places.length - 1} lagi` : ''
-  return `${p.places.length} masjid dalam 15 minit berjalan kaki dari ${label}: ${first.name}${more}. Pintu keluar, masa berjalan dan waktu solat hari ini.`
+  return `${placeCounts(p.places)} dalam 15 minit berjalan kaki dari ${label}: ${first.name}${more}. Pintu keluar, masa berjalan dan waktu solat hari ini.`
 }
 
 export function lineDescription(p: LinePage) {
   const withPlaces = p.stations.filter((s) => s.places.length > 0)
-  const total = new Set(withPlaces.flatMap((s) => s.places.map((x) => x.slug ?? x.name))).size
-  return `${total} masjid di ${withPlaces.length} stesen sepanjang laluan ${lineDisplayName(p.line.name)}, stesen demi stesen, dalam 15 minit berjalan kaki.`
+  const seen = new Map<string, StationPlace>()
+  for (const s of withPlaces) for (const x of s.places) seen.set(x.slug ?? x.name, x)
+  return `${placeCounts([...seen.values()])} di ${withPlaces.length} stesen sepanjang laluan ${lineDisplayName(p.line.name)}, stesen demi stesen, dalam 15 minit berjalan kaki.`
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -262,7 +280,8 @@ function placeItem(p: StationPlace, position: number) {
     '@type': 'ListItem',
     position,
     item: {
-      '@type': 'Mosque',
+      // A surau is a prayer hall, not a mosque: PlaceOfWorship (the parent type) for it.
+      '@type': placeKind(p) === 'masjid' ? 'Mosque' : 'PlaceOfWorship',
       name: p.name,
       ...(p.slug ? { url: absoluteUrl(`/masjid/${p.slug}`) } : {}),
       geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
@@ -270,7 +289,7 @@ function placeItem(p: StationPlace, position: number) {
   }
 }
 
-/** TrainStation + ItemList of its masjids (nearest walk first). */
+/** TrainStation + ItemList of its places (masjids first, then suraus; each nearest walk first). */
 export function stationJsonLd(p: StationPage) {
   const url = absoluteUrl(stationPath(p.station.slug))
   return {

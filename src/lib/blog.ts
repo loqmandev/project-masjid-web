@@ -15,6 +15,8 @@ export type BlogMeta = {
   description: string
   datePublished: string
   dateModified: string
+  /** `stations`: the post renders from `<slug>.stations.json` with StationPost (JM-006 design A), not markdown. */
+  layout?: 'stations'
 }
 export type BlogPost = BlogMeta & { body: string }
 export type BlogFlags = { stationPages: boolean; wishlist: boolean }
@@ -47,7 +49,8 @@ export function parsePost(slug: string, raw: string): BlogPost {
   if (!BLOG_SLUG.test(slug)) throw new Error(`blog ${slug}: bad slug`)
   if (!title || !description) throw new Error(`blog ${slug}: title and description are required`)
   if (!DATE.test(datePublished ?? '') || !DATE.test(dateModified)) throw new Error(`blog ${slug}: bad date`)
-  return { slug, title, description, datePublished, dateModified, body: m[2] }
+  if (meta.layout && meta.layout !== 'stations') throw new Error(`blog ${slug}: unknown layout`)
+  return { slug, title, description, datePublished, dateModified, ...(meta.layout ? { layout: 'stations' as const } : {}), body: m[2] }
 }
 
 // ---------- markdown ----------

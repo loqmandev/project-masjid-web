@@ -51,7 +51,7 @@ it('block links each station page with walk, exit and the anggaran label', () =>
   expect(html).toContain('Stesen terdekat')
   expect(html).toContain('href="/stesen/pasar-seni"')
   expect(html).toContain('Stesen LRT Pasar Seni')
-  expect(html).toContain('Pintu A · 6 min jalan kaki')
+  expect(html).toContain('Stesen LRT Pasar Seni</a><span class="text-sm text-muted-foreground">, 6 minit (Pintu A)</span>')
   expect(html.match(/anggaran/g)).toHaveLength(1)
   expect(renderToStaticMarkup(createElement(NearestStationsBlock, { stations: [] }))).toBe('')
 })

@@ -1,7 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import { notFound } from '@tanstack/react-router'
 import { type BlogEnv, blogFlags, gateBlocks, parseMarkdown } from './blog'
-import { getPost, postMetas } from './blog-posts'
+import { getPost, getStationData, postMetas } from './blog-posts'
+import { stationPostView } from './station-post'
 import { getWorkerEnv } from './worker-env'
 
 async function flags() {
@@ -17,5 +18,12 @@ export const loadBlogPost = createServerFn({ method: 'GET' })
     const post = getPost(data.slug)
     if (!post) throw notFound()
     const { body, ...meta } = post
-    return { meta, blocks: gateBlocks(parseMarkdown(body), await flags()) }
+    const f = await flags()
+    if (meta.layout === 'stations') {
+      const data = getStationData(meta.slug)
+      if (!data) throw notFound()
+      // dateModified follows the data, so the visible date and the JSON-LD agree.
+      return { meta: { ...meta, dateModified: data.updated }, blocks: [], stations: stationPostView(data, f) }
+    }
+    return { meta, blocks: gateBlocks(parseMarkdown(body), f), stations: null }
   })

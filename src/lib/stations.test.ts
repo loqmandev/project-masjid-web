@@ -84,24 +84,31 @@ describe('labels', () => {
     expect(distanceLabel(418)).toBe('420 m')
     expect(distanceLabel(1180)).toBe('1.2 km')
   })
-  it('station titles say masjid only, with the mode', () => {
+  it('station titles say masjid & surau, with the mode', () => {
     expect(stationTitle({ slug: 'pasar-seni', name: 'Pasar Seni', lat: 0, lng: 0, lines: [KJ] })).toBe(
-      'Masjid dekat Stesen LRT Pasar Seni',
+      'Masjid & Surau dekat Stesen LRT Pasar Seni',
     )
     expect(stationLabel({ name: 'Sentul (KTM)', lines: [{ code: 'KB' }] })).toBe('Stesen KTM Sentul')
     expect(stationLabel({ name: 'Bandar Tasik Selatan', lines: [{ code: 'SP' }, { code: 'KB' }, { code: 'ERL' }] })).toBe(
       'Stesen Bandar Tasik Selatan',
     )
-    expect(lineTitle({ code: 'KJ', name: 'LRT Kelana Jaya Line', colour: null })).toBe('Masjid sepanjang laluan LRT Kelana Jaya')
-    expect(stationTitle(validateStationPage(stationBody())!.station)).not.toMatch(/surau/i)
+    expect(lineTitle({ code: 'KJ', name: 'LRT Kelana Jaya Line', colour: null })).toBe('Masjid & Surau sepanjang laluan LRT Kelana Jaya')
   })
 })
 
 describe('validation', () => {
-  it('station page: sorts by walk, drops bad places, keeps attribution', () => {
-    const body = stationBody({ places: [place({ walkM: 900, name: 'B' }), { name: 'bad' }, place({ walkM: 100, name: 'A' })] })
+  it('station page: masjids first then suraus, each by walk; drops bad places, keeps attribution', () => {
+    const body = stationBody({
+      places: [
+        place({ walkM: 900, name: 'B' }),
+        { name: 'bad' },
+        place({ walkM: 50, name: 'Surau S', type: 'mini surau' }),
+        place({ walkM: 100, name: 'A' }),
+        place({ walkM: 40, name: 'Masjid Tanpa Jenis', type: null }),
+      ],
+    })
     const p = validateStationPage(body)!
-    expect(p.places.map((x) => x.name)).toEqual(['A', 'B'])
+    expect(p.places.map((x) => x.name)).toEqual(['Masjid Tanpa Jenis', 'A', 'B', 'Surau S'])
     expect(p.attribution).toBe('Data GTFS: data.gov.my')
     expect(validateStationPage({ station: { slug: 'X Y' } })).toBeNull()
   })
@@ -222,20 +229,35 @@ describe('sitemap gating', () => {
 })
 
 describe('station page view', () => {
-  it('renders masjid rows with exit, anggaran, Jumaat and the attribution; never says surau', async () => {
+  it('renders masjid rows with exit, anggaran, Jumaat and the attribution; no surau section without suraus', async () => {
     const { createElement } = await import('react')
     const { renderToStaticMarkup } = await import('react-dom/server')
     const { StationPageView } = await import('@/components/StationPages')
     const html = renderToStaticMarkup(
       createElement(StationPageView, { page: validateStationPage(stationBody())!, prayers: null, mapKey: null }),
     )
-    expect(html).toContain('Masjid dekat Stesen LRT Pasar Seni')
+    expect(html).toContain('Masjid &amp; Surau dekat Stesen LRT Pasar Seni')
     expect(html).toContain('Pintu A · 6 min jalan kaki')
     expect(html.match(/>anggaran</g)).toHaveLength(1)
     expect(html).toContain('Solat Jumaat: Ya')
     expect(html).toContain('Data GTFS: data.gov.my')
     expect(html).toContain('href="/laluan/kj"')
     expect(html).not.toContain('/wishlist/')
-    expect(html).not.toMatch(/surau/i)
+    expect(html).not.toContain('Surau berhampiran')
+    expect(html).toContain('>Masjid</span>')
+  })
+  it('a Masjid section then a Surau section, each row with its type chip; counts in the intro', async () => {
+    const { createElement } = await import('react')
+    const { renderToStaticMarkup } = await import('react-dom/server')
+    const { StationPageView } = await import('@/components/StationPages')
+    const body = stationBody({ places: [place({ slug: 'surau-a', name: 'Surau A', type: 'surau', walkM: 80, walkMin: 1 }), place()] })
+    const html = renderToStaticMarkup(createElement(StationPageView, { page: validateStationPage(body)!, prayers: null, mapKey: null }))
+    expect(html).toContain('1 masjid dan 1 surau dalam 15 minit berjalan kaki')
+    expect(html.indexOf('Masjid berhampiran')).toBeLessThan(html.indexOf('Surau berhampiran'))
+    expect(html).toContain('>Surau</span><a href="/masjid/surau-a"')
+    expect(html).toContain('Solat Jumaat: Tidak')
+    const ld = JSON.stringify(stationJsonLd(validateStationPage(body)!))
+    expect(ld).toContain('"@type":"Mosque"')
+    expect(ld).toContain('"@type":"PlaceOfWorship"')
   })
 })

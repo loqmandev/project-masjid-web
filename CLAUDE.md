@@ -148,11 +148,13 @@ update that assertion in the same change.
 Gate: Worker var `STATION_PAGES_ENABLED`, exactly `"true"` = on; ships `"false"` in `wrangler.jsonc`. Off = `/stesen/*`,
 `/laluan/*` and `/sitemaps/stations` 404 before any backend call, the sitemap index leaves it out, and the masjid page has no
 "Stesen terdekat" block. JM-006 (blog) reads the same var to decide whether to link `/stesen` pages: do not rename it.
-The backend's `TRANSIT_STATIONS_ENABLED` must be on too (off = backend 404 = page 404). **Masjid only** (owner, 9 Dec 2026):
-the backend filters to `masjid`; copy says "masjid", never "masjid dan surau"; never add surau back on the web side.
+The backend's `TRANSIT_STATIONS_ENABLED` must be on too (off = backend 404 = page 404). **Masjid and surau** (owner, 9 Dec
+2026, backend JM-012): the backend lists `masjid`, `surau`, `mini surau` (never `institution`), masjids first; the web keeps that
+order (`placeKind`), shows a "Masjid berhampiran" then a "Surau berhampiran" section with a type chip per row, titles say
+"Masjid & Surau dekat ...", and JSON-LD types a surau as `PlaceOfWorship` (a masjid stays `Mosque`).
 - `lib/stations.ts` (validators, Malay labels, JSON-LD, sitemap list), `lib/stations-loaders.ts` (loaders; kept out of
   `stations-server.ts` so the client bundle never imports `worker-env`), `lib/station-seo.ts`, `components/StationPages.tsx`.
-- `/stesen/<slug>`: "Masjid dekat Stesen LRT Pasar Seni" (mode from line codes, none for 3+ modes); masjids by walk with
+- `/stesen/<slug>`: "Masjid & Surau dekat Stesen LRT Pasar Seni" (mode from line codes, none for 3+ modes); masjids by walk with
   "Pintu A · 5 min jalan kaki · 420 m", an "anggaran" pill when `confidence` is `check`, Solat Jumaat Ya/Tidak (`holdsJumaat`),
   Google embed map on the station point, today's prayer times at the station, links to its lines, the attribution
   ("Data GTFS: data.gov.my") plus an OpenStreetMap credit. JSON-LD TrainStation + ItemList.
@@ -160,8 +162,18 @@ the backend filters to `masjid`; copy says "masjid", never "masjid dan surau"; n
 - Indexing: a station with no masjid in 15 min, or a line with < 3 such stations, is `noindex, follow`; `/sitemaps/stations`
   lists only the backend's sitemap items (lines first, then stations).
 - Masjid page: `nearestStations` (<= 3) is stripped from the page payload and validated beside it; shown as "Stesen terdekat"
-  only when the key is present and the web flag is on.
+  (`<stesen>, <n> minit (<pintu>)`, linking `/stesen/<slug>`) only when the key is present and the web flag is on.
 - "Simpan ke JM Wishlist" (to `/wishlist/stesen|laluan/...`) shows only with `WISHLIST_APP_LINKS="true"`.
+
+**Blog** (JM-006): `/blog`, `/blog/<slug>` from `src/content/blog/*.md` (front matter + small markdown subset, `lib/blog.ts`),
+`/sitemaps/blog` in the sitemap index. A post with `layout: stations` renders from `<slug>.stations.json` with
+`components/StationPost.tsx` instead of markdown: the station post "Masjid & Surau Berdekatan Stesen LRT, MRT & KTM" (design A,
+gsd sketch 096). Regenerate its data with `scripts/blog/build-station-post.mjs` (header lists the steps; the prod read for
+place names/types/slugs is a read-only SELECT the owner's tooling runs). Pure logic in `lib/station-post.ts` (view, FAQ, English
+lines, JSON-LD), QR code for the desktop import sheet in `lib/qr.ts` (no dependency). Gates: `STATION_PAGES_ENABLED` links
+`/stesen`/`/laluan` and trims each station to 2 places + "Lihat semua"; off = every place shown, no station links.
+`WISHLIST_APP_LINKS` shows "Import laluan ini" / "+ Stesen" (sheet: "Buka dalam Jejak Masjid" -> `/wishlist/...`, store
+badges, QR on desktop); off = no import UI and the FAQ answer says so. All names, minutes and exits are server-rendered text.
 
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`

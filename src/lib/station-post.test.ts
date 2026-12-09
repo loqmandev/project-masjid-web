@@ -1,0 +1,175 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { StationPostBody } from '@/components/StationPost'
+import type { BlogFlags } from './blog'
+import { getPost, getStationData } from './blog-posts'
+import { jsonLdScript } from './jsonld'
+import { qrMatrix, qrSvgPath } from './qr'
+import {
+  BLOG_PLACES_PER_STATION,
+  jumaatRows,
+  type StationPostData,
+  lineHeading,
+  onColour,
+  rowWording,
+  stationPostJsonLd,
+  stationPostView,
+} from './station-post'
+
+const SLUG = 'masjid-dekat-stesen-lrt-mrt-ktm'
+const ON: BlogFlags = { stationPages: true, wishlist: true }
+const OFF: BlogFlags = { stationPages: false, wishlist: false }
+const data = getStationData(SLUG)!
+const meta = (() => {
+  const { body: _b, ...m } = getPost(SLUG)!
+  return m
+})()
+const render = (flags: BlogFlags) =>
+  renderToStaticMarkup(createElement(StationPostBody, { meta, view: stationPostView(data, flags), onImport: () => {} }))
+
+describe('station post data (generated)', () => {
+  it('has every line in order, every station in line order, and live counts', () => {
+    expect(data.lines.map((l) => l.code)).toEqual(['KJ', 'AG', 'SP', 'SA', 'KG', 'PY', 'MR', 'KB', 'KD', 'ERL', 'BRT'])
+    expect(data.lines.find((l) => l.code === 'KJ')!.stations[0]).toBe('putra-heights')
+    expect(data.lines.find((l) => l.code === 'KJ')!.stations).toHaveLength(37)
+    expect(data.counts.masjid).toBeGreaterThan(80)
+    expect(data.counts.surau).toBeGreaterThan(100)
+    // Stations with nothing in 15 min stay in the data (greyed on the page).
+    expect(Object.values(data.stations).some((s) => s.places.length === 0)).toBe(true)
+  })
+  it('lists masjids first, then suraus, each by walk; no institution or excluded rows', () => {
+    for (const s of Object.values(data.stations)) {
+      const kinds = s.places.map((p) => p.kind)
+      expect(kinds.join(',')).toMatch(/^(masjid,)*(masjid)?(,?surau)*$/)
+      for (const k of ['masjid', 'surau'] as const) {
+        const mins = s.places.filter((p) => p.kind === k).map((p) => p.walkMin)
+        expect([...mins].sort((a, b) => a - b)).toEqual(mins)
+      }
+      for (const p of s.places) {
+        expect(p.walkMin).toBeLessThanOrEqual(15)
+        expect(p.name).not.toMatch(/majestic hotel|petronas dataran|prayer room asia|madrasah/i)
+      }
+    }
+    expect(data.stations['masjid-jamek'].places.slice(0, 2).map((p) => p.kind)).toEqual(['masjid', 'masjid'])
+  })
+  it('names the KD terminus Pelabuhan Klang', () => {
+    expect(data.stations['pelabuhan-klang-selatan']?.name ?? 'Pelabuhan Klang').toBe('Pelabuhan Klang')
+  })
+})
+
+describe('solat jumaat block', () => {
+  it('lists each masjid once, masjids only', () => {
+    const rows = jumaatRows(data)
+    expect(rows.length).toBeGreaterThan(3)
+    const keys = rows.map((r) => r.place.slug ?? r.place.name.toLowerCase())
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(rows.every((r) => r.place.kind === 'masjid')).toBe(true)
+  })
+})
+
+describe('labels', () => {
+  it('names lines as people search', () => {
+    expect(lineHeading({ code: 'KG', mode: 'MRT', name: 'Laluan Kajang' })).toBe('MRT Laluan Kajang (KG)')
+    expect(lineHeading({ code: 'KJ', mode: 'LRT', name: 'Laluan Kelana Jaya' })).toBe('LRT Laluan Kelana Jaya (KJ)')
+    expect(lineHeading({ code: 'KD', mode: 'KTM', name: 'Laluan Pelabuhan Klang' })).toBe('KTM Laluan Pelabuhan Klang (KD)')
+    expect(lineHeading({ code: 'MR', mode: 'Monorel', name: 'Monorel KL' })).toBe('Monorel KL (MR)')
+  })
+  it('row wording', () => {
+    expect(rowWording('Pasar Seni', { exit: 'Pintu A', walkMin: 5, estimate: false })).toBe('Turun Pasar Seni, keluar Pintu A, 5 minit jalan kaki')
+    expect(rowWording('KLCC', { exit: '', walkMin: 9, estimate: true })).toBe('Turun KLCC, lebih kurang 9 minit jalan kaki')
+  })
+  it('dark text on light line colours', () => {
+    expect(onColour('#FFCD00')).toBe('#1b1b1b')
+    expect(onColour('#84BD00')).toBe('#1b1b1b')
+    expect(onColour('#D50032')).toBe('#ffffff')
+  })
+})
+
+describe('view gates', () => {
+  it('station pages on: at most 2 places per station, "Lihat semua" to /stesen; links to /stesen and /laluan', () => {
+    const v = stationPostView(data, ON)
+    const all = v.lines.flatMap((l) => l.stationViews)
+    expect(all.every((s) => s.places.length <= BLOG_PLACES_PER_STATION)).toBe(true)
+    const trimmed = all.find((s) => s.total > BLOG_PLACES_PER_STATION)!
+    expect(trimmed.moreHref).toBe(`/stesen/${trimmed.slug}`)
+    expect(v.lines[0].lineHref).toBe('/laluan/kj')
+    expect(all.filter((s) => s.total === 0).every((s) => s.stationHref === null && s.importHref === null)).toBe(true)
+  })
+  it('station pages off: every place shown, no /stesen or /laluan link', () => {
+    const v = stationPostView(data, OFF)
+    const all = v.lines.flatMap((l) => l.stationViews)
+    expect(all.every((s) => s.places.length === s.total && s.moreHref === null && s.stationHref === null)).toBe(true)
+    expect(v.lines.every((l) => l.lineHref === null && l.importHref === null)).toBe(true)
+  })
+})
+
+describe('server-rendered HTML', () => {
+  it('carries names, minutes, exits and type chips as text; masjid pages linked', () => {
+    const html = render(OFF)
+    expect(html).toContain('<h1>Masjid &amp; Surau Berdekatan Stesen LRT, MRT &amp; KTM</h1>')
+    expect(html).toContain(`${data.counts.masjid} masjid dan ${data.counts.surau} surau`)
+    expect(html).toMatch(/Dikemas kini <time dateTime="\d{4}-\d{2}-\d{2}">\d+ \w+ \d{4}<\/time>/)
+    expect(html).toContain('Turun Pasar Seni, keluar Pintu A, 5 minit jalan kaki')
+    expect(html).toContain('href="/masjid/masjid-negara-kuala-lumpur"')
+    expect(html).toContain('>Masjid</span>')
+    expect(html).toContain('>Surau</span>')
+    expect(html).toContain('Tiada masjid atau surau dalam 15 minit berjalan kaki')
+    expect(html).toContain('<h2>MRT Laluan Kajang (KG)</h2>')
+    expect(html).toContain('id="solat-jumaat"')
+    expect(html).toContain('id="soalan-lazim"')
+    expect(html).toContain('Mosques near KL train stations (English)')
+    expect(html).not.toMatch(/href="\/(stesen|laluan|wishlist)\//)
+    expect(html).not.toContain('Import laluan ini')
+    expect(html).not.toMatch(/\bkami\b/i)
+    expect(html).not.toContain('!')
+  })
+  it('flags on: import buttons, + Stesen, interchange badges and station links', () => {
+    const html = render(ON)
+    expect(html).toContain('href="/wishlist/laluan/kj"')
+    expect(html).toContain('+ Import laluan ini ke Jejak Masjid')
+    expect(html).toContain('+ Stesen')
+    expect(html).toContain('href="/stesen/masjid-jamek"')
+    expect(html).toMatch(/class="sp-badge"[^>]*>KD</)
+    expect(html).toContain('Lihat semua')
+  })
+  it('the Solat Jumaat block lists masjids only, office stations first', () => {
+    const v = stationPostView(data, OFF)
+    expect(v.jumaat.length).toBeGreaterThan(3)
+    expect(v.jumaat.every((j) => j.place.kind === 'masjid')).toBe(true)
+    expect(['klcc', 'persiaran-klcc', 'masjid-jamek']).toContain(v.jumaat[0].stationSlug)
+  })
+  it('FAQ answers come from the data', () => {
+    const v = stationPostView(data, OFF)
+    const negara = v.faq.find((f) => f.q.includes('Masjid Negara'))!
+    expect(negara.a).toMatch(/^Turun di Stesen (Pasar Seni|Kuala Lumpur)/)
+    expect(v.faq.find((f) => f.q.includes('TRX'))!.a.length).toBeGreaterThan(40)
+    expect(v.english.map((e) => e.station)).toEqual(expect.arrayContaining(['KL Sentral', 'Masjid Jamek', 'KLCC', 'Pasar Seni']))
+  })
+})
+
+describe('JSON-LD', () => {
+  it('BlogPosting with the data date, BreadcrumbList, one ItemList per line, FAQPage', () => {
+    const v = stationPostView(data, ON)
+    const ld = stationPostJsonLd(meta, v) as { '@graph': Array<Record<string, unknown>> }
+    const types = ld['@graph'].map((n) => n['@type'])
+    expect(types.filter((t) => t === 'ItemList')).toHaveLength(data.lines.length)
+    expect(types).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage']))
+    expect(ld['@graph'][0]).toMatchObject({ dateModified: data.updated, author: { name: 'Jejak Masjid' } })
+    expect(jsonLdScript(ld)).not.toContain('<')
+  })
+})
+
+describe('QR', () => {
+  it('encodes short URLs (versions 1-5, level L) and refuses long ones', () => {
+    const m = qrMatrix('https://jejakmasjid.my/wishlist/laluan/kj')!
+    expect(m.length).toBe(29) // version 3
+    expect(m[0].slice(0, 7).every(Boolean)).toBe(true) // finder pattern
+    expect(qrSvgPath('https://jejakmasjid.my/wishlist/stesen/sri-damansara-sentral')!.size).toBe(33 + 8) // version 4
+    expect(qrMatrix('x'.repeat(200))).toBeNull()
+  })
+})
+
+// Typed fixture check: the generated file matches the type.
+const _typed: StationPostData = data
+void _typed

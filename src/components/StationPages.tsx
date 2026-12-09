@@ -15,8 +15,11 @@ import {
   lineDisplayName,
   linePath,
   lineTitle,
+  nearestWalkLabel,
   placeArea,
+  placeCounts,
   placeHoldsJumaat,
+  placeKind,
   stationLabel,
   stationPath,
   stationTitle,
@@ -25,7 +28,8 @@ import {
 
 /**
  * JM-005 station (`/stesen/<slug>`) and line (`/laluan/<code>`) pages, plus the "Stesen terdekat" block on the masjid
- * page. Malay copy, calm (BRAND.md), masjid only (owner, 9 Dec 2026): never "masjid dan surau".
+ * page. Malay copy, calm (BRAND.md). Owner, 9 Dec 2026: masjid and surau; a Masjid section, then a Surau section, each
+ * row with a type chip ("mini surau" shows as Surau).
  */
 
 function LineChip({ line }: { line: LineRef }) {
@@ -52,13 +56,27 @@ function Estimate() {
   )
 }
 
-/** One masjid row: name, area, exit + walk time (with "anggaran" when confidence=check), Jumaat. */
+function KindChip({ p }: { p: StationPlace }) {
+  const masjid = placeKind(p) === 'masjid'
+  return (
+    <span
+      className={`mr-2 inline-block rounded-md px-1.5 py-px align-[0.1em] text-[0.66rem] font-extrabold uppercase tracking-wide ${
+        masjid ? 'bg-[#06766F] text-white' : 'bg-[#e3f3f1] text-[#06766F]'
+      }`}
+    >
+      {masjid ? 'Masjid' : 'Surau'}
+    </span>
+  )
+}
+
+/** One row: type chip, name, area, exit + walk time (with "anggaran" when confidence=check), Jumaat. */
 function PlaceRow({ p }: { p: StationPlace }) {
   const area = placeArea(p)
   const jumaat = placeHoldsJumaat(p)
   return (
     <li className="rounded-[16px] border border-border bg-surface px-4 py-3">
       <p className="font-semibold leading-snug text-foreground">
+        <KindChip p={p} />
         {p.slug ? (
           <a href={`/masjid/${p.slug}`} className="hover:underline">
             {p.name}
@@ -113,6 +131,8 @@ export function StationPageView({
 }) {
   const s = page.station
   const n = page.places.length
+  const masjids = page.places.filter((p) => placeKind(p) === 'masjid')
+  const suraus = page.places.filter((p) => placeKind(p) === 'surau')
   return (
     <>
       <Header />
@@ -130,20 +150,33 @@ export function StationPageView({
           </h1>
           <p className="text-muted-foreground">
             {n
-              ? `${n} masjid dalam 15 minit berjalan kaki dari ${stationLabel(s)}, yang paling dekat dahulu.`
-              : `Belum ada masjid dalam 15 minit berjalan kaki dari ${stationLabel(s)}.`}
+              ? `${placeCounts(page.places)} dalam 15 minit berjalan kaki dari ${stationLabel(s)}, yang paling dekat dahulu.`
+              : `Belum ada masjid atau surau dalam 15 minit berjalan kaki dari ${stationLabel(s)}.`}
           </p>
 
           <div className="mt-6 grid gap-7">
             <MapEmbed mapKey={mapKey} lat={s.lat} lng={s.lng} name={stationLabel(s)} />
 
-            {n > 0 && (
+            {masjids.length > 0 && (
               <section aria-labelledby="station-masjid">
                 <h2 id="station-masjid" className="m-h2">
                   Masjid berhampiran
                 </h2>
                 <ol className="m-0 grid list-none gap-2 p-0">
-                  {page.places.map((p, i) => (
+                  {masjids.map((p, i) => (
+                    <PlaceRow key={`${p.slug ?? p.name}-${i}`} p={p} />
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {suraus.length > 0 && (
+              <section aria-labelledby="station-surau">
+                <h2 id="station-surau" className="m-h2">
+                  Surau berhampiran
+                </h2>
+                <ol className="m-0 grid list-none gap-2 p-0">
+                  {suraus.map((p, i) => (
                     <PlaceRow key={`${p.slug ?? p.name}-${i}`} p={p} />
                   ))}
                 </ol>
@@ -161,7 +194,7 @@ export function StationPageView({
             {s.lines.length > 0 && (
               <section aria-labelledby="station-lines">
                 <h2 id="station-lines" className="m-h2">
-                  Masjid sepanjang laluan
+                  Masjid dan surau sepanjang laluan
                 </h2>
                 <ul className="m-0 grid list-none gap-1.5 p-0">
                   {s.lines.map((l) => (
@@ -198,8 +231,8 @@ export function LinePageView({ page, wishlist = false }: { page: LinePage; wishl
           </span>
           <h1 className="mt-3 mb-2 text-[2rem] leading-[1.1] text-primary text-balance lg:text-[2.6rem]">{lineTitle(l)}</h1>
           <p className="text-muted-foreground">
-            {page.stations.length} stesen, mengikut susunan laluan. {withPlaces} daripadanya ada masjid dalam 15 minit
-            berjalan kaki.
+            {page.stations.length} stesen, mengikut susunan laluan. {withPlaces} daripadanya ada masjid atau surau dalam 15
+            minit berjalan kaki.
           </p>
           {wishlist && withPlaces > 0 && (
             <div className="mt-6">
@@ -226,7 +259,7 @@ export function LinePageView({ page, wishlist = false }: { page: LinePage; wishl
                     ))}
                   </ol>
                 ) : (
-                  <p className="mt-1 text-sm text-muted-foreground">Tiada masjid dalam 15 minit berjalan kaki.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Tiada masjid atau surau dalam 15 minit berjalan kaki.</p>
                 )}
               </li>
             ))}
@@ -255,10 +288,7 @@ export function NearestStationsBlock({ stations }: { stations: NearestStation[] 
             <a href={stationPath(s.slug)} className="font-semibold text-foreground underline">
               {stationLabel(s)}
             </a>
-            <span className="text-sm text-muted-foreground">
-              {' '}
-              · {walkLabel(s)} · {distanceLabel(s.walkM)}
-            </span>
+            <span className="text-sm text-muted-foreground">, {nearestWalkLabel(s)}</span>
             {isEstimate(s) && <Estimate />}
           </li>
         ))}
