@@ -875,9 +875,18 @@
 .header-bar { gap: clamp(12px, 2vw, 28px); }
 .product-nav { position: relative; }
 .product-nav summary::-webkit-details-marker { display: none; }
-.product-list { position: absolute; top: calc(100% + 8px); right: 0; width: 300px; max-width: calc(100vw - 32px); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 14px 36px #00313018; }
+.product-list { position: absolute; top: calc(100% + 8px); left: 0; width: 300px; max-width: calc(100vw - 32px); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 14px 36px #00313018; }
 .product-list a { display: block; padding: 12px; border-radius: 10px; }
 .product-list a:hover { background: var(--surface-sunken); }
+.header-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.header-link:hover, .product-nav[open] > summary { background: var(--surface-sunken); }
+.header-language { min-height: 40px; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; }
+.header-language:hover { background: var(--surface-sunken); }
+.mobile-link { display: flex; min-height: 48px; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.mobile-heading { margin: 18px 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+.mobile-product { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 0; }
+.mobile-product small { font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+.mobile-language { margin-top: 12px; border-bottom: 0; }
 .feature-bento { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: repeat(2, 330px); gap: 20px; }
 .feature-tile { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
 .feature-tile-copy { position: relative; z-index: 1; padding: 28px 26px; }
