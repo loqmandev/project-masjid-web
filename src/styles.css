@@ -933,7 +933,7 @@
   .sp-pick h2 { font-size: 1.15rem; color: var(--ink); padding: 0 0.25rem; }
   .sp-pick .sp-note { padding: 0 0.25rem; margin-bottom: 0.5rem; }
   .sp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
-  .sp-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.2rem 0.45rem; padding: 0.45rem 0.5rem; border-radius: 14px; background: #fff; border: 1.5px solid #e6ebe9; border-left: 6px solid var(--c); color: var(--ink); transition: background 0.15s, box-shadow 0.15s; }
+  .sp-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.2rem 0.45rem; padding: 0.45rem 0.5rem; border-radius: 14px; background: #fff; border: 1.5px solid #e6ebe9; color: var(--ink); transition: background 0.15s, box-shadow 0.15s; }
   .sp-tile:hover { box-shadow: 0 4px 12px rgb(20 40 35 / 0.1); }
   .sp-tile i { font-style: normal; min-width: 2rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 8px; display: grid; place-items: center; font-size: 0.7rem; font-weight: 900; background: var(--c); color: var(--on); }
   .sp-tile b { font-size: 0.84rem; font-weight: 900; line-height: 1.15; padding-right: 0.6rem; }
