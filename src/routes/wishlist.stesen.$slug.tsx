@@ -10,6 +10,7 @@ import {
   WishlistUnavailable,
   wishlistHead,
 } from '@/components/WishlistPages'
+import { placeCounts } from '@/lib/stations'
 import { loadStationTemplate } from '@/lib/wishlist-server'
 
 /**
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/wishlist/stesen/$slug')({
   head: ({ loaderData }) =>
     wishlistHead({
       title: loaderData ? loaderData.template.name : 'JM Wishlist',
-      description: 'Masjid dalam jarak berjalan kaki dari stesen. Simpan senarai ini ke JM Wishlist.',
+      description: 'Masjid dan surau dalam jarak berjalan kaki dari stesen. Simpan senarai ini ke JM Wishlist.',
       robots: 'noindex, follow',
     }),
   component: StationTemplatePage,
@@ -36,7 +37,7 @@ function StationTemplatePage() {
     <WishlistShell>
       <WishlistHeading
         title={template.name}
-        subtitle={`${template.places.length} masjid dalam 15 minit berjalan kaki dari Stesen ${template.station.name}.`}
+        subtitle={`${placeCounts(template.places) || '0 masjid'} dalam 15 minit berjalan kaki dari Stesen ${template.station.name}.`}
       />
       <OpenInAppButton source="station" refValue={template.station.slug} label="Simpan ke JM Wishlist" />
       <div className="mx-auto mt-10 max-w-md">

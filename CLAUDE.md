@@ -174,6 +174,11 @@ lines, JSON-LD), QR code for the desktop import sheet in `lib/qr.ts` (no depende
 `/stesen`/`/laluan` and trims each station to 2 places + "Lihat semua"; off = every place shown, no station links.
 `WISHLIST_APP_LINKS` shows "Import laluan ini" / "+ Stesen" (sheet: "Buka dalam Jejak Masjid" -> `/wishlist/...`, store
 badges, QR on desktop); off = no import UI and the FAQ answer says so. All names, minutes and exits are server-rendered text.
+Page weight: the station post body (and its JSON-LD) is a static island. `lib/station-post-html.ts` renders it server-side;
+the loader carries only `{ flags }`, the client keeps the server DOM (innerHTML read back), and a client-side navigation
+fetches the HTML with `loadStationPostHtml`. The sheet is opened by one delegated click handler that reads the page text
+(`sheetFor`). Keep the island markup terse (short classes under `.sp-track`, badge colours in one `<style>`): rows repeat ~430
+times. Do not put station data back into loader data or head(). 9 Dec 2026: 508 KB -> 200 KB raw (60 KB -> 30 KB gzip).
 
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`

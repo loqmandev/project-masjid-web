@@ -292,8 +292,33 @@ const publisher = {
   logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') },
 }
 
-/** BlogPosting + BreadcrumbList + one ItemList per line (+ FAQPage), in one @graph. */
-export function stationPostJsonLd(meta: BlogMeta, view: StationPostView) {
+/**
+ * What the JSON-LD needs, and nothing else: it travels in the route's loader data (head() runs on the client too), so it
+ * stays small. Per line: anchor, heading and [station name, station page or null] in line order.
+ */
+export type StationPostLd = {
+  updated: string
+  lines: Array<{ anchor: string; heading: string; stations: Array<[string, string | null]> }>
+  faq: FaqItem[]
+}
+
+export function stationPostLd(view: StationPostView): StationPostLd {
+  return {
+    updated: view.updated,
+    lines: view.lines.map((l) => ({
+      anchor: l.anchor,
+      heading: l.heading,
+      stations: l.stationViews.map((s): [string, string | null] => [s.name, s.stationHref]),
+    })),
+    faq: view.faq,
+  }
+}
+
+/**
+ * BlogPosting + BreadcrumbList + one ItemList per line (+ FAQPage), in one @graph. List items are name + url only
+ * (url when station pages are on), which keeps the script small.
+ */
+export function stationPostJsonLd(meta: BlogMeta, ld: StationPostLd) {
   const url = absoluteUrl(blogPostPath(meta.slug))
   return {
     '@context': 'https://schema.org',
@@ -305,7 +330,7 @@ export function stationPostJsonLd(meta: BlogMeta, view: StationPostView) {
         description: meta.description,
         inLanguage: 'ms',
         datePublished: meta.datePublished,
-        dateModified: view.updated,
+        dateModified: ld.updated,
         url,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         image: absoluteUrl(SITE.ogImage),
@@ -321,26 +346,22 @@ export function stationPostJsonLd(meta: BlogMeta, view: StationPostView) {
           { '@type': 'ListItem', position: 3, name: meta.title, item: url },
         ],
       },
-      ...view.lines.map((l) => ({
+      ...ld.lines.map((l) => ({
         '@type': 'ItemList',
         '@id': `${url}#${l.anchor}`,
         name: l.heading,
-        itemListOrder: 'https://schema.org/ItemListOrderAscending',
-        numberOfItems: l.stationViews.length,
-        itemListElement: l.stationViews.map((s, i) => ({
+        numberOfItems: l.stations.length,
+        itemListElement: l.stations.map(([name, href], i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          item: {
-            '@type': 'TrainStation',
-            name: `Stesen ${s.name}`,
-            ...(s.stationHref ? { url: absoluteUrl(s.stationHref) } : {}),
-          },
+          name: `Stesen ${name}`,
+          ...(href ? { url: absoluteUrl(href) } : {}),
         })),
       })),
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,
-        mainEntity: view.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: ld.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     ],
   }

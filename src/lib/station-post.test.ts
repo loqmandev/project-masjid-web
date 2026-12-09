@@ -8,6 +8,7 @@ import { jsonLdScript } from './jsonld'
 import { qrMatrix, qrSvgPath } from './qr'
 import {
   BLOG_PLACES_PER_STATION,
+  stationPostLd,
   jumaatRows,
   type StationPostData,
   lineHeading,
@@ -26,7 +27,7 @@ const meta = (() => {
   return m
 })()
 const render = (flags: BlogFlags) =>
-  renderToStaticMarkup(createElement(StationPostBody, { meta, view: stationPostView(data, flags), onImport: () => {} }))
+  renderToStaticMarkup(createElement(StationPostBody, { meta, view: stationPostView(data, flags) }))
 
 describe('station post data (generated)', () => {
   it('has every line in order, every station in line order, and live counts', () => {
@@ -112,8 +113,8 @@ describe('server-rendered HTML', () => {
     expect(html).toMatch(/Dikemas kini <time dateTime="\d{4}-\d{2}-\d{2}">\d+ \w+ \d{4}<\/time>/)
     expect(html).toContain('Turun Pasar Seni, keluar Pintu A, 5 minit jalan kaki')
     expect(html).toContain('href="/masjid/masjid-negara-kuala-lumpur"')
-    expect(html).toContain('>Masjid</span>')
-    expect(html).toContain('>Surau</span>')
+    expect(html).toContain('<em>Masjid</em>')
+    expect(html).toContain('<li class="s"><em>Surau</em>')
     expect(html).toContain('Tiada masjid atau surau dalam 15 minit berjalan kaki')
     expect(html).toContain('<h2>MRT Laluan Kajang (KG)</h2>')
     expect(html).toContain('id="solat-jumaat"')
@@ -123,6 +124,7 @@ describe('server-rendered HTML', () => {
     expect(html).not.toContain('Import laluan ini')
     expect(html).not.toMatch(/\bkami\b/i)
     expect(html).not.toContain('!')
+    expect(html).toContain('<b> anggaran</b>')
   })
   it('flags on: import buttons, + Stesen, interchange badges and station links', () => {
     const html = render(ON)
@@ -130,8 +132,15 @@ describe('server-rendered HTML', () => {
     expect(html).toContain('+ Import laluan ini ke Jejak Masjid')
     expect(html).toContain('+ Stesen')
     expect(html).toContain('href="/stesen/masjid-jamek"')
-    expect(html).toMatch(/class="sp-badge"[^>]*>KD</)
+    expect(html).toContain('<i class="b-KD">KD</i>')
+    expect(html).toMatch(/\.sp \.b-KD\{background:#[0-9A-Fa-f]{6};color:#[0-9a-f]{6}\}/)
+    // What the import sheet reads from the island.
+    expect(html).toContain('<a class="sb" href="/wishlist/stesen/masjid-jamek">+ Stesen</a>')
+    expect(html).toMatch(/<section class="sp-line" id="laluan-kj" data-c="#[0-9A-Fa-f]{6}"/)
+    expect(html).toMatch(/<a class="mr" href="\/stesen\/[a-z0-9-]+">Lihat semua \d+ \(\d+ (masjid|surau)( · \d+ surau)?\) →<\/a>/)
     expect(html).toContain('Lihat semua')
+    // Page weight guard: the island body was ~148 KB on 9 Dec 2026 (station pages on, 2 places per station).
+    expect(html.length).toBeLessThan(160_000)
   })
   it('the Solat Jumaat block lists masjids only, office stations first', () => {
     const v = stationPostView(data, OFF)
@@ -151,12 +160,20 @@ describe('server-rendered HTML', () => {
 describe('JSON-LD', () => {
   it('BlogPosting with the data date, BreadcrumbList, one ItemList per line, FAQPage', () => {
     const v = stationPostView(data, ON)
-    const ld = stationPostJsonLd(meta, v) as { '@graph': Array<Record<string, unknown>> }
+    const ld = stationPostJsonLd(meta, stationPostLd(v)) as { '@graph': Array<Record<string, unknown>> }
     const types = ld['@graph'].map((n) => n['@type'])
     expect(types.filter((t) => t === 'ItemList')).toHaveLength(data.lines.length)
     expect(types).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage']))
     expect(ld['@graph'][0]).toMatchObject({ dateModified: data.updated, author: { name: 'Jejak Masjid' } })
     expect(jsonLdScript(ld)).not.toContain('<')
+    const kj = ld['@graph'].find((n) => n['@id'] === 'https://jejakmasjid.my/blog/masjid-dekat-stesen-lrt-mrt-ktm#laluan-kj')!
+    expect((kj.itemListElement as unknown[])[0]).toEqual({
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Stesen Putra Heights',
+      url: 'https://jejakmasjid.my/stesen/putra-heights',
+    })
+    expect(jsonLdScript(ld).length).toBeLessThan(36_000)
   })
 })
 
@@ -173,3 +190,14 @@ describe('QR', () => {
 // Typed fixture check: the generated file matches the type.
 const _typed: StationPostData = data
 void _typed
+
+describe('island HTML (server only)', () => {
+  it('is the body plus its JSON-LD, and no React markers', async () => {
+    const { renderStationPostHtml } = await import('./station-post-html')
+    const html = renderStationPostHtml(SLUG, ON)!
+    expect(html).toMatch(/^<main lang="ms" class="sp">/)
+    expect(html).toMatch(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org"/)
+    expect(html).not.toContain('<!-- -->')
+    expect(renderStationPostHtml('no-such-post', ON)).toBeNull()
+  })
+})

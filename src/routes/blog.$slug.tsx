@@ -3,14 +3,19 @@ import { BlogMarkdown } from '@/components/BlogMarkdown'
 import { StationPost } from '@/components/StationPost'
 import PageLayout from '@/components/PageLayout'
 import { blogPostPath, blogPostingJsonLd, formatMalayDate } from '@/lib/blog'
-import { loadBlogPost } from '@/lib/blog-server'
+import { loadBlogPost, loadStationPostHtml } from '@/lib/blog-server'
 import { jsonLdScript } from '@/lib/jsonld'
-import { stationPostJsonLd } from '@/lib/station-post'
 import { seo } from '@/lib/seo'
 
 /** A blog post (JM-006): markdown from src/content/blog, gated links/buttons resolved in the loader. */
 export const Route = createFileRoute('/blog/$slug')({
-  loader: ({ params }) => loadBlogPost({ data: { slug: params.slug } }),
+  loader: async ({ params }) => {
+    const post = await loadBlogPost({ data: { slug: params.slug } })
+    // Station post: the server renders the body in place (static island). Only a client-side navigation fetches it.
+    if (post.stations && typeof document !== 'undefined')
+      return { ...post, html: await loadStationPostHtml({ data: { slug: params.slug } }) }
+    return { ...post, html: undefined }
+  },
   headers: () => ({ 'Cache-Control': 'public, max-age=300' }),
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] }
@@ -23,23 +28,17 @@ export const Route = createFileRoute('/blog/$slug')({
       // The station post's title is the search title as planned (47 characters); no brand suffix.
       brand: !stations,
     })
-    return {
-      ...head,
-      scripts: [
-        {
-          type: 'application/ld+json',
-          children: jsonLdScript(stations ? stationPostJsonLd(meta, stations) : blogPostingJsonLd(meta)),
-        },
-      ],
-    }
+    // The station post's JSON-LD is part of its body island (station-post-html.ts), so it is sent once.
+    if (stations) return head
+    return { ...head, scripts: [{ type: 'application/ld+json', children: jsonLdScript(blogPostingJsonLd(meta)) }] }
   },
   component: BlogPostPage,
   notFoundComponent: MissingPost,
 })
 
 function BlogPostPage() {
-  const { meta, blocks, stations } = Route.useLoaderData()
-  if (stations) return <StationPost meta={meta} view={stations} />
+  const { meta, blocks, stations, html } = Route.useLoaderData()
+  if (stations) return <StationPost slug={meta.slug} flags={stations.flags} html={html} />
   return (
     <PageLayout
       eyebrow="Blog"
