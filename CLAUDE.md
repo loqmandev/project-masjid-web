@@ -125,10 +125,77 @@ nofollow`, plus `noindex` robots meta. "Open in Jejak Masjid" links to
 this page. When the association documents are live and the app is installed, the OS opens the
 app and this page is not shown at all.
 
+**JM Wishlist pages** (JM-008, `SPEC_jm-wishlist.md` §6 in project-masjid-gsd). `lib/wishlist.ts` (code/slug/line
+normalisers, payload validators, `jejakmasjidmobile://wishlist/import?source=<share|station|line>&ref=` + Android intent
+URL), `lib/wishlist-server.ts` (server fns; uncached reads of the backend's `/api/public/wishlists/*` through `JM_API`,
+`components/WishlistPages.tsx`. Through the `JM_API` service binding the visitor IP (this Worker's cf-connecting-ip) is
+sent as `X-JM-Client-IP`; the backend trusts it only on its `WebGateway` entrypoint, so the share-lookup limit (60/min)
+counts visitors. Over the public URL no IP is sent and every visitor shares this Worker's bucket. **Owner step:** after
+the backend with `WebGateway` is deployed, add `"services": [{ "binding": "JM_API", "service": "project-masjid-backend-cf",
+"entrypoint": "WebGateway" }]` here (no secret). It moves every `JM_API` read onto the gateway, which also skips the
+backend's masjid read limits (designed phase 2), and `embed-map.test.ts` currently asserts wrangler has no `services`:
+update that assertion in the same change.
+- `/wishlist/$code`: a shared list, fetched server-side and shown (name + masjids with area; never owner, ticks or
+  visits). `private, no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, no canonical, the code
+  shown with Copy + "Import dengan kod" steps. A revoked/unknown code, or a backend with `WISHLIST_ENABLED` off, is a 404.
+- `/wishlist/stesen/$slug`, `/wishlist/laluan/$code`: station/line templates with "Simpan ke JM Wishlist", noindex
+  (follow), no canonical, `public, max-age=300`, links back to `/stesen/<slug>` / `/laluan/<code lower-case>` (JM-005).
+- "Perlukan Jejak Masjid versi terkini" under every button: older apps ignore the scheme and open on Home. Malay copy,
+  `lang="ms"`. The site's own import buttons (blog, station/line pages) stay hidden until the app build with `/wishlist`
+  links is live in both stores. Never log the code.
+
+**Station and line pages** (JM-005, masjid-transit SPEC §2/§3; backend JM-003 `/api/public/stations|lines|station-sitemap`).
+Gate: Worker var `STATION_PAGES_ENABLED`, exactly `"true"` = on; ships `"false"` in `wrangler.jsonc`. Off = `/stesen/*`,
+`/laluan/*` and `/sitemaps/stations` 404 before any backend call, the sitemap index leaves it out, and the masjid page has no
+"Stesen terdekat" block. JM-006 (blog) reads the same var to decide whether to link `/stesen` pages: do not rename it.
+The backend's `TRANSIT_STATIONS_ENABLED` must be on too (off = backend 404 = page 404). **Masjid and surau** (owner, 9 Dec
+2026, backend JM-012): the backend lists `masjid`, `surau`, `mini surau` (never `institution`), masjids first; the web keeps that
+order (`placeKind`), shows a "Masjid berhampiran" then a "Surau berhampiran" section with a type chip per row, titles say
+"Masjid & Surau dekat ...", and JSON-LD types a surau as `PlaceOfWorship` (a masjid stays `Mosque`).
+- `lib/stations.ts` (validators, Malay labels, JSON-LD, sitemap list), `lib/stations-loaders.ts` (loaders; kept out of
+  `stations-server.ts` so the client bundle never imports `worker-env`), `lib/station-seo.ts`, `components/StationPages.tsx`.
+- `/stesen/<slug>`: "Masjid & Surau dekat Stesen LRT Pasar Seni" (mode from line codes, none for 3+ modes); masjids by walk with
+  "Pintu A · 5 min jalan kaki · 420 m", an "anggaran" pill when `confidence` is `check`, Solat Jumaat Ya/Tidak (`holdsJumaat`),
+  Google embed map on the station point, today's prayer times at the station, links to its lines, the attribution
+  ("Data GTFS: data.gov.my") plus an OpenStreetMap credit. JSON-LD TrainStation + ItemList.
+- `/laluan/<code>`: stations in line order (`seq`), each with its masjids (<= 20). Lower-case URL; upper case 301s. JSON-LD ItemList.
+- Indexing: a station with no masjid in 15 min, or a line with < 3 such stations, is `noindex, follow`; `/sitemaps/stations`
+  lists only the backend's sitemap items (lines first, then stations).
+- Masjid page: `nearestStations` (<= 3) is stripped from the page payload and validated beside it; shown as "Stesen terdekat"
+  (`<stesen>, <n> minit (<pintu>)`, linking `/stesen/<slug>`) only when the key is present and the web flag is on.
+- "Simpan ke JM Wishlist" (to `/wishlist/stesen|laluan/...`) shows only with `WISHLIST_APP_LINKS="true"`.
+
+**Blog** (JM-006): `/blog`, `/blog/<slug>` from `src/content/blog/*.md` (front matter + small markdown subset, `lib/blog.ts`),
+`/sitemaps/blog` in the sitemap index. A post with `layout: stations` renders from `<slug>.stations.json` with
+`components/StationPost.tsx` instead of markdown: the station post "Masjid & Surau Berdekatan Stesen LRT, MRT & KTM" (design A,
+gsd sketch 096). Regenerate its data with `scripts/blog/build-station-post.mjs` (header lists the steps; the prod read for
+place names/types/slugs is a read-only SELECT the owner's tooling runs). Pure logic in `lib/station-post.ts` (view, FAQ, English
+lines, JSON-LD), QR code for the desktop import sheet in `lib/qr.ts` (no dependency). Gates: `STATION_PAGES_ENABLED` links
+`/stesen`/`/laluan` and trims each station to 2 places + "Lihat semua"; off = every place shown, no station links.
+`WISHLIST_APP_LINKS` shows "Import laluan ini" / "+ Stesen" (sheet: "Buka dalam Jejak Masjid" -> `/wishlist/...`, store
+badges, QR on desktop); off = no import UI and the FAQ answer says so. All names, minutes and exits are server-rendered text.
+Page weight: the station post body (and its JSON-LD) is a static island. `lib/station-post-html.ts` renders it server-side;
+the loader carries only `{ flags }`, the client keeps the server DOM (innerHTML read back), and a client-side navigation
+fetches the HTML with `loadStationPostHtml`. The sheet is opened by one delegated click handler that reads the page text
+(`sheetFor`). Keep the island markup terse (short classes under `.sp-track`, badge colours in one `<style>`): rows repeat ~430
+times. Do not put station data back into loader data or head(). 9 Dec 2026: 508 KB -> 200 KB raw (60 KB -> 30 KB gzip).
+Line picker (owner, 9 Dec 2026): the first screen is the header, counts and a wrapping tile grid (2 columns mobile, 3 from
+640px; no sideways scrolling). Every line card stays in the server HTML (SEO, and readable without JS); an inline script adds
+`js` to `<main>` before paint and CSS hides every card but `.on`. A tile tap opens its card below the picker and sets the
+hash (`#kj`; old `#laluan-kj` still works) with `History.prototype.replaceState`, because TanStack's wrapped replaceState
+would re-run the loader and re-mount the island; for the same reason the route has `shouldReload: false`. Each card ends
+with a sticky "Tukar laluan" pill back to `#pilih-laluan`. `html` already has `scroll-padding-top`, so no scroll-margin.
+`/laluan/<code>` uses the same idea with async data: `lineIslandLoader` returns head fields + body HTML (with the JSON-LD);
+during SSR the route stashes the HTML (`lib/island.ts`) and the loader data carries only an id, a client-side navigation
+gets the HTML in the loader data. Place rows (`.sx-r`) and the line list (`.sx-st`) use terse markup + CSS in styles.css.
+/laluan/kj: 269 KB -> 99 KB raw. /stesen pages stay normally hydrated (map, prayer times; ~30 KB).
+
 **App-association documents** are fail-closed: each returns 404 (`no-store`) unless its var is
 present and well-formed, and 200 `application/json` with `Cache-Control: public, max-age=3600`
 otherwise. Never publish placeholder IDs — the OS caches a bad document. The app claims only
-`/prayer-circles/invite/*`. Nothing in `public/` or `_headers` may touch `/.well-known/*`
+`/prayer-circles/invite/*`, plus `/wishlist/*` only when the `WISHLIST_APP_LINKS` var is exactly `"true"` (unset = off;
+`appPathPatterns`). Turn it on, the same way as `APPLE_TEAM_ID`, only once the app build that handles `/wishlist` links is
+live in both stores, so older builds are never sent links they cannot open. Nothing in `public/` or `_headers` may touch `/.well-known/*`
 (a static file there would shadow the Worker route).
 
 **Path Aliases**: `@/` → `src/`.

@@ -912,3 +912,151 @@
 
 .public-stats { font-variant-numeric: tabular-nums; }
 .stats-bar { background: #00A9A5; }
+
+/* JM-006 blog post "Masjid & Surau Berdekatan Stesen", design A (sketch 096). Prefix sp-. */
+@layer components {
+  .sp, .sp-sheet-wrap { --jm: #06766f; --jm-soft: #e3f3f1; --ink: #172320; --faint: #8a9490; --paper: #fbfaf6; }
+  .sp { background: var(--paper); font-family: var(--font-display); color: var(--ink); }
+  .sp article { max-width: 44rem; margin: 0 auto; padding: 0 0 3rem; }
+  .sp-head { padding: 1.1rem 1.1rem 0.25rem; }
+  .sp-crumb { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--faint); }
+  .sp-crumb a:hover { color: var(--jm); }
+  .sp h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 900; margin: 0.4rem 0 0.35rem; color: var(--ink); text-wrap: balance; }
+  .sp-updated { font-size: 0.8rem; font-weight: 700; color: var(--jm); margin-bottom: 0.6rem; }
+  .sp-lede { font-size: 0.95rem; line-height: 1.6; color: #33413d; margin-bottom: 0.9rem; }
+  .sp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+  .sp-stats div { background: #fff; border: 1px solid #e6ebe9; border-radius: 14px; padding: 0.3rem 0.2rem; text-align: center; }
+  .sp-stats b { display: block; font-size: 1.15rem; line-height: 1.3; font-weight: 900; color: var(--jm); }
+  .sp-stats span { font-size: 0.7rem; font-weight: 700; color: #5e6b67; }
+  /* Line picker: a wrapping grid, never a sideways scroller. */
+  .sp-pick { margin: 0.9rem 0.6rem 0.25rem; }
+  .sp-pick h2 { font-size: 1.15rem; color: var(--ink); padding: 0 0.25rem; }
+  .sp-pick .sp-note { padding: 0 0.25rem; margin-bottom: 0.5rem; }
+  .sp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .sp-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.2rem 0.45rem; padding: 0.45rem 0.5rem; border-radius: 14px; background: #fff; border: 1.5px solid #e6ebe9; color: var(--ink); transition: background 0.15s, box-shadow 0.15s; }
+  .sp-tile:hover { box-shadow: 0 4px 12px rgb(20 40 35 / 0.1); }
+  .sp-tile i { font-style: normal; min-width: 2rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 8px; display: grid; place-items: center; font-size: 0.7rem; font-weight: 900; background: var(--c); color: var(--on); }
+  .sp-tile b { font-size: 0.84rem; font-weight: 900; line-height: 1.15; padding-right: 0.6rem; }
+  .sp-tile small { grid-column: 1 / -1; font-size: 0.64rem; font-weight: 700; line-height: 1.3; color: #5e6b67; letter-spacing: -0.01em; }
+  .sp-tile.on { background: var(--c); color: var(--on); border-color: var(--c); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--c); }
+  .sp-tile.on small { color: inherit; opacity: 0.9; }
+  .sp-tile.on i { background: #fff; color: #172320; }
+  .sp-tile.on::after { content: '✓'; position: absolute; top: 0.35rem; right: 0.5rem; font-size: 0.8rem; font-weight: 900; }
+  /* With JS (main.js, set by the inline script) only the open card shows; without JS every card shows. */
+  .sp.js .sp-line:not(.on) { display: none; }
+  .sp-swap { position: sticky; bottom: 1rem; z-index: 4; display: flex; width: fit-content; align-items: center; gap: 0.4rem; margin: 0.25rem auto 1rem; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.85rem; font-weight: 800; box-shadow: 0 6px 18px rgb(20 40 35 / 0.25); }
+  .sp-swap::before { content: '⇄'; font-size: 1rem; }
+  .sp h2 { font-weight: 900; }
+  .sp-jumaat { margin: 1rem 0.9rem 0.5rem; background: #fff; border: 1px solid #e6ebe9; border-radius: 22px; padding: 1rem; }
+  .sp-jumaat h2 { font-size: 1.2rem; color: var(--ink); }
+  .sp-note { font-size: 0.8rem; color: #5e6b67; margin: 0.15rem 0 0.6rem; }
+  .sp-jumaat li { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0; border-top: 1px dashed #e6ebe9; }
+  .sp-jumaat li:first-child { border-top: 0; }
+  .sp-jumaat .sp-xl { flex: none; width: 4.6rem; flex-wrap: wrap; margin-top: 0.1rem; }
+  .sp-line { margin: 1rem 0.9rem 0.5rem; border-radius: 22px; overflow: clip; background: #fff; border: 1px solid #e6ebe9; box-shadow: 0 6px 18px rgb(20 40 35 / 0.06); }
+  .sp-linehead { background: var(--c); color: var(--on); padding: 1rem 1rem 0.9rem; position: relative; }
+  .sp-linehead h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 3.4rem 0.2rem 0; color: inherit; }
+  .sp-linehead h2 a { color: inherit; }
+  .sp-linehead h2 a:hover { text-decoration: underline; }
+  .sp-meta { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
+  .sp-code { position: absolute; right: 0.9rem; top: 0.9rem; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: rgb(255 255 255 / 0.22); display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; }
+  .sp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-weight: 800; border-radius: 14px; cursor: pointer; text-decoration: none; }
+  .sp-btn-import { margin-top: 0.75rem; width: 100%; padding: 0.75rem; background: #fff; color: var(--ink); font-size: 0.9rem; }
+  .sp-btn-import:hover { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6); }
+  .sp-btn-small { flex: none; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: #fff; color: var(--jm); border: 1.5px solid var(--jm); }
+  .sp-btn-primary { width: 100%; padding: 0.8rem; background: var(--jm); color: #fff; font-size: 0.95rem; margin-top: 0.4rem; }
+  /* Island rows (terse markup, see StationPost.tsx): station li.e = empty, li.x = interchange; place li.s = surau, li.e = estimate. */
+  .sp-track { padding: 0.5rem 0.9rem 0.4rem; }
+  .sp-track > li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; padding: 0.35rem 0 0.75rem 1.9rem; }
+  .sp-track > li::before { content: ''; position: absolute; left: 0.56rem; top: 0; bottom: 0; width: 6px; background: var(--c); }
+  .sp-track > li:first-child::before { top: 0.9rem; border-radius: 6px 6px 0 0; }
+  .sp-track > li:last-child::before { bottom: calc(100% - 1.1rem); }
+  .sp-track > li::after { content: ''; position: absolute; left: 0.19rem; top: 0.5rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; border: 4px solid var(--c); z-index: 1; box-sizing: border-box; }
+  .sp-track > li.x::after { width: 1.375rem; height: 1.375rem; left: 0.06rem; top: 0.38rem; border-color: var(--ink); }
+  .sp-track > li.e { padding-bottom: 0.35rem; }
+  .sp-track > li.e::after { border-color: #c9d0cd; background: #f3f5f4; width: 0.875rem; height: 0.875rem; left: 0.31rem; top: 0.62rem; border-width: 3px; }
+  .sp-track > li.e.x::after { border-color: #9aa4a0; width: 1.125rem; height: 1.125rem; left: 0.19rem; top: 0.5rem; }
+  .sp-track h3 { flex: 1; display: flex; align-items: center; min-height: 2rem; font-weight: 900; font-size: 1rem; line-height: 1.25; color: var(--ink); margin: 0; }
+  .sp-track h3 a:hover { color: var(--jm); text-decoration: underline; }
+  .sp-track > li.e h3 { color: #9aa4a0; font-weight: 800; font-size: 0.9rem; }
+  .sp-track > li > p { flex-basis: 100%; font-size: 0.75rem; color: #aab3af; font-weight: 700; margin-top: 0.05rem; }
+  .sp-xl { display: inline-flex; gap: 0.2rem; }
+  .sp-xl i { display: inline-flex; align-items: center; height: 1.25rem; padding: 0 0.4rem; border-radius: 6px; font-size: 0.66rem; font-weight: 900; font-style: normal; }
+  .sp-track > li.e .sp-xl i { opacity: 0.55; }
+  .sp-btn-small, .sp .sb { flex: none; display: inline-flex; align-items: center; font-weight: 800; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: #fff; color: var(--jm); border: 1.5px solid var(--jm); }
+  .sp-btn-primary { width: 100%; padding: 0.8rem; background: var(--jm); color: #fff; font-size: 0.95rem; margin-top: 0.4rem; }
+  .sp-track ul { flex-basis: 100%; margin-top: 0.35rem; display: grid; gap: 0.4rem; }
+  .sp-track ul li { display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.45rem; align-items: start; background: #fff; border: 1px solid #e6ebe9; border-radius: 14px; padding: 0.55rem 0.7rem; }
+  .sp-track ul em { font-style: normal; margin-top: 0.1rem; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.1rem 0.4rem; border-radius: 6px; background: var(--jm); color: #fff; }
+  .sp-track ul li.s em { background: var(--jm-soft); color: var(--jm); }
+  .sp-track ul li > a, .sp-track ul li > span { font-weight: 800; font-size: 0.92rem; line-height: 1.3; color: var(--ink); }
+  .sp-track ul li > a:hover { color: var(--jm); text-decoration: underline; }
+  .sp-track ul i { font-style: normal; font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--jm-soft); color: var(--jm); white-space: nowrap; }
+  .sp-track ul i::after { content: ' min'; }
+  .sp-track ul li.e i { background: #fbf1dc; color: #8a5d00; }
+  .sp-track ul li.e i::before { content: '± '; }
+  .sp-track ul p { grid-column: 1 / -1; font-size: 0.78rem; color: #5e6b67; margin-top: 0.2rem; line-height: 1.4; }
+  .sp-track ul b, .sp-est-tag { font-size: 0.66rem; font-weight: 800; color: #8a5d00; text-transform: uppercase; letter-spacing: 0.04em; }
+  .sp-track .mr { display: inline-block; margin-top: 0.4rem; font-size: 0.8rem; font-weight: 800; color: var(--jm); }
+  .sp-track .mr:hover { text-decoration: underline; }
+  .sp-pname { flex: 1; font-weight: 800; font-size: 0.92rem; line-height: 1.3; color: var(--ink); }
+  a.sp-pname:hover { color: var(--jm); text-decoration: underline; }
+  .sp-wording { font-size: 0.78rem; color: #5e6b67; margin-top: 0.2rem; line-height: 1.4; }
+  .sp-badge { display: inline-flex; align-items: center; height: 1.25rem; padding: 0 0.4rem; border-radius: 6px; font-size: 0.66rem; font-weight: 900; }
+  .sp-prose { margin: 1.5rem 1.1rem 0; color: #33413d; font-size: 0.95rem; line-height: 1.65; }
+  .sp-prose h2 { font-size: 1.3rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .sp-prose h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin: 1rem 0 0.25rem; }
+  .sp-prose p { margin-bottom: 0.7rem; }
+  .sp-prose ul { list-style: disc; padding-left: 1.2rem; }
+  .sp-prose li { margin-bottom: 0.4rem; }
+  .sp-prose a { color: var(--jm); font-weight: 700; text-decoration: underline; }
+  .sp-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; font-family: var(--font-display); color: var(--ink); }
+  .sp-scrim { position: absolute; inset: 0; background: rgb(10 20 18 / 0.45); border: 0; }
+  .sp-sheet { position: relative; width: 100%; max-width: 28rem; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 0.6rem 1.1rem 1.3rem; animation: sp-up 0.25s ease; }
+  @keyframes sp-up { from { transform: translateY(40px); opacity: 0.4; } }
+  .sp-grab { width: 2.5rem; height: 5px; border-radius: 3px; background: #d6dcda; margin: 0 auto 0.75rem; }
+  .sp-ticket { border-radius: 18px; padding: 0.9rem; position: relative; overflow: hidden; }
+  .sp-ticket h3 { font-size: 1.1rem; font-weight: 900; margin: 0 2.5rem 0 0; }
+  .sp-ticket p { font-size: 0.8rem; font-weight: 700; opacity: 0.92; margin-top: 0.2rem; }
+  .sp-stamp { position: absolute; right: 0.75rem; bottom: -0.5rem; font-size: 3.2rem; opacity: 0.2; font-weight: 900; }
+  .sp-steps { margin: 0.8rem 0 0.5rem; display: grid; gap: 0.45rem; counter-reset: sp; }
+  .sp-steps li { counter-increment: sp; display: flex; gap: 0.6rem; font-size: 0.85rem; color: #33413d; }
+  .sp-steps li::before { content: counter(sp); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--jm-soft); color: var(--jm); display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; }
+  .sp-qr { display: none; }
+  .sp-fine { font-size: 0.75rem; color: var(--faint); margin-top: 0.7rem; text-align: center; }
+  .sp-stores { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+  .sp-stores img { height: 2.5rem; width: auto; }
+  .sp-close { display: block; margin: 0.8rem auto 0; font-weight: 800; font-size: 0.85rem; color: #5e6b67; }
+  @media (min-width: 640px) {
+    .sp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sp-pick { margin-inline: 1.1rem; }
+  }
+  @media (min-width: 768px) {
+    .sp h1 { font-size: 2.4rem; }
+    .sp-sheet-wrap { align-items: center; }
+    .sp-sheet { border-radius: 24px; }
+    .sp-grab { display: none; }
+    .sp-qr { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.9rem; padding: 0.75rem; border: 1px solid #e6ebe9; border-radius: 16px; }
+    .sp-qr svg { width: 7.5rem; height: 7.5rem; flex: none; }
+    .sp-qr p { font-size: 0.82rem; color: #5e6b67; }
+  }
+}
+
+/* JM-005 place rows and line page list (terse markup in StationPages.tsx; same look as the earlier utility classes). */
+@layer components {
+  .sx-r { border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); padding: 0.75rem 1rem; }
+  .sx-r > p:first-child { font-weight: 600; line-height: 1.375; color: var(--color-foreground); }
+  .sx-r em { margin-right: 0.5rem; display: inline-block; border-radius: 0.375rem; padding: 1px 0.375rem; vertical-align: 0.1em; font-style: normal; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.025em; background: #06766f; color: #fff; }
+  .sx-r em.s { background: #e3f3f1; color: #06766f; }
+  .sx-r a:hover { text-decoration: underline; }
+  .sx-r .w { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-foreground); }
+  .sx-r .w span { color: var(--color-muted-foreground); }
+  .sx-r .w b { margin-left: 0.375rem; display: inline-block; border-radius: 9999px; border: 1px solid var(--color-border); padding: 1px 0.5rem; font-size: 0.72rem; font-weight: 600; color: var(--color-muted-foreground); }
+  .sx-r .a { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-muted-foreground); }
+  .sx-st { margin-top: 2rem; display: grid; gap: 1.5rem; }
+  .sx-st > li { border-left: 4px solid var(--lc); padding-left: 1rem; }
+  .sx-st h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; color: var(--color-foreground); }
+  .sx-st h2 a:hover { text-decoration: underline; }
+  .sx-st > li > ol { margin-top: 0.5rem; display: grid; gap: 0.5rem; }
+  .sx-st > li > p { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-muted-foreground); }
+}

@@ -13,6 +13,8 @@ type SeoInput = {
   /** Overrides the OG/Twitter title when the share card should read differently. */
   socialTitle?: string
   alternates?: { ms: string; en: string }
+  /** false = the title is used as is, without " | Jejak Masjid" (a planned search title that is long enough). */
+  brand?: boolean
 }
 
 /**
@@ -28,9 +30,12 @@ export function seo({
   type = 'website',
   socialTitle,
   alternates,
+  brand = true,
 }: SeoInput = {}) {
   const fullTitle = title
-    ? `${title} | ${SITE.name}`
+    ? brand
+      ? `${title} | ${SITE.name}`
+      : title
     : `${SITE.name}: ${SITE.tagline}`
   const cardTitle = socialTitle ?? fullTitle
   const canonical = absoluteUrl(path)

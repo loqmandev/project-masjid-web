@@ -8,6 +8,8 @@ import type { AssociationEnv } from './app-association'
 export type WebEnv = AssociationEnv & {
   MASJID_PAGES_ENABLED?: string
   MASJID_AJK_ENABLED?: string
+  /** JM-005 /stesen and /laluan pages + their sitemap. Exactly "true" = on; absent/other = 404. JM-006 reads it too. */
+  STATION_PAGES_ENABLED?: string
   /** Google Maps Embed API key (public, referrer-restricted). Absent or malformed means no map. */
   GOOGLE_MAPS_EMBED_KEY?: string
   JM_API_BASE?: string

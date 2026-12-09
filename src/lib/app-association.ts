@@ -2,7 +2,7 @@ import { APP_BUNDLE_ID } from './app'
 
 /**
  * iOS Universal Links (apple-app-site-association) and Android App Links
- * (assetlinks.json) for the Prayer Circle invite path.
+ * (assetlinks.json) for the Prayer Circle invite and JM Wishlist paths.
  *
  * Fail closed: each builder returns `null` when its Worker var is missing or
  * malformed, and the route answers 404. A document with a placeholder or wrong
@@ -10,8 +10,22 @@ import { APP_BUNDLE_ID } from './app'
  * better to publish nothing at all.
  */
 
-/** The only path the app claims. Everything else on the site stays on the web. */
+/** Prayer Circle invites. */
 export const INVITE_PATH_PATTERN = '/prayer-circles/invite/*'
+/**
+ * JM Wishlist share/import pages (JM-008). The app handles them from the first store build after 2.6.3 (native
+ * associated-domains / intent-filter paths). Until then the pages use the custom-scheme fallback, and the AASA
+ * claims `/wishlist/*` only when the `WISHLIST_APP_LINKS` var is exactly "true" (default off), so setting
+ * APPLE_TEAM_ID never sends /wishlist links to app builds that cannot open them.
+ */
+export const WISHLIST_PATH_PATTERN = '/wishlist/*'
+/** Every path the app may claim. Everything else on the site stays on the web. */
+export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN] as const
+
+/** The paths the AASA claims for this env: invites always, `/wishlist/*` only with WISHLIST_APP_LINKS="true". */
+export function appPathPatterns(env: AssociationEnv): string[] {
+  return env.WISHLIST_APP_LINKS === 'true' ? [...APP_PATH_PATTERNS] : [INVITE_PATH_PATTERN]
+}
 
 const TEAM_ID = /^[A-Z0-9]{10}$/
 const SHA256_FINGERPRINT = /^[0-9A-F]{2}(?::[0-9A-F]{2}){31}$/
@@ -19,6 +33,8 @@ const SHA256_FINGERPRINT = /^[0-9A-F]{2}(?::[0-9A-F]{2}){31}$/
 export type AssociationEnv = {
   APPLE_TEAM_ID?: unknown
   ANDROID_SHA256_CERT_FINGERPRINTS?: unknown
+  /** "true" adds `/wishlist/*` to the AASA. Anything else (or unset) leaves it out. */
+  WISHLIST_APP_LINKS?: unknown
 }
 
 export function parseAppleTeamId(raw: unknown): string | null {
@@ -51,7 +67,7 @@ export function buildAppleAppSiteAssociation(env: AssociationEnv) {
       details: [
         {
           appIDs: [`${teamId}.${APP_BUNDLE_ID}`],
-          components: [{ '/': INVITE_PATH_PATTERN }],
+          components: appPathPatterns(env).map((path) => ({ '/': path })),
         },
       ],
     },

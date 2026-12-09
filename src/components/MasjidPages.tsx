@@ -13,6 +13,8 @@ import {
   recurringTime,
 } from '@/lib/masjid-format'
 import type { MasjidReviews } from '@/lib/masjid-reviews'
+import type { NearestStation } from '@/lib/stations'
+import { NearestStationsBlock } from './StationPages'
 import type {
   FacilityCatalogueDetails,
   PublicMasjidPage,
@@ -114,6 +116,7 @@ export function MasjidPage({
   mapKey = null,
   reviews = null,
   facilityCatalogue = [],
+  nearestStations = null,
 }: {
   page: PublicMasjidPage
   prayers: Record<string, string> | null
@@ -122,6 +125,7 @@ export function MasjidPage({
   mapKey?: string | null
   reviews?: MasjidReviews | null
   facilityCatalogue?: FacilityCatalogueDetails[]
+  nearestStations?: NearestStation[] | null
 }) {
   const m = page.masjid
   return (
@@ -133,6 +137,7 @@ export function MasjidPage({
         mapKey={mapKey}
         reviews={reviews}
         facilityCatalogue={facilityCatalogue}
+        stations={nearestStations?.length ? <NearestStationsBlock stations={nearestStations} /> : null}
         about={<AboutSection page={page} />}
         ajk={
           ajk ? (

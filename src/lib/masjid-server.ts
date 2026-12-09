@@ -6,6 +6,7 @@ import { validateReviews } from './masjid-reviews'
 import { validEmbedKey } from './embed-map'
 import { validateRooms, validateVenueSummary, validateVenuePage } from './venue-rooms'
 import { getWorkerEnv } from './worker-env'
+import { stationPagesEnabled, validateNearestStations } from './stations'
 import { notFound, redirect } from '@tanstack/react-router'
 import {
   getMasjidPage,
@@ -41,7 +42,14 @@ export const loadMasjid = createServerFn({ method: 'GET' })
     // an invalid or oversharing payload cannot reach the HTML or the hydration data.
     // Venue and rooms follow the same rule: validated copies replace the raw fields,
     // and an absent field stays absent (older backends).
-    const { reviews: rawReviews, venue: rawVenue, rooms: rawRooms, photos: rawPhotos, ...rest } = r.body
+    const {
+      reviews: rawReviews,
+      venue: rawVenue,
+      rooms: rawRooms,
+      photos: rawPhotos,
+      nearestStations: rawStations,
+      ...rest
+    } = r.body
     const page = {
       ...rest,
       photos: validatePhotos(rawPhotos),
@@ -51,6 +59,8 @@ export const loadMasjid = createServerFn({ method: 'GET' })
     return {
       page,
       reviews: validateReviews(rawReviews),
+      // "Stesen terdekat" links to /stesen pages, so it shows only with STATION_PAGES_ENABLED="true" too.
+      nearestStations: stationPagesEnabled(env) ? validateNearestStations(rawStations) : null,
       prayers: times,
       ajk: env.MASJID_AJK_ENABLED === 'true',
       mapKey: validEmbedKey(env.GOOGLE_MAPS_EMBED_KEY),
