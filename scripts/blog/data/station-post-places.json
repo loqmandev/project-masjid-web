@@ -1,6 +1,5 @@
 {
- "source": "masjids: prod masjid table (read only, 9 Dec); suraus: backend pairs.csv; slugs: name match on the public sitemap",
- "provisional": true,
+ "source": "prod masjid table, read only",
  "places": {
   "1001018": {
    "name": "MASJID JAMEK AL-AMANIAH BATU CAVES",
@@ -15,17 +14,17 @@
   "1001025": {
    "name": "MASJID JAMEK PEKAN SG. BULOH",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-jamek-pekan-sg-buloh-gombak"
   },
   "1001027": {
    "name": "MASJID NURUL IMAN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-nurul-iman-gombak"
   },
   "1002012": {
    "name": "MASJID AS - SOLIHIN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-as-solihin-klang"
   },
   "1002014": {
    "name": "MASJID INDIA MUSLIM KLANG",
@@ -40,7 +39,7 @@
   "1002018": {
    "name": "MASJID NURUL IMAN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-nurul-iman-klang"
   },
   "1002021": {
    "name": "MASJID JAMEK AR-RAHIMIAH",
@@ -55,7 +54,7 @@
   "1002027": {
    "name": "MASJID AL - HIDAYAH",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-al-hidayah-klang"
   },
   "1002040": {
    "name": "MASJID BANDAR DIRAJA KLANG",
@@ -75,7 +74,7 @@
   "1005010": {
    "name": "MASJID AL - UBUDIAH",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-al-ubudiah-petaling"
   },
   "1005014": {
    "name": "MASJID AL -HUSNA",
@@ -205,7 +204,7 @@
   "1008058": {
    "name": "SURAU AL-FALAH",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-falah-haji-abdul-malim"
   },
   "1008059": {
    "name": "MASJID INDIA KAJANG",
@@ -220,7 +219,7 @@
   "1203004": {
    "name": "MASJID AL-MULIA",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-al-mulia-semporna"
   },
   "1203107": {
    "name": "MASJID HARMONI",
@@ -230,7 +229,7 @@
   "1216004": {
    "name": "MASJID NUR EHSAN, KG.TEMPURONG, KUALA PENYU",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-nur-ehsan-kg-tempurong-kuala-penyu"
   },
   "1400001": {
    "name": "MASJID NEGARA",
@@ -290,7 +289,7 @@
   "1403008": {
    "name": "MASJID NURUL ISLAM",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-nurul-islam-kuala-lumpur"
   },
   "1403010": {
    "name": "MASJID JAMEK sultan Abdul samad",
@@ -380,7 +379,7 @@
   "1406007": {
    "name": "MASJID SAIDINA ABU BAKAR AS-SIDDIQ",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-saidina-abu-bakar-as-siddiq-kuala-lumpur"
   },
   "1406009": {
    "name": "MASJID JAMEK AL-KHADIJIAH",
@@ -390,7 +389,7 @@
   "1406012": {
    "name": "MASJID AR-RAHMAN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-ar-rahman-kuala-lumpur"
   },
   "1406014": {
    "name": "MASJID AL-IKHLASIAH",
@@ -435,7 +434,7 @@
   "9901007": {
    "name": "MASJID ASY-SYAKIRIN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-asy-syakirin-kuala-lumpur"
   },
   "9901010": {
    "name": "MASJID AZ-ZAHRAWI HOSPITAL KUALA LUMPUR",
@@ -470,7 +469,7 @@
   "9901222": {
    "name": "SURAU ASY-SYAKIRIN",
    "type": "surau",
-   "slug": null
+   "slug": "surau-asy-syakirin-hulu-langat"
   },
   "9901238": {
    "name": "SURAU MENARA TM",
@@ -510,12 +509,12 @@
   "9908555": {
    "name": "SURAU AL HIJRAH",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-hijrah-bangsar"
   },
   "9908559": {
    "name": "SURAU DOUBLETREE BY HILTON SHAH ALAM LEVEL 5",
    "type": "surau",
-   "slug": null
+   "slug": "surau-doubletree-by-hilton-shah-alam-level-5-petaling"
   },
   "9908573": {
    "name": "SURAU TBS BANDAR TASIK SELATAN",
@@ -635,7 +634,7 @@
   "9908785": {
    "name": "SURAU AT-TAUFIQIAH",
    "type": "surau",
-   "slug": "surau-at-taufiqiah-klang"
+   "slug": null
   },
   "9908820": {
    "name": "MUSOLLA KPJ KAJANG",
@@ -775,7 +774,7 @@
   "9909129": {
    "name": "Surau Al Khair",
    "type": "surau",
-   "slug": "surau-al-khair-kuala-lumpur"
+   "slug": null
   },
   "9909134": {
    "name": "Surau Petron, Jalan Ipoh",
@@ -810,7 +809,7 @@
   "9909238": {
    "name": "Surau Al Firdaus",
    "type": "surau",
-   "slug": "surau-al-firdaus-putrajaya"
+   "slug": null
   },
   "9909246": {
    "name": "Surau Q Central",
@@ -835,7 +834,7 @@
   "140212003": {
    "name": "Surau Al-Muttaqin",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-muttaqin-kepong"
   },
   "01522140-9f65-40e7-8b5f-9b59e1987790": {
    "name": "SURAU PETRON MUTIARA BUKIT RAJA",
@@ -850,7 +849,7 @@
   "0217b455-f30f-47b4-b0c3-88e33461ff27": {
    "name": "Surau AL Hijrah",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-hijrah-kuala-lumpur"
   },
   "0280a5e3-a6e6-4f0f-8a5f-67ee8f711ee7": {
    "name": "SURAU LEVEL 1 PAVILION DAMANSARA",
@@ -875,7 +874,7 @@
   "05daba304fe8404aa197b20b9bf85d93": {
    "name": "SURAU AL IKHLAS",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-ikhlas-nilai"
   },
   "06ec796a-c8a8-4c91-af56-dabf5596a166": {
    "name": "Surau Glo Damansara Level 3A",
@@ -895,17 +894,17 @@
   "092ff0a5a1054797a3c585d50b1d8fcc": {
    "name": "SURAU CIAST",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ciast-petaling-jaya"
   },
   "0971b0608695496ca1389a9d0e97a243": {
    "name": "SURAU AN-NAJAH",
    "type": "surau",
-   "slug": null
+   "slug": "surau-an-najah-putrajaya"
   },
   "0a67a56b-78a4-4f66-a7b3-1cb9ab099996": {
    "name": "Surau Nurul Hidayah",
    "type": "surau",
-   "slug": null
+   "slug": "surau-nurul-hidayah-kuala-lumpur"
   },
   "0ae11513-2a26-4c5e-a71b-d0d60b96d32a": {
    "name": "Surau Babul Khairat PPR Perkasa",
@@ -955,7 +954,7 @@
   "11606539-de6c-4c15-8e4b-171057ba9c89": {
    "name": "Surau R&R Awan Besar",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-rnr-awan-besar-petaling"
   },
   "116e67dd-be83-43a2-a5a1-a70d3acaa168": {
    "name": "Surau Taman Seri Rembau",
@@ -965,7 +964,7 @@
   "124983c6-b847-4917-b984-67813ffc37d8": {
    "name": "surau AL hidayah",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-hidayah-klang"
   },
   "136744c2-ad03-471c-b137-c06e159e6156": {
    "name": "Surau Menara TA One",
@@ -1000,7 +999,7 @@
   "1a6f79cc8fe13de797d69fd165656c4c": {
    "name": "Surau The Curve",
    "type": "surau",
-   "slug": null
+   "slug": "surau-the-curve-petaling-jaya"
   },
   "1bbb5a60-1672-47f4-8a45-a56931719058": {
    "name": "SURAU IDT CENTRE HQ KL",
@@ -1035,7 +1034,7 @@
   "207c91a2-1e0c-47e4-a6ca-4dcccb735957": {
    "name": "Surau Al-Taqwa",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-taqwa-cheras"
   },
   "21f9d618-9626-48db-90da-091489f04509": {
    "name": "Surau Darul Jalil",
@@ -1125,7 +1124,7 @@
   "2f51976137b34435b5b64d5de41e4b60": {
    "name": "Surau An Nur",
    "type": "surau",
-   "slug": null
+   "slug": "surau-an-nur-kuala-lumpur"
   },
   "30b565eb-0a2c-444e-b814-b6bf90dad816": {
    "name": "SURAU NURUL HIDAYAH TG MALIM",
@@ -1135,7 +1134,7 @@
   "32d89247d5dc4d78806c11ecb1141b08": {
    "name": "SURAU AS-SIDDIQ",
    "type": "surau",
-   "slug": null
+   "slug": "surau-as-siddiq-petaling"
   },
   "333290f8-e7a8-4c27-a265-590626578589": {
    "name": "Surau KL Eco City",
@@ -1150,7 +1149,7 @@
   "33d1c1ee-a6ea-4f26-a60e-cd599cdd05ee": {
    "name": "Surau Madrasatul Rahmaniah",
    "type": "surau",
-   "slug": null
+   "slug": "surau-madrasatul-rahmaniah-hulu-langat"
   },
   "3483e8e0-acfa-40af-9ba4-54713c282192": {
    "name": "SURAU, SERI PASIFIC HOTEL KL",
@@ -1260,7 +1259,7 @@
   "4508171c-d91f-4600-b1eb-fa361dd77db4": {
    "name": "Surau 118 Mall Ground Floor",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-118-mall-ground-floor-kuala-lumpur"
   },
   "47f59045-ec69-4512-bae4-d6ee8fa3ce6a": {
    "name": "Surau Al Mukminin",
@@ -1300,7 +1299,7 @@
   "4e7c4d7c01a6427d9263aef1dc1d5af6": {
    "name": "MASJID AL-HUDA",
    "type": "masjid",
-   "slug": "masjid-al-huda-petaling"
+   "slug": "masjid-al-huda-petaling-2"
   },
   "4e9b45c9-20bf-40c1-abd6-dccd7b542166": {
    "name": "SURAU AT-TAQWA",
@@ -1320,7 +1319,7 @@
   "50102e77-efae-4e46-963a-c7eddc475b96": {
    "name": "Surau Ar Rahman",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ar-rahman-kuala-lumpur-2"
   },
   "51495342-d8ac-4198-9415-81d1063b3691": {
    "name": "SURAU GRAND MILLENIUM LEVEL 3",
@@ -1330,12 +1329,12 @@
   "516e9049-7697-4cc7-92e2-d26f8fddfb5d": {
    "name": "Surau AC Hotel",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ac-hotel-kuala-lumpur"
   },
   "52bf17cb2e4f40f1b9114ef01bb2acab": {
    "name": "SURAU AS-SALAM",
    "type": "surau",
-   "slug": null
+   "slug": "surau-as-salam-petaling-jaya"
   },
   "541d5dde-3de8-4b1f-b9b1-47630524b7c7": {
    "name": "Surau Terminal Bersepadu Gombak",
@@ -1445,7 +1444,7 @@
   "63691ab7-c7f4-44a4-8463-831353b63c3d": {
    "name": "SURAU AL HIDAYAH TAMAN KERAMAT",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-hidayah-taman-keramat-gombak"
   },
   "644b8d2d1bd2443183fb3a0d0faa6eb3": {
    "name": "SURAU AL-BARAKAH",
@@ -1465,7 +1464,7 @@
   "674e82f07e4f4d77b956cff0bf35da87": {
    "name": "SURAU AL-EHSAN",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-ehsan-hulu-langat"
   },
   "67a4b2b7-472d-4163-8b65-70f51fbaaa34": {
    "name": "Surau Gaya Bangsar Condominium",
@@ -1485,7 +1484,7 @@
   "69b5efde24da8e7290b5ff9992ecd685": {
    "name": "SURAU SUMMIT USJ MALL",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-summit-usj-mall-subang-jaya"
   },
   "6a29044c-7625-4620-82e3-eb493c4bbd40": {
    "name": "Surau Shell LDP SS7 Kelana Jaya",
@@ -1515,7 +1514,7 @@
   "6b46642e-cabd-4a6d-aafe-4b44845e5a28": {
    "name": "Surau Block B Taylor's College",
    "type": "surau",
-   "slug": null
+   "slug": "surau-block-b-taylors-college-petaling-jaya"
   },
   "6c2f7a0c7fd84efdb3d831e55a847baa": {
    "name": "SURAU JUMAAT PPR WAHYU",
@@ -1530,7 +1529,7 @@
   "6e64b72e-3eff-4904-95c2-a2145f7d59f2": {
    "name": "Surau Bangladesh",
    "type": "surau",
-   "slug": null
+   "slug": "surau-bangladesh-shah-alam"
   },
   "6ffc413a-504b-4491-88b6-05c61845b866": {
    "name": "Surau Al-Amin Seksyen 19",
@@ -1545,7 +1544,7 @@
   "70bf9b82-46b5-40ab-8786-514ed292b789": {
    "name": "surau at taqwa",
    "type": "surau",
-   "slug": "surau-at-taqwa-kuala-lumpur"
+   "slug": "surau-at-taqwa-selangor"
   },
   "721af933-614b-4a07-a714-dac60c8389a2": {
    "name": "Surau Al-Malik",
@@ -1685,7 +1684,7 @@
   "8ef7a6a5172c4249be6b80b2a028a9e6": {
    "name": "SURAU AL-MUBARAK",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-mubarak-petaling-jaya"
   },
   "8f7a80d8-c0ef-4085-bc63-ff8e671fd428": {
    "name": "SURAU AMANIAH IPD PUTRAJAYA",
@@ -1700,12 +1699,12 @@
   "927dd987-e4b2-4fab-b146-a827115875ae": {
    "name": "Surau Al-Amin",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-amin-selangor"
   },
   "92d97f36-dd23-46e2-8095-240207af799d": {
    "name": "Surau Ar Rahman",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ar-rahman-puchong-3"
   },
   "942124e4-3d6a-4553-a2d2-6864343c69e4": {
    "name": "SURAU KTMB KAJANG",
@@ -1715,7 +1714,7 @@
   "94324369-0111-4caa-9f1b-c9a8360d5d86": {
    "name": "Surau Shell",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-shell-petaling"
   },
   "94be87d5-63a4-469f-a22d-6240ed94ded2": {
    "name": "SURAU AL MAKMUR, LEMBAH PANTAI",
@@ -1765,7 +1764,7 @@
   "9ddd8990-8fcf-461f-b48e-c22d650ab458": {
    "name": "Surau Level 2",
    "type": "surau",
-   "slug": null
+   "slug": "surau-level-2-selangor"
   },
   "9e463f89-1d01-4ce6-a98f-4c2b4afaed24": {
    "name": "Surau KWC Fashion Wholesale",
@@ -1785,7 +1784,7 @@
   "9f52c336-7ffa-48db-85a1-120a99f50cae": {
    "name": "SURAU KLIA 2 (BOARDING GATE L)",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-klia-2-boarding-gate-l-sepang"
   },
   "9fa485ae-6465-4ede-a2ee-d946f1a6e0b1": {
    "name": "Surau JBR Bundle Subang USJ",
@@ -1830,7 +1829,7 @@
   "a62093db-8f21-4f53-9ae0-595b4a959a5a": {
    "name": "SURAU AL FALAH",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-falah-kuala-lumpur"
   },
   "a6539cfc7a964b51842bb1841ff58529": {
    "name": "SURAU DARUL IKHLAS PKNS",
@@ -1865,7 +1864,7 @@
   "aa2a4441-1659-4697-80f6-2433f170253a": {
    "name": "Surau Jumaat Al-Hikmah",
    "type": "surau",
-   "slug": "surau-jumaat-al-hikmah-kuala-lumpur"
+   "slug": "surau-jumaat-al-hikmah-jinjang-utara"
   },
   "aaa2e03f-813b-4e61-aa6b-7a3b72e3419d": {
    "name": "SURAU MALIM CHUBADAK HILIR",
@@ -1900,7 +1899,7 @@
   "afd0b27f-4c83-4730-b644-89cb98f1b3ad": {
    "name": "Surau Avisena Specialist Hospital",
    "type": "surau",
-   "slug": null
+   "slug": "surau-avisena-specialist-hospital-selangor"
   },
   "b06ff50ba891ab621417d1040678d6f8": {
    "name": "Surau L2 South Court",
@@ -1935,7 +1934,7 @@
   "b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8": {
    "name": "MASJID AL NAHDAH SEKSYEN 18",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-al-nahdah-seksyen-18-petaling"
   },
   "b4670175-1794-446d-9be8-60da435d3125": {
    "name": "Surau Petronas NKVE, Damansara Bound (EV), Musolla",
@@ -2010,7 +2009,7 @@
   "bf5f203d-2196-4d04-a749-d7f5b8794396": {
    "name": "Surau al-Firdaus",
    "type": "surau",
-   "slug": "surau-al-firdaus-putrajaya"
+   "slug": "surau-al-firdaus-petaling-jaya"
   },
   "bf9d7449-0ae5-4253-bb90-5be3ba958a60": {
    "name": "SURAU AL-ITTIFAQ",
@@ -2025,12 +2024,12 @@
   "c1ecc6c2-118f-4c3c-930d-2a23e146e2b3": {
    "name": "SURAU AS-SAKINAH",
    "type": "surau",
-   "slug": null
+   "slug": "surau-as-sakinah-gombak"
   },
   "c266d9f744224756b975ec760ad75b1d": {
    "name": "SURAU AL-HUSNA",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-husna-petaling-jaya"
   },
   "c3af5d9a-1224-4340-a5c6-475d3d31e0e5": {
    "name": "Surau Tingkat 8, Bangunan BPMB, Jalan Sultan Ismail, KL",
@@ -2045,7 +2044,7 @@
   "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9": {
    "name": "MASJID AL EHSAN",
    "type": "masjid",
-   "slug": null
+   "slug": "masjid-al-ehsan-petaling-2"
   },
   "c7b835f8-bbd8-4a2e-a773-1feb0e92f091": {
    "name": "SURAU AS SALAM, KG SELAMAT",
@@ -2080,7 +2079,7 @@
   "cb9e0fa0-4f89-4067-b7f6-31fea4559dd3": {
    "name": "SURAU ASY SYAKIRIN",
    "type": "surau",
-   "slug": null
+   "slug": "surau-asy-syakirin-petaling"
   },
   "ce39144690844482a6120fb731aedf63": {
    "name": "SURAU AL-AMIN TAMAN SETAPAK INDAH",
@@ -2100,7 +2099,7 @@
   "cfd70fb5687a9554": {
    "name": "Al furqan",
    "type": "masjid",
-   "slug": null
+   "slug": "al-furqan-petaling-jaya"
   },
   "d25d3395-5eac-4616-83f1-cf2afbb49032": {
    "name": "SURAU AQUARIA KLCC LEVEL LG",
@@ -2120,7 +2119,7 @@
   "d4daee3a-5eb5-4ae5-afca-c5d025a4bcf4": {
    "name": "Surau Al - Mustaqim",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-mustaqim-petaling"
   },
   "d4f8c2a5-9e7b-4f1a-b8c3-2e5f1a9b7d4c": {
    "name": "SURAU LEVEL 5 PAVILION KUALA LUMPUR",
@@ -2145,17 +2144,17 @@
   "d682818a-dfbe-49de-8586-65d1069c3175": {
    "name": "Surau Paradigm Mall",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-paradigm-mall-petaling-jaya"
   },
   "d6941f5d-72a9-4dd4-9e35-92ed96458708": {
    "name": "Surau Al-Ikhwan",
    "type": "surau",
-   "slug": "surau-al-ikhwan-petaling"
+   "slug": "surau-al-ikhwan-selangor"
   },
   "d90c34fe-2de0-4bdf-b759-c014d43b130c": {
    "name": "Surau mydin Subang",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-mydin-subang-selangor"
   },
   "d947e2bf95d543b395bbc530780a2199": {
    "name": "SURAU KG SUNGAI MAHANG",
@@ -2210,7 +2209,7 @@
   "e19d6fa2112e448db37d3ffa619e3b9d": {
    "name": "SURAU ASY SYAKIRIN",
    "type": "surau",
-   "slug": null
+   "slug": "surau-asy-syakirin-petaling-2"
   },
   "e1c27c05-adcb-4c82-ad47-78dcce8e9da7": {
    "name": "SURAU MAJLIS BANDARAYA DIRAJA KLANG",
@@ -2300,7 +2299,7 @@
   "ed3272d0-6e60-43f7-b451-9aa9ac394b0f": {
    "name": "Surau R&R Serdang Arah Selatan",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-rnr-serdang-arah-selatan-petaling"
   },
   "ef45834dfac2a1f3430d42cc0b9b1c43": {
    "name": "MASJID SAUJANA IMPIAN",
@@ -2420,7 +2419,7 @@
   "fc136bbb-219b-4550-83d1-5e03d3a60734": {
    "name": "Surau Al Hijrah",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-hijrah-petaling"
   },
   "ff9a66ef-4a23-46e6-86e7-ca0e3beff1c2": {
    "name": "Surau Rumah Ronald Mcdonald Aras 10",
@@ -2465,7 +2464,7 @@
   "surau-ar-raudhah-rembau-2592": {
    "name": "Surau Ar-Raudhah, Kampung Tg Sena Hilir",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ar-raudhah-kampung-tg-sena-hilir-rembau"
   },
   "surau-mall-001": {
    "name": "Surau 1 Utama Shopping Centre",
@@ -2480,7 +2479,7 @@
   "surau-mall-005": {
    "name": "Surau The Curve",
    "type": "surau",
-   "slug": null
+   "slug": "surau-the-curve-petaling-jaya-2"
   },
   "surau-mall-006": {
    "name": "Surau IPC Shopping Centre",
@@ -2520,7 +2519,7 @@
   "surau-mall-017": {
    "name": "Surau Da Men Mall",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-da-men-mall-subang-jaya"
   },
   "surau-mall-018": {
    "name": "Surau IOI Mall Puchong",
@@ -2540,7 +2539,7 @@
   "surau-mall-028": {
    "name": "Surau AEON MALL Rawang",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-aeon-mall-rawang-selangor"
   },
   "surau-mall-031": {
    "name": "Surau South City Plaza",
@@ -2550,7 +2549,7 @@
   "surau-mall-034": {
    "name": "Surau gateway@klia2",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-gateway-klia2-selangor"
   },
   "surau-mall-037": {
    "name": "Surau Pavilion Kuala Lumpur",
@@ -2585,7 +2584,7 @@
   "surau-mall-047": {
    "name": "Surau AEON MALL Taman Maluri",
    "type": "mini surau",
-   "slug": null
+   "slug": "surau-aeon-mall-taman-maluri-kuala-lumpur"
   },
   "surau-mall-048": {
    "name": "Surau KL Gateway Mall",
@@ -2620,7 +2619,7 @@
   "surau-terminal-1-seremban": {
    "name": "Surau Terminal 1 Seremban",
    "type": "mini surau",
-   "slug": "surau-terminal-1-seremban"
+   "slug": "surau-terminal-1-seremban-2"
   },
   "w22rdm5": {
    "name": "SURAU INTERNATIONAL HALL MTB KLIA",
@@ -2685,12 +2684,12 @@
   "w2860rz-muhajirin-damansara": {
    "name": "Surau Al Muhajirin",
    "type": "surau",
-   "slug": null
+   "slug": "surau-al-muhajirin-kuala-lumpur-2"
   },
   "w2862ch": {
    "name": "Surau Ar-Rahman",
    "type": "surau",
-   "slug": null
+   "slug": "surau-ar-rahman-kuala-lumpur-4"
   },
   "w286414": {
    "name": "SURAU PERKIM",
