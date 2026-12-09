@@ -84,9 +84,11 @@ describe('markdown', () => {
 
 describe('var gates', () => {
   it('reads the vars as exactly "true"', () => {
-    expect(blogFlags({ STATION_PAGES_ENABLED: 'true', WISHLIST_ENABLED: 'true' })).toEqual(ON)
-    expect(blogFlags({ STATION_PAGES_ENABLED: 'TRUE', WISHLIST_ENABLED: '1' })).toEqual(OFF)
+    expect(blogFlags({ STATION_PAGES_ENABLED: 'true', WISHLIST_APP_LINKS: 'true' })).toEqual(ON)
+    expect(blogFlags({ STATION_PAGES_ENABLED: 'TRUE', WISHLIST_APP_LINKS: '1' })).toEqual(OFF)
     expect(blogFlags({})).toEqual(OFF)
+    // The backend's WISHLIST_ENABLED is not the web switch: only WISHLIST_APP_LINKS shows the buttons.
+    expect(blogFlags({ WISHLIST_ENABLED: 'true' } as never).wishlist).toBe(false)
     expect(blogFlags(undefined)).toEqual(OFF)
   })
   it('links stations and lines, and shows Import buttons, when both are on', () => {

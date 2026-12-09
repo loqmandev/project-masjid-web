@@ -7,7 +7,7 @@ import { SITE, absoluteUrl } from './site'
  *
  * Two links are gated by Worker vars (exactly "true" = on, default off):
  * - `/stesen/<slug>` and `/laluan/<code>` links render as plain text unless STATION_PAGES_ENABLED (JM-005).
- * - A paragraph that is only a `/wishlist/...` link renders as an "Import" button, hidden unless WISHLIST_ENABLED (JM-008).
+ * - A paragraph that is only a `/wishlist/...` link renders as an "Import" button, hidden unless WISHLIST_APP_LINKS (JM-008; the same var gates the /wishlist AASA claim and the other import buttons).
  */
 export type BlogMeta = {
   slug: string
@@ -18,7 +18,7 @@ export type BlogMeta = {
 }
 export type BlogPost = BlogMeta & { body: string }
 export type BlogFlags = { stationPages: boolean; wishlist: boolean }
-export type BlogEnv = { STATION_PAGES_ENABLED?: string; WISHLIST_ENABLED?: string }
+export type BlogEnv = { STATION_PAGES_ENABLED?: string; WISHLIST_APP_LINKS?: string }
 
 export const BLOG_PATH = '/blog'
 export const blogPostPath = (slug: string) => `${BLOG_PATH}/${slug}`
@@ -27,7 +27,7 @@ export const BLOG_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export function blogFlags(env: BlogEnv | null | undefined): BlogFlags {
   return {
     stationPages: env?.STATION_PAGES_ENABLED === 'true',
-    wishlist: env?.WISHLIST_ENABLED === 'true',
+    wishlist: env?.WISHLIST_APP_LINKS === 'true',
   }
 }
 

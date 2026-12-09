@@ -10,7 +10,7 @@ async function flags() {
 
 export const loadBlogIndex = createServerFn({ method: 'GET' }).handler(async () => ({ posts: postMetas() }))
 
-/** The post with its body parsed and gated by STATION_PAGES_ENABLED / WISHLIST_ENABLED on the server. */
+/** The post with its body parsed and gated by STATION_PAGES_ENABLED / WISHLIST_APP_LINKS on the server. */
 export const loadBlogPost = createServerFn({ method: 'GET' })
   .inputValidator((data: { slug: string }) => data)
   .handler(async ({ data }) => {
