@@ -60,13 +60,21 @@ it('filters real reviews with aria-pressed buttons and restores all four', () =>
   expect(container.querySelectorAll('figure')).toHaveLength(4)
 })
 
-it('exposes collaboration in desktop and mobile navigation as well as Products', () => {
+it('exposes collaboration once in desktop and once in mobile navigation, not repeated under Products', () => {
   for (const [path, href, name] of [['/', '/kolaborasi', 'Kolaborasi'], ['/en', '/en/collaboration', 'Collaborate']]) {
     const { container, unmount } = render(createElement(HeaderContent, { path }))
     const links = [...container.querySelectorAll(`a[href="${href}"]`)]
-    expect(links).toHaveLength(3)
+    expect(links).toHaveLength(2)
     expect(links.filter(link => link.textContent === name)).toHaveLength(2)
     expect(container.textContent).not.toContain('AJK')
+    unmount()
+  }
+})
+
+it('links the blog from desktop and mobile navigation', () => {
+  for (const path of ['/', '/en']) {
+    const { container, unmount } = render(createElement(HeaderContent, { path }))
+    expect(container.querySelectorAll('a[href="/blog"]')).toHaveLength(2)
     unmount()
   }
 })

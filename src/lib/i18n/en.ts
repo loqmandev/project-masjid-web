@@ -1,7 +1,7 @@
 import type { Dictionary } from './ms'
 
 export const en = {
-  nav: { collaborate: 'Collaborate', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
+  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Collaborate', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
   products: {
     app: { name: 'Jejak Masjid', status: 'iOS & Android app', description: 'Find nearby mosques and keep a record of your visits.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Official merchandise', description: 'Get to know the official Jejak Masjid merchandise.' },
