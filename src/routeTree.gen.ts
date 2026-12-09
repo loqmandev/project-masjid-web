@@ -23,9 +23,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as WishlistCodeRouteImport } from './routes/wishlist.$code'
 import { Route as SurauSlugRouteImport } from './routes/surau.$slug'
+import { Route as StesenSlugRouteImport } from './routes/stesen.$slug'
 import { Route as SitemapsVenuesRouteImport } from './routes/sitemaps.venues'
+import { Route as SitemapsStationsRouteImport } from './routes/sitemaps.stations'
 import { Route as SitemapsBlogRouteImport } from './routes/sitemaps.blog'
 import { Route as MasjidSlugRouteImport } from './routes/masjid.$slug'
+import { Route as LaluanCodeRouteImport } from './routes/laluan.$code'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
@@ -106,9 +109,19 @@ const SurauSlugRoute = SurauSlugRouteImport.update({
   path: '/surau/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StesenSlugRoute = StesenSlugRouteImport.update({
+  id: '/stesen/$slug',
+  path: '/stesen/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapsVenuesRoute = SitemapsVenuesRouteImport.update({
   id: '/sitemaps/venues',
   path: '/sitemaps/venues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapsStationsRoute = SitemapsStationsRouteImport.update({
+  id: '/sitemaps/stations',
+  path: '/sitemaps/stations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapsBlogRoute = SitemapsBlogRouteImport.update({
@@ -119,6 +132,11 @@ const SitemapsBlogRoute = SitemapsBlogRouteImport.update({
 const MasjidSlugRoute = MasjidSlugRouteImport.update({
   id: '/masjid/$slug',
   path: '/masjid/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaluanCodeRoute = LaluanCodeRouteImport.update({
+  id: '/laluan/$code',
+  path: '/laluan/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnCollaborationRoute = EnCollaborationRouteImport.update({
@@ -185,9 +203,12 @@ export interface FileRoutesByFullPath {
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
+  '/sitemaps/stations': typeof SitemapsStationsRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
+  '/stesen/$slug': typeof StesenSlugRoute
   '/surau/$slug': typeof SurauSlugRoute
   '/wishlist/$code': typeof WishlistCodeRoute
   '/blog/': typeof BlogIndexRoute
@@ -213,9 +234,12 @@ export interface FileRoutesByTo {
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
+  '/sitemaps/stations': typeof SitemapsStationsRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
+  '/stesen/$slug': typeof StesenSlugRoute
   '/surau/$slug': typeof SurauSlugRoute
   '/wishlist/$code': typeof WishlistCodeRoute
   '/blog': typeof BlogIndexRoute
@@ -242,9 +266,12 @@ export interface FileRoutesById {
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en_/collaboration': typeof EnCollaborationRoute
+  '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
+  '/sitemaps/stations': typeof SitemapsStationsRoute
   '/sitemaps/venues': typeof SitemapsVenuesRoute
+  '/stesen/$slug': typeof StesenSlugRoute
   '/surau/$slug': typeof SurauSlugRoute
   '/wishlist/$code': typeof WishlistCodeRoute
   '/blog/': typeof BlogIndexRoute
@@ -272,9 +299,12 @@ export interface FileRouteTypes {
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
     | '/en/collaboration'
+    | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
+    | '/sitemaps/stations'
     | '/sitemaps/venues'
+    | '/stesen/$slug'
     | '/surau/$slug'
     | '/wishlist/$code'
     | '/blog/'
@@ -300,9 +330,12 @@ export interface FileRouteTypes {
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
     | '/en/collaboration'
+    | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
+    | '/sitemaps/stations'
     | '/sitemaps/venues'
+    | '/stesen/$slug'
     | '/surau/$slug'
     | '/wishlist/$code'
     | '/blog'
@@ -328,9 +361,12 @@ export interface FileRouteTypes {
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
     | '/en_/collaboration'
+    | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
+    | '/sitemaps/stations'
     | '/sitemaps/venues'
+    | '/stesen/$slug'
     | '/surau/$slug'
     | '/wishlist/$code'
     | '/blog/'
@@ -357,9 +393,12 @@ export interface RootRouteChildren {
   DotwellKnownAssetlinksDotjsonRoute: typeof DotwellKnownAssetlinksDotjsonRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnCollaborationRoute: typeof EnCollaborationRoute
+  LaluanCodeRoute: typeof LaluanCodeRoute
   MasjidSlugRoute: typeof MasjidSlugRoute
   SitemapsBlogRoute: typeof SitemapsBlogRoute
+  SitemapsStationsRoute: typeof SitemapsStationsRoute
   SitemapsVenuesRoute: typeof SitemapsVenuesRoute
+  StesenSlugRoute: typeof StesenSlugRoute
   SurauSlugRoute: typeof SurauSlugRoute
   WishlistCodeRoute: typeof WishlistCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -470,11 +509,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SurauSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stesen/$slug': {
+      id: '/stesen/$slug'
+      path: '/stesen/$slug'
+      fullPath: '/stesen/$slug'
+      preLoaderRoute: typeof StesenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemaps/venues': {
       id: '/sitemaps/venues'
       path: '/sitemaps/venues'
       fullPath: '/sitemaps/venues'
       preLoaderRoute: typeof SitemapsVenuesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemaps/stations': {
+      id: '/sitemaps/stations'
+      path: '/sitemaps/stations'
+      fullPath: '/sitemaps/stations'
+      preLoaderRoute: typeof SitemapsStationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemaps/blog': {
@@ -489,6 +542,13 @@ declare module '@tanstack/react-router' {
       path: '/masjid/$slug'
       fullPath: '/masjid/$slug'
       preLoaderRoute: typeof MasjidSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laluan/$code': {
+      id: '/laluan/$code'
+      path: '/laluan/$code'
+      fullPath: '/laluan/$code'
+      preLoaderRoute: typeof LaluanCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en_/collaboration': {
@@ -574,9 +634,12 @@ const rootRouteChildren: RootRouteChildren = {
   DotwellKnownAssetlinksDotjsonRoute: DotwellKnownAssetlinksDotjsonRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnCollaborationRoute: EnCollaborationRoute,
+  LaluanCodeRoute: LaluanCodeRoute,
   MasjidSlugRoute: MasjidSlugRoute,
   SitemapsBlogRoute: SitemapsBlogRoute,
+  SitemapsStationsRoute: SitemapsStationsRoute,
   SitemapsVenuesRoute: SitemapsVenuesRoute,
+  StesenSlugRoute: StesenSlugRoute,
   SurauSlugRoute: SurauSlugRoute,
   WishlistCodeRoute: WishlistCodeRoute,
   BlogIndexRoute: BlogIndexRoute,

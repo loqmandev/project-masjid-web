@@ -46,6 +46,7 @@ function Page() {
       mapKey={d.mapKey}
       reviews={d.reviews}
       facilityCatalogue={d.facilityCatalogue}
+      nearestStations={d.nearestStations}
     />
   )
 }
