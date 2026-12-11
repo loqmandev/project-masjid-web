@@ -305,6 +305,13 @@ tolerance and realistic denied-storage getter simulation.
 - Gallery photos are `{ url, confirmed?, facilityLabel? }` (name only on unconfirmed photos, 1-60 chars, shown as received), validated by `validatePhotos` (`lib/masjid-gallery.ts`) in `loadMasjid`. Only the literal `confirmed: false` shows the pill (`UnconfirmedLabel`, `.m-unconfirmed`, neutral deep teal) reading `<facilityLabel> · Not yet confirmed` (name cut with an ellipsis, never the status; plain "Not yet confirmed" on older backends), and the alt text carries the same words; a missing field (older backend) means confirmed. Unconfirmed photos sort after confirmed ones and **never** feed JSON-LD `image` or `og:image` (`confirmedGalleryUrls`, `masjidSeo`).
 - Rooms gain optional `confirmedBy` (`venue|committee|visitors`; `visitors` reads "Confirmed by visitors Mon YYYY") and up to 3 way-finding `photos` (trusted hosts, none for women's rooms) inside the "How to get there" disclosure. No contributor identity, no room photos in JSON-LD. Both fields are optional: the web works before or after the backend.
 
+### Partners, About, footer operator line — 2026-12-11
+Spec `SPEC_partners-about-footer.md`. `/rakan` + `/en/partners` replace the collaboration pages (`/kolaborasi` and
+`/en/collaboration` 301 to them). Copy is in `lib/partners-copy.ts`; the company block, operator line, four principles and
+`PARTNER_PROFILE_PDF` (empty = PDF button hidden) are in `lib/company.ts`. `/tentang` + `/en/about` are built but 404
+unless Worker var `ABOUT_PAGE_ENABLED` is exactly `"true"` (not in `wrangler.jsonc`; noindex, not in the sitemap, not linked).
+Founder story, photo, bio and launch month are placeholders in `lib/about-content.ts` until the owner supplies them.
+
 ### Known Follow-ups
 - App Store badge is the Malay (`_MY`) artwork while the Play badge is English. Swap one for
   consistency using Apple/Google marketing resources — badges must not be redrawn by hand.
