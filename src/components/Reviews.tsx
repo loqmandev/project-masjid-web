@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Container, SectionHeading } from '@/components/ui/Section'
 import Reveal from '@/components/ui/Reveal'
-import { REVIEWS } from '@/lib/social-proof'
+import { REVIEWS, formatDate } from '@/lib/social-proof'
 import { t, type Locale } from '@/lib/i18n'
 
 export default function Reviews({ locale }: { locale: Locale }) {
@@ -15,7 +15,7 @@ export default function Reviews({ locale }: { locale: Locale }) {
     <div className="mt-7 grid gap-5 md:grid-cols-2">
       {REVIEWS.filter(review => filter === 'all' || review.store === filter).map(review => <figure key={review.name} className="flex flex-col rounded-[20px] border border-border bg-surface p-7 sm:p-8">
         <blockquote lang="en" className="mb-8 text-lg leading-relaxed">“{review.quote}”</blockquote>
-        <figcaption className="mt-auto text-sm"><span className="block font-semibold">{review.name}</span><span className="mt-1 block text-xs text-muted-foreground">{review.store} · {review.date}</span><a className="mt-3 inline-block text-xs underline underline-offset-4" href={review.sourceUrl}>{copy.source} {review.store}<span aria-hidden="true"> ↗</span></a></figcaption>
+        <figcaption className="mt-auto text-sm"><span className="block font-semibold">{review.name}</span>{' '}<span className="mt-1 block text-xs text-muted-foreground">{review.store} · <time dateTime={review.date}>{formatDate(review.date, locale)}</time></span>{' '}<a className="mt-3 inline-block text-xs underline underline-offset-4" href={review.sourceUrl}>{copy.source} {review.store}<span aria-hidden="true"> ↗</span></a></figcaption>
       </figure>)}
     </div>
   </Container></section>

@@ -2,6 +2,7 @@ import { useLocation } from '@tanstack/react-router'
 import { Wordmark } from '@/components/ui/Logo'
 import { Container } from '@/components/ui/Section'
 import { APP_STORE_URL, PLAY_STORE_URL, PRODUCTS, productHref, SITE } from '@/lib/site'
+import { operatorLine } from '@/lib/company'
 import { localeForPath, t } from '@/lib/i18n'
 
 export default function Footer() {
@@ -34,16 +35,15 @@ export default function Footer() {
           <nav aria-label={copy.footer.company}>
             <h2 className="mb-4 text-lg text-deep-foreground">{copy.footer.company}</h2>
             <ul className="space-y-3 text-sm text-deep-muted">
-              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">Support</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/tos">Terms of Service</a></li>
+              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/rakan' : '/en/partners'} className="hover:text-deep-foreground">{copy.nav.collaborate}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">Support</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/tos">Terms of Service</a></li>
               <li><a className="break-words" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             </ul>
           </nav>
         </div>
         <div className="path-rule my-10" />
         <div className="space-y-2 text-sm leading-relaxed text-deep-muted">
-          <p>© {new Date().getFullYear()} {SITE.name}. {copy.footer.built} {SITE.legalName}.</p>
-          <p>SSM: {SITE.registrationNumber}</p>
-          <p>Developer: Loqman Al Hakim Aripin</p>
+          <p>© {new Date().getFullYear()} {SITE.name}.</p>
+          <p>{operatorLine(locale)}</p>
         </div>
       </Container>
     </footer>
