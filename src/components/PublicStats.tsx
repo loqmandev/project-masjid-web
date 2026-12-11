@@ -2,7 +2,8 @@ import { Container } from './ui/Section'
 import { t, type Locale } from '@/lib/i18n'
 import { COUNTRY_NAMES, STATE_NAMES, statsDate, statsNumber, validPublicStats } from '@/lib/public-stats'
 
-export default function PublicStats({ locale, stats }: { locale: Locale; stats: unknown }) {
+/** `summary` = only the three 30-day figures, their date and the definition (Partners page). */
+export default function PublicStats({ locale, stats, summary = false }: { locale: Locale; stats: unknown; summary?: boolean }) {
   const data = validPublicStats(stats)
   if (!data) return null
   const copy = t(locale).stats
@@ -15,6 +16,7 @@ export default function PublicStats({ locale, stats }: { locale: Locale; stats: 
     [data.visits30d.uniqueMasjids, copy.uniqueMasjids],
     [data.visits30d.activeVisitors, copy.activeVisitors],
   ] as const
+  const shown = summary ? tiles.slice(2) : tiles
   const countries = data.masjids.byCountry.filter(row => row.count > 0).sort((a, b) => b.count - a.count)
   const states = [...data.masjids.byState].sort((a, b) => b.count - a.count)
   const maximum = Math.max(1, ...countries.map(row => row.count))
@@ -25,13 +27,13 @@ export default function PublicStats({ locale, stats }: { locale: Locale; stats: 
         <h2 id="stats-heading" className="max-w-xl text-3xl leading-tight sm:text-4xl">{copy.title}</h2>
         <p className="text-sm text-muted-foreground">{copy.updated} <time dateTime={data.computedAt}>{statsDate(data.computedAt, locale)} MYT</time></p>
       </div>
-      <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-        {tiles.map(([value, label]) => <div key={label} className="min-w-0 border-t border-border-strong pt-5">
+      <dl className={`mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 ${summary ? '' : 'lg:grid-cols-5'}`}>
+        {shown.map(([value, label]) => <div key={label} className="min-w-0 border-t border-border-strong pt-5">
           <dt className="text-sm leading-relaxed text-muted-foreground">{label}</dt>
           <dd className="mt-3 break-words font-display text-3xl font-extrabold sm:text-4xl">{number.format(value)}</dd>
         </div>)}
       </dl>
-      <div className="mt-14 grid min-w-0 items-start gap-12 lg:grid-cols-2">
+      {summary ? null : <div className="mt-14 grid min-w-0 items-start gap-12 lg:grid-cols-2">
         <div>
           <h3 className="text-2xl">{copy.byCountry}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{copy.countryNote}</p>
@@ -60,7 +62,7 @@ export default function PublicStats({ locale, stats }: { locale: Locale; stats: 
             </tr>)}</tbody>
           </table>
         </div>
-      </div>
+      </div>}
       <p className="mt-9 max-w-3xl text-sm leading-relaxed text-muted-foreground">{copy.definitions}</p>
     </Container>
   </section>

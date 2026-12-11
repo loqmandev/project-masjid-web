@@ -1,12 +1,12 @@
 import type { Dictionary } from './ms'
 
 export const en = {
-  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Collaborate', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
+  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Partners', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
   products: {
     app: { name: 'Jejak Masjid', status: 'iOS & Android app', description: 'Find nearby mosques and keep a record of your visits.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Official merchandise', description: 'Get to know the official Jejak Masjid merchandise.' },
     merchant: { name: 'Jejak Masjid Merchant', status: 'Seller portal (by invitation)', description: 'A portal for sellers who have received an invitation.' },
-    collaboration: { name: 'Collaboration', status: 'Work with us', description: 'Have an idea that could benefit the community? Let’s talk.' },
+    collaboration: { name: 'Partners', status: 'Work with us', description: 'Have an idea that could benefit the community? Let’s talk.' },
   },
   hero: {
     title: 'Find a Mosque Near You',

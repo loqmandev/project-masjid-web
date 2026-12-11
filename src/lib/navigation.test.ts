@@ -35,9 +35,9 @@ describe('shared navigation', () => {
     expect(details.open).toBe(false)
   })
   it('uses local homepage anchors, paired language links and no new-tab product links', () => {
-    const { container, rerender } = render(createElement(HeaderContent, { path: '/en/collaboration' }))
+    const { container, rerender } = render(createElement(HeaderContent, { path: '/en/partners' }))
     expect(container.querySelector('a[href="/en#ciri"]')).toBeTruthy()
-    expect(container.querySelector('a[href="/kolaborasi"][lang="ms"]')).toBeTruthy()
+    expect(container.querySelector('a[href="/rakan"][lang="ms"]')).toBeTruthy()
     expect(container.querySelector('a[href="https://shop.jejakmasjid.my"]')?.getAttribute('target')).toBeNull()
     rerender(createElement(HeaderContent, { path: '/privacy' }))
     expect(container.querySelector('a[lang]')).toBeNull()
@@ -61,7 +61,7 @@ it('filters real reviews with aria-pressed buttons and restores all four', () =>
 })
 
 it('exposes collaboration once in desktop and once in mobile navigation, not repeated under Products', () => {
-  for (const [path, href, name] of [['/', '/kolaborasi', 'Kolaborasi'], ['/en', '/en/collaboration', 'Collaborate']]) {
+  for (const [path, href, name] of [['/', '/rakan', 'Rakan kongsi'], ['/en', '/en/partners', 'Partners']]) {
     const { container, unmount } = render(createElement(HeaderContent, { path }))
     const links = [...container.querySelectorAll(`a[href="${href}"]`)]
     expect(links).toHaveLength(2)

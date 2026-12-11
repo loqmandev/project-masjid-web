@@ -1,10 +1,10 @@
 export const ms = {
-  nav: { blog: 'Blog', languageShort: 'EN', faqFull: 'Soalan lazim', collaborate: 'Kolaborasi', products: 'Produk', features: 'Ciri aplikasi', reviews: 'Ulasan', faq: 'Soalan', download: 'Muat turun', language: 'English', main: 'Navigasi utama', mobile: 'Navigasi mudah alih', open: 'Buka menu', close: 'Tutup menu', home: 'Laman utama Jejak Masjid', skip: 'Ke kandungan', external: 'Laman luar' },
+  nav: { blog: 'Blog', languageShort: 'EN', faqFull: 'Soalan lazim', collaborate: 'Rakan kongsi', products: 'Produk', features: 'Ciri aplikasi', reviews: 'Ulasan', faq: 'Soalan', download: 'Muat turun', language: 'English', main: 'Navigasi utama', mobile: 'Navigasi mudah alih', open: 'Buka menu', close: 'Tutup menu', home: 'Laman utama Jejak Masjid', skip: 'Ke kandungan', external: 'Laman luar' },
   products: {
     app: { name: 'Jejak Masjid', status: 'Aplikasi iOS & Android', description: 'Cari masjid berdekatan dan simpan jejak kunjungan anda.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Barangan rasmi', description: 'Kenali barangan rasmi Jejak Masjid.' },
     merchant: { name: 'Jejak Masjid Merchant', status: 'Portal penjual (dengan jemputan)', description: 'Portal untuk rakan penjual yang menerima jemputan.' },
-    collaboration: { name: 'Kolaborasi', status: 'Bekerjasama dengan kami', description: 'Ada idea yang bermanfaat untuk komuniti? Mari berbincang.' },
+    collaboration: { name: 'Rakan kongsi', status: 'Bekerjasama dengan kami', description: 'Ada idea yang bermanfaat untuk komuniti? Mari berbincang.' },
   },
   hero: {
     title: 'Cari Masjid & Surau Berdekatan',

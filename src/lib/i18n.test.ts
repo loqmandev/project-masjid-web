@@ -13,14 +13,14 @@ describe('route languages and dictionaries', () => {
     expect(keys(en)).toEqual(keys(ms))
   })
   it('derives document language before hydration without changing existing routes', () => {
-    for (const path of ['/', '/kolaborasi']) expect(htmlLangForPath(path)).toBe('ms')
-    for (const path of ['/en', '/en/', '/en/collaboration']) expect(htmlLangForPath(path)).toBe('en')
+    for (const path of ['/', '/rakan', '/tentang']) expect(htmlLangForPath(path)).toBe('ms')
+    for (const path of ['/en', '/en/', '/en/partners', '/en/about']) expect(htmlLangForPath(path)).toBe('en')
     for (const path of ['/ajk', '/privacy', '/masjid/test', '/prayer-circles/invite/ABC']) expect(htmlLangForPath(path)).toBe('en-MY')
     expect(localeForPath('/ajk')).toBe('en')
     expect(localeForPath('/privacy')).toBe('en')
   })
   it('round-trips only pages with actual language twins', () => {
-    for (const path of ['/', '/en', '/kolaborasi', '/en/collaboration']) expect(twinForPath(twinForPath(path)!)).toBe(path)
+    for (const path of ['/', '/en', '/rakan', '/en/partners', '/tentang', '/en/about']) expect(twinForPath(twinForPath(path)!)).toBe(path)
     for (const path of ['/ajk', '/privacy', '/masjid/test']) expect(twinForPath(path)).toBeUndefined()
   })
 })

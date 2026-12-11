@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { seo, faqStructuredData, structuredData } from './seo'
-import { t, HOME_ALTERNATES, COLLABORATION_ALTERNATES } from './i18n'
+import { t, HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES } from './i18n'
 import { SITE } from './site'
 
 describe('localized SEO', () => {
-  for (const alternates of [HOME_ALTERNATES, COLLABORATION_ALTERNATES]) {
+  for (const alternates of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES]) {
     for (const locale of ['ms', 'en'] as const) it(`emits one canonical and reciprocal language-only alternates for ${alternates[locale]}`, () => {
       const result = seo({ path: alternates[locale], alternates })
       expect(result.links.filter(link => link.rel === 'canonical')).toEqual([{ rel: 'canonical', href: SITE.url + alternates[locale] }])
