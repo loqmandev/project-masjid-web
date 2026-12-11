@@ -18,7 +18,8 @@ const COPY = {
   },
 } as const
 
-/** Official line colours (transit_line.colour), decorative only. */
+/** Official line colours (transit_line.colour), decorative only. The code is painted by CSS (`.line-badge::before`),
+ * not text content: as text, adjacent badges read as one string ("KJKGPYAGSPMRKBKD") after the teaser copy. */
 const LINES = [
   ['KJ', '#D50032', '#fff'], ['KG', '#047940', '#fff'], ['PY', '#FFCD00', '#1a1a1a'], ['AG', '#E57200', '#fff'],
   ['SP', '#76232F', '#fff'], ['MR', '#84BD00', '#1a1a1a'], ['KB', '#3C5A9F', '#fff'], ['KD', '#DC2420', '#fff'],
@@ -36,7 +37,7 @@ export default function BlogTeaser({ locale }: { locale: Locale }) {
           <span className="mt-6 inline-flex items-center gap-2 font-display font-extrabold text-primary">{c.cta}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
         </div>
         <div aria-hidden="true" className="hidden grid-cols-4 gap-3 lg:grid">
-          {LINES.map(([code, bg, fg]) => <span key={code} className="grid size-14 place-items-center rounded-2xl font-display text-lg font-extrabold" style={{ background: bg, color: fg }}>{code}</span>)}
+          {LINES.map(([code, bg, fg]) => <span key={code} data-code={code} className="line-badge grid size-14 place-items-center rounded-2xl font-display text-lg font-extrabold" style={{ background: bg, color: fg }} />)}
         </div>
       </a>
     </Container>

@@ -3,8 +3,8 @@ import { PRODUCTS, productHref } from './site'
 import { t } from './i18n'
 
 it('shares four real product destinations with honest availability in both languages', () => {
-  expect(PRODUCTS.map(item => item.href)).toEqual(['/download', 'https://shop.jejakmasjid.my', 'https://merchant.jejakmasjid.my', '/kolaborasi'])
-  expect(productHref(PRODUCTS[3], 'en')).toBe('/en/collaboration')
+  expect(PRODUCTS.map(item => item.href)).toEqual(['/download', 'https://shop.jejakmasjid.my', 'https://merchant.jejakmasjid.my', '/rakan'])
+  expect(productHref(PRODUCTS[3], 'en')).toBe('/en/partners')
   for (const locale of ['ms', 'en'] as const) {
     for (const product of PRODUCTS) {
       const copy = t(locale).products[product.id]

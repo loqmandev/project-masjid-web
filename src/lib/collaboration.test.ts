@@ -5,7 +5,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import CollaborationContact from '@/components/CollaborationContact'
-import Collaboration from '@/components/Collaboration'
 import Homepage from '@/components/Homepage'
 import { SITE, WHATSAPP_URL } from './site'
 import { t } from './i18n'
@@ -33,13 +32,6 @@ it.each(['denied', 'unavailable'])('selects the email when clipboard is %s', asy
   fireEvent.click(screen.getByRole('button', { name: 'Salin e-mel' }))
   await screen.findByText(t('ms').collaboration.select)
   expect(window.getSelection()?.toString()).toBe(SITE.email)
-})
-
-for (const locale of ['ms', 'en'] as const) it(`puts the contact block above three collaboration cards in ${locale}`, () => {
-  const { container } = render(createElement(Collaboration, { locale }))
-  expect(container.querySelectorAll('article')).toHaveLength(3)
-  expect(container.textContent).not.toMatch(/AJK|dashboard|pilot|rintis/)
-  expect(container.querySelector('.collaboration-contact')!.compareDocumentPosition(container.querySelector('article')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 
 it('places stats before features and collaboration after reviews/media before the ecosystem', () => {

@@ -12,6 +12,8 @@ export type WebEnv = AssociationEnv & {
   STATION_PAGES_ENABLED?: string
   /** Google Maps Embed API key (public, referrer-restricted). Absent or malformed means no map. */
   GOOGLE_MAPS_EMBED_KEY?: string
+  /** About page (/tentang, /en/about): built but unpublished. Exactly "true" = on; absent/other = 404. */
+  ABOUT_PAGE_ENABLED?: string
   JM_API_BASE?: string
   JM_API?: { fetch(request: Request): Promise<Response> }
 }

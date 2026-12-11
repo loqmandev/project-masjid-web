@@ -29,11 +29,11 @@ export const PRODUCTS = [
   { id: 'app', href: '/download', external: false },
   { id: 'shop', href: 'https://shop.jejakmasjid.my', external: true },
   { id: 'merchant', href: 'https://merchant.jejakmasjid.my', external: true },
-  { id: 'collaboration', href: '/kolaborasi', external: false },
+  { id: 'collaboration', href: '/rakan', external: false },
 ] as const
 
 export function productHref(product: typeof PRODUCTS[number], locale: 'ms' | 'en') {
-  return product.id === 'collaboration' && locale === 'en' ? '/en/collaboration' : product.href
+  return product.id === 'collaboration' && locale === 'en' ? '/en/partners' : product.href
 }
 
 export function absoluteUrl(path: string) {

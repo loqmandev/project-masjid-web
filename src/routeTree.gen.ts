@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TosRouteImport } from './routes/tos'
+import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RakanRouteImport } from './routes/rakan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as KolaborasiRouteImport } from './routes/kolaborasi'
 import { Route as GoogleGroupsRouteImport } from './routes/google-groups'
@@ -29,7 +31,9 @@ import { Route as SitemapsStationsRouteImport } from './routes/sitemaps.stations
 import { Route as SitemapsBlogRouteImport } from './routes/sitemaps.blog'
 import { Route as MasjidSlugRouteImport } from './routes/masjid.$slug'
 import { Route as LaluanCodeRouteImport } from './routes/laluan.$code'
+import { Route as EnPartnersRouteImport } from './routes/en_.partners'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
+import { Route as EnAboutRouteImport } from './routes/en_.about'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known.apple-app-site-association'
@@ -44,6 +48,11 @@ const TosRoute = TosRouteImport.update({
   path: '/tos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -52,6 +61,11 @@ const SupportRoute = SupportRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RakanRoute = RakanRouteImport.update({
+  id: '/rakan',
+  path: '/rakan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -139,9 +153,19 @@ const LaluanCodeRoute = LaluanCodeRouteImport.update({
   path: '/laluan/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnPartnersRoute = EnPartnersRouteImport.update({
+  id: '/en_/partners',
+  path: '/en/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnCollaborationRoute = EnCollaborationRouteImport.update({
   id: '/en_/collaboration',
   path: '/en/collaboration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en_/about',
+  path: '/en/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
@@ -196,13 +220,17 @@ export interface FileRoutesByFullPath {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
+  '/tentang': typeof TentangRoute
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/en/partners': typeof EnPartnersRoute
   '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
@@ -227,13 +255,17 @@ export interface FileRoutesByTo {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
+  '/tentang': typeof TentangRoute
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/en/partners': typeof EnPartnersRoute
   '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
@@ -259,13 +291,17 @@ export interface FileRoutesById {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
+  '/tentang': typeof TentangRoute
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en_/about': typeof EnAboutRoute
   '/en_/collaboration': typeof EnCollaborationRoute
+  '/en_/partners': typeof EnPartnersRoute
   '/laluan/$code': typeof LaluanCodeRoute
   '/masjid/$slug': typeof MasjidSlugRoute
   '/sitemaps/blog': typeof SitemapsBlogRoute
@@ -292,13 +328,17 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/rakan'
     | '/sitemap.xml'
     | '/support'
+    | '/tentang'
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/en/about'
     | '/en/collaboration'
+    | '/en/partners'
     | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
@@ -323,13 +363,17 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/rakan'
     | '/sitemap.xml'
     | '/support'
+    | '/tentang'
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/en/about'
     | '/en/collaboration'
+    | '/en/partners'
     | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
@@ -354,13 +398,17 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/rakan'
     | '/sitemap.xml'
     | '/support'
+    | '/tentang'
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/en_/about'
     | '/en_/collaboration'
+    | '/en_/partners'
     | '/laluan/$code'
     | '/masjid/$slug'
     | '/sitemaps/blog'
@@ -386,13 +434,17 @@ export interface RootRouteChildren {
   GoogleGroupsRoute: typeof GoogleGroupsRoute
   KolaborasiRoute: typeof KolaborasiRoute
   PrivacyRoute: typeof PrivacyRoute
+  RakanRoute: typeof RakanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
+  TentangRoute: typeof TentangRoute
   TosRoute: typeof TosRoute
   DotwellKnownAppleAppSiteAssociationRoute: typeof DotwellKnownAppleAppSiteAssociationRoute
   DotwellKnownAssetlinksDotjsonRoute: typeof DotwellKnownAssetlinksDotjsonRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  EnAboutRoute: typeof EnAboutRoute
   EnCollaborationRoute: typeof EnCollaborationRoute
+  EnPartnersRoute: typeof EnPartnersRoute
   LaluanCodeRoute: typeof LaluanCodeRoute
   MasjidSlugRoute: typeof MasjidSlugRoute
   SitemapsBlogRoute: typeof SitemapsBlogRoute
@@ -418,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
@@ -430,6 +489,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rakan': {
+      id: '/rakan'
+      path: '/rakan'
+      fullPath: '/rakan'
+      preLoaderRoute: typeof RakanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -551,11 +617,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LaluanCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/partners': {
+      id: '/en_/partners'
+      path: '/en/partners'
+      fullPath: '/en/partners'
+      preLoaderRoute: typeof EnPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en_/collaboration': {
       id: '/en_/collaboration'
       path: '/en/collaboration'
       fullPath: '/en/collaboration'
       preLoaderRoute: typeof EnCollaborationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/about': {
+      id: '/en_/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
@@ -626,14 +706,18 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleGroupsRoute: GoogleGroupsRoute,
   KolaborasiRoute: KolaborasiRoute,
   PrivacyRoute: PrivacyRoute,
+  RakanRoute: RakanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
+  TentangRoute: TentangRoute,
   TosRoute: TosRoute,
   DotwellKnownAppleAppSiteAssociationRoute:
     DotwellKnownAppleAppSiteAssociationRoute,
   DotwellKnownAssetlinksDotjsonRoute: DotwellKnownAssetlinksDotjsonRoute,
   BlogSlugRoute: BlogSlugRoute,
+  EnAboutRoute: EnAboutRoute,
   EnCollaborationRoute: EnCollaborationRoute,
+  EnPartnersRoute: EnPartnersRoute,
   LaluanCodeRoute: LaluanCodeRoute,
   MasjidSlugRoute: MasjidSlugRoute,
   SitemapsBlogRoute: SitemapsBlogRoute,

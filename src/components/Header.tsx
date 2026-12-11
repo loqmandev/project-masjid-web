@@ -23,7 +23,7 @@ export function HeaderContent({ path }: { path: string }) {
   const links = [
     { href: `${anchor}#ciri`, label: copy.nav.features },
     { href: '/blog', label: copy.nav.blog },
-    { href: locale === 'ms' ? '/kolaborasi' : '/en/collaboration', label: copy.nav.collaborate },
+    { href: locale === 'ms' ? '/rakan' : '/en/partners', label: copy.nav.collaborate },
   ]
   const menuProducts = PRODUCTS.filter(product => product.id !== 'collaboration')
   const [open, setOpen] = useState(false)

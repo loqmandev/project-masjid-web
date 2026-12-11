@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import StoreBadges from '@/components/ui/StoreBadges'
 import { t, type Locale } from '@/lib/i18n'
 import '@/hero.css'
@@ -56,22 +57,22 @@ export default function Hero({ locale = 'ms' }: { locale?: Locale }) {
         <div className="hero-widgets" aria-hidden="true">
           <div className="wg wg-today">
             <div className="hd">
-              <span>Next · Maghrib 7:07</span>
+              <span>Next · Maghrib 7:07</span>{' '}
               <span className="chipf"><svg width="11" height="11" viewBox="0 0 24 24"><path d={FLAME_PATH} /></svg>12</span>
             </div>
             <div className="cd">{COUNTDOWN}</div>
             <div className="tl">
               {TIMELINE.map(stop => (
-                <span key={stop.name} className={'next' in stop ? 'nx' : undefined}>
-                  <i className={stop.mark || undefined} />{stop.name}<b>{stop.time}</b>
-                </span>
+                <Fragment key={stop.name}><span className={'next' in stop ? 'nx' : undefined}>
+                  <i className={stop.mark || undefined} />{stop.name}{' '}<b>{stop.time}</b>
+                </span>{' '}</Fragment>
               ))}
             </div>
           </div>
           <div className="wg wg-pt">
-            <div className="hd"><span>☾ Kuala Lumpur</span><b>{COUNTDOWN}</b></div>
+            <div className="hd"><span>☾ Kuala Lumpur</span>{' '}<b>{COUNTDOWN}</b></div>
             <ul>
-              {PRAYER_ROWS.map(row => <li key={row.name} className={row.cls || undefined}>{row.name}<b>{row.time}</b></li>)}
+              {PRAYER_ROWS.map(row => <li key={row.name} className={row.cls || undefined}>{row.name}{' '}<b>{row.time}</b></li>)}
             </ul>
           </div>
           <div className="wg wg-st">

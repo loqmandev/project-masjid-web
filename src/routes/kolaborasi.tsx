@@ -1,4 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import Collaboration, { collaborationHead } from '@/components/Collaboration'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/kolaborasi')({ head: () => collaborationHead('ms'), component: () => <Collaboration locale="ms" /> })
+/** Retired 2026-12: the collaboration page became Partners. 301 so links and search results follow it. */
+export const Route = createFileRoute('/kolaborasi')({
+  beforeLoad: () => { throw redirect({ href: '/rakan', statusCode: 301, reloadDocument: true }) },
+})

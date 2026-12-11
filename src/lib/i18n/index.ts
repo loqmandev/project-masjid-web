@@ -4,19 +4,23 @@ import { en } from './en'
 export type Locale = 'ms' | 'en'
 export const t = (locale: Locale) => locale === 'ms' ? ms : en
 export const HOME_ALTERNATES = { ms: '/', en: '/en' } as const
-export const COLLABORATION_ALTERNATES = { ms: '/kolaborasi', en: '/en/collaboration' } as const
+export const PARTNERS_ALTERNATES = { ms: '/rakan', en: '/en/partners' } as const
+export const ABOUT_ALTERNATES = { ms: '/tentang', en: '/en/about' } as const
+/** Retired in 2026-12: /kolaborasi and /en/collaboration 301 to the Partners pages. */
+export const LEGACY_COLLABORATION_REDIRECTS = { '/kolaborasi': '/rakan', '/en/collaboration': '/en/partners' } as const
+const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang'])
 
 export function localeForPath(path: string): Locale {
   path = path.replace(/\/+$/, '') || '/'
-  return path === '/' || path === '/kolaborasi' ? 'ms' : 'en'
+  return MS_PATHS.has(path) ? 'ms' : 'en'
 }
 
 export function htmlLangForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
   // Blog posts (JM-006) are written in Malay.
   if (path === '/blog' || path.startsWith('/blog/')) return 'ms'
-  if (path === '/' || path === '/kolaborasi') return 'ms'
-  if (path === '/en' || path === '/en/collaboration') return 'en'
+  if (MS_PATHS.has(path)) return 'ms'
+  if (path === '/en' || path === '/en/partners' || path === '/en/about') return 'en'
   // JM Wishlist pages (JM-008) are written in Malay.
   if (path.startsWith('/wishlist/')) return 'ms'
   return 'en-MY'
@@ -24,7 +28,7 @@ export function htmlLangForPath(path: string) {
 
 export function twinForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
-  for (const pair of [HOME_ALTERNATES, COLLABORATION_ALTERNATES]) {
+  for (const pair of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES]) {
     if (path === pair.ms) return pair.en
     if (path === pair.en) return pair.ms
   }
