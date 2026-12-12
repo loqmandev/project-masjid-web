@@ -54,3 +54,17 @@ it('removes the AJK page and interest endpoint from the route tree and sitemap',
   expect(tree).not.toMatch(/['"]\/ajk['"]|\/api\/ajk-interest/)
   expect(readFileSync('public/sitemap-pages.xml', 'utf8')).not.toContain('/ajk')
 })
+
+for (const locale of ['ms', 'en'] as const) it(`renders the What we build section in ${locale}`, () => {
+  const stats = JSON.parse(readFileSync('src/lib/fixtures/public-stats.json', 'utf8'))
+  const container = document.createElement('div')
+  container.innerHTML = renderToStaticMarkup(createElement(Homepage, { locale, stats }))
+  const eco = t(locale).ecosystem
+  const section = container.querySelector('#kolaborasi')!.nextElementSibling!
+  expect(section.querySelector('h2')?.textContent).toBe(eco.title)
+  expect(section.textContent).toContain(eco.intro)
+  expect([...section.querySelectorAll('h3')].map(h => h.textContent)).toEqual(eco.cards.map(c => c.name))
+  expect([...section.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual(['/download', locale === 'ms' ? '/rakan' : '/en/partners', 'https://shop.jejakmasjid.my'])
+  for (const card of eco.cards) expect(section.textContent).toContain(card.text)
+  expect(section.textContent).not.toContain('merchant.jejakmasjid.my')
+})

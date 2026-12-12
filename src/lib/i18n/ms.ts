@@ -36,7 +36,15 @@ export const ms = {
   },
   reviews: { title: 'Daripada mereka yang singgah.', intro: 'Kata-kata pengguna, seperti yang dikongsi di kedai aplikasi.', all: 'Semua', filter: 'Tapis ulasan mengikut kedai', source: 'Baca di' },
   media: { title: 'Dalam liputan media', source: 'Baca artikel' },
-  ecosystem: { title: 'Lebih daripada aplikasi', intro: 'Ruang lain dalam keluarga Jejak Masjid.', more: 'Ketahui lebih lanjut', visit: 'Lihat' },
+  ecosystem: {
+    title: 'Apa yang kami bina', intro: 'Jejak Masjid bermula dengan aplikasi percuma. Semua yang lain dibina di sekelilingnya.',
+    external: 'Pautan luar',
+    cards: [
+      { id: 'app', name: 'Jejak Masjid', label: 'Aplikasi percuma', line: 'Ingat di mana anda pernah solat.', text: 'Cari masjid dan surau berdekatan, semak waktu solat, dan simpan pasport peribadi bagi setiap tempat anda singgah solat. Percuma untuk semua, dan rekod kunjungan anda kekal peribadi.', cta: 'Muat turun' },
+      { id: 'partners', name: 'Kempen bersama rakan kongsi', label: 'Untuk masjid, institusi dan jenama', line: '', text: 'Cabaran tajaan, kempen masjid dan program pendidikan atau warisan dalam aplikasi, yang membawa lebih ramai orang ke masjid. Rakan kongsi menerima laporan jumlah keseluruhan, bukan data individu.', cta: 'Bekerjasama dengan kami' },
+      { id: 'shop', name: 'Jejak Masjid Shop', label: 'Barangan rasmi', line: '', text: 'Sejadah, pakaian, wangian, buku dan cenderamata masjid daripada penjual yang disemak oleh Jejak Masjid. Bayar dan jejak pesanan dalam aplikasi.', cta: 'Ke kedai' },
+    ],
+  },
   faq: {
     title: 'Soalan yang sering ditanya', help: 'Perlukan bantuan?', support: 'Lihat halaman Support',
     items: [

@@ -38,7 +38,15 @@ export const en = {
   },
   reviews: { title: 'From those who stopped by.', intro: 'Words from users, as shared in the app stores.', all: 'All', filter: 'Filter reviews by store', source: 'Read on' },
   media: { title: 'In the media', source: 'Read article' },
-  ecosystem: { title: 'More than an app', intro: 'Other spaces in the Jejak Masjid family.', more: 'Learn more', visit: 'Visit' },
+  ecosystem: {
+    title: 'What we build', intro: 'Jejak Masjid starts with a free app. Everything else is built around it.',
+    external: 'External site',
+    cards: [
+      { id: 'app', name: 'Jejak Masjid', label: 'The free app', line: 'Remember where you prayed.', text: 'Find masjid and surau nearby, check prayer times, and keep a personal passport of every place you have prayed. Free for everyone, and your visit record stays private.', cta: 'Download' },
+      { id: 'partners', name: 'Campaigns with partners', label: 'For mosques, institutions and brands', line: '', text: 'Sponsored challenges, mosque campaigns and educational or heritage programmes in the app that bring more people to the masjid. Partners get reports with totals, never individual data.', cta: 'Work with us' },
+      { id: 'shop', name: 'Jejak Masjid Shop', label: 'Official merchandise', line: '', text: 'Prayer mats, clothing, fragrances, books and mosque souvenirs from sellers vetted by Jejak Masjid. Pay and track orders in the app.', cta: 'Visit the shop' },
+    ],
+  },
   faq: {
     title: 'Things people ask', help: 'Need a hand?', support: 'Visit Support',
     items: [
