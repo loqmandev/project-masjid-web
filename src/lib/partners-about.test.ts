@@ -85,6 +85,7 @@ describe('Partners page', () => {
     expect(container.textContent).toContain(copy.who)
     expect(container.textContent).toContain(copy.closing)
     expect(container.textContent).toContain(COMPANY.address[0])
+    expect(container.textContent).toContain('PPAM Seruling, Jalan Seruling P5A/5, Presint 5, 62200 Putrajaya, W.P. Putrajaya')
     for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
     expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
     expect(container.querySelector(`a[href="${COMPANY.whatsapp}"]`)).toBeTruthy()

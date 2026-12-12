@@ -6,7 +6,7 @@ export const COMPANY = {
   operator: 'Jejak Manfaat Digital Solutions',
   ssmNumber: '202603263114',
   ssmOldNumber: 'JM1051015-M',
-  address: ['PPAM Seruling, Jalan Seruling P5A/5', 'Presint 5', '62200 Putrajaya', 'W.P. Putrajaya'],
+  address: ['PPAM Seruling, Jalan Seruling P5A/5, Presint 5, 62200 Putrajaya, W.P. Putrajaya'],
   founder: 'Loqman Al Hakim Aripin',
   email: SITE.email,
   phoneDisplay: '+60 11-6623 9600',
