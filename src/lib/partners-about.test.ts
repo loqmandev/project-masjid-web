@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { aboutPageEnabled, COMPANY, operatorLine, partnerProfileUrl, PRINCIPLES } from './company'
+import { aboutPageEnabled, COMPANY, operatorLine, partnerProfileUrl, PRINCIPLES, PRINCIPLES_CLOSING } from './company'
 import { LEGACY_COLLABORATION_REDIRECTS, htmlLangForPath, localeForPath, twinForPath } from './i18n'
 import { PARTNERS_COPY } from './partners-copy'
 import { formatDate } from './social-proof'
@@ -76,6 +76,8 @@ describe('formatDate', () => {
   })
 })
 
+const OLD_PRINCIPLE_FRAGMENTS = ['Amanah', 'Ikhlas', 'Untuk semua', 'Lokasi hanya digunakan', 'Location is used only', 'Kunjungan hanya dikira selepas sekurang-kurangnya', 'A visit counts only after at least', 'Free to use, for masjid', 'Percuma digunakan, untuk masjid']
+
 describe('Partners page', () => {
   for (const locale of ['ms', 'en'] as const) it(`renders the approved structure in ${locale}`, () => {
     const copy = PARTNERS_COPY[locale].partners
@@ -87,6 +89,10 @@ describe('Partners page', () => {
     expect(container.textContent).toContain(COMPANY.address[0])
     expect(container.textContent).toContain('PPAM Seruling, Jalan Seruling P5A/5, Presint 5, 62200 Putrajaya, W.P. Putrajaya')
     for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
+    for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.name)
+    expect(container.textContent).toContain(PRINCIPLES_CLOSING[locale])
+    expect(PRINCIPLES[locale]).toHaveLength(4)
+    for (const gone of OLD_PRINCIPLE_FRAGMENTS) expect(container.textContent).not.toContain(gone)
     expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
     expect(container.querySelector(`a[href="${COMPANY.whatsapp}"]`)).toBeTruthy()
     expect(container.querySelector(`a[href="${COMPANY.phoneTel}"]`)).toBeTruthy()
@@ -125,6 +131,10 @@ describe('About page (unpublished)', () => {
     expect(container.textContent).toContain(copy.vision)
     expect(container.textContent).toContain(copy.mission)
     for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
+    for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.name)
+    expect(container.textContent).toContain(PRINCIPLES_CLOSING[locale])
+    expect(PRINCIPLES[locale]).toHaveLength(4)
+    for (const gone of OLD_PRINCIPLE_FRAGMENTS) expect(container.textContent).not.toContain(gone)
     expect(container.querySelector('[data-placeholder="founder"]')).toBeTruthy()
     expect(container.textContent).toContain(COMPANY.operator)
   })

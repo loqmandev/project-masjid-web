@@ -40,15 +40,20 @@ export const aboutPageEnabled = (env: { ABOUT_PAGE_ENABLED?: unknown }) => env.A
 /** Shared principles, reused by Partners and About. */
 export const PRINCIPLES: Record<Locale, readonly { name: string; body: string }[]> = {
   ms: [
-    { name: 'Amanah', body: 'Lokasi hanya digunakan semasa pengguna mendaftar masuk dan melengkapkan kunjungan, tidak sekali-kali di latar belakang. Rakan kongsi hanya melihat jumlah keseluruhan, bukan individu.' },
-    { name: 'Jujur', body: 'Kunjungan hanya dikira selepas sekurang-kurangnya 10 minit di lokasi. Setiap angka yang kami terbitkan disertakan tarikh, dan angka kecil tidak dipaparkan.' },
-    { name: 'Ikhlas', body: 'Tiada wang tunai, syiling atau nilai tebus bagi solat. Penaja membiayai program dan hadiah, bukan ibadah.' },
-    { name: 'Untuk semua', body: 'Percuma digunakan, untuk masjid dan surau di setiap negeri, di tempat sendiri atau ketika bermusafir.' },
+    { name: 'Hadir', body: 'Kunjungan kempen hanya dikira selepas 15 minit di masjid, jadi setiap angka bermakna seseorang benar-benar singgah, bukan sekadar lalu.' },
+    { name: 'Mudah', body: 'Anda tetapkan matlamat dan hadiah. Kami sediakan kempen dalam aplikasi, menjalankannya dan menghantar jumlah keseluruhan kepada anda.' },
+    { name: 'Jujur', body: 'Setiap kunjungan kempen disemak di masjid, dan kunjungan yang meragukan disemak semula sebelum dikira. Setiap angka yang kami terbitkan disertakan tarikh, dan angka kecil tidak dipaparkan.' },
+    { name: 'Tepat', body: 'Sebelum kempen bermula, kami tunjukkan negeri tempat pengunjung kami bersolat, supaya anda boleh menilai kesesuaiannya.' },
   ],
   en: [
-    { name: 'Amanah', body: 'Location is used only when someone checks in and completes a visit, never in the background. Partners see totals, never people.' },
-    { name: 'Jujur', body: 'A visit counts only after at least 10 minutes on site. Every figure we publish carries a date, and small numbers are hidden.' },
-    { name: 'Ikhlas', body: 'No cash, coins or redeemable value for prayer. Sponsors fund programmes and prizes, not worship.' },
-    { name: 'Untuk semua', body: 'Free to use, for masjid and surau in every state, at home or when travelling.' },
+    { name: 'Hadir · Real presence', body: 'A campaign visit counts only after 15 minutes at the masjid, so every number means someone stayed, not just passed by.' },
+    { name: 'Mudah · Easy to run', body: 'You set the goal and the prizes. We set up the campaign in the app, run it and send you the totals.' },
+    { name: 'Jujur · Trustworthy', body: 'Every campaign visit is checked at the masjid, and doubtful ones are reviewed before they count. Every figure we publish carries a date, and small numbers are hidden.' },
+    { name: 'Tepat · The right audience', body: 'Before a campaign starts, we show you which states our visitors pray in, so you can judge the fit.' },
   ],
+}
+
+export const PRINCIPLES_CLOSING: Record<Locale, string> = {
+  ms: 'Tiada wang tunai atau nilai tebus bagi solat: penaja membiayai program dan hadiah, bukan ibadah. Rakan kongsi hanya melihat jumlah keseluruhan, bukan individu.',
+  en: 'We give no cash or redeemable value for prayer: sponsors fund programmes and prizes, not worship. Partners see totals, never individual people.',
 }

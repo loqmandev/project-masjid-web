@@ -38,7 +38,7 @@ const ms = {
     description: 'Visi, misi dan prinsip Jejak Masjid, serta maklumat syarikat.',
     visionTitle: 'Visi', vision: 'Setiap masjid dan surau mudah dijumpai, dan lebih ramai orang singgah dan kembali.',
     missionTitle: 'Misi', mission: 'Kami membina aplikasi percuma untuk mencari masjid dan surau berdekatan, merekod kunjungan secara peribadi dan jujur, dan bekerjasama dengan masjid, institusi dan jenama untuk mengadakan program yang membawa jemaah ke masjid.',
-    valuesTitle: 'Nilai kami',
+    valuesTitle: 'Prinsip kami',
     founderTitle: 'Pengasas', launch: 'Dilancarkan',
   },
 } as const
@@ -80,7 +80,7 @@ const en = {
     description: 'The vision, mission and principles of Jejak Masjid, and company details.',
     visionTitle: 'Vision', vision: 'Every masjid and surau easy to find, and more people stopping by and coming back.',
     missionTitle: 'Mission', mission: 'We build a free app to find nearby masjid and surau, keep an honest and private record of each visit, and work with mosques, institutions and brands on programmes that bring people to the masjid.',
-    valuesTitle: 'Our values',
+    valuesTitle: 'Our principles',
     founderTitle: 'Founder', launch: 'Launched',
   },
 } as const
