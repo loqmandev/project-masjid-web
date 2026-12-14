@@ -1,4 +1,4 @@
-import { PRINCIPLES } from '@/lib/company'
+import { PRINCIPLES, PRINCIPLES_CLOSING } from '@/lib/company'
 import type { Locale } from '@/lib/i18n'
 
 /** The four principles, shared by Partners ("Prinsip kami") and About (values). */
@@ -11,5 +11,6 @@ export default function Principles({ locale, title, id }: { locale: Locale; titl
         <dd className="mt-3 leading-relaxed text-muted-foreground">{item.body}</dd>
       </div>)}
     </dl>
+    <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">{PRINCIPLES_CLOSING[locale]}</p>
   </section>
 }
