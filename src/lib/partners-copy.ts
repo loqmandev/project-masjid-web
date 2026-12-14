@@ -20,7 +20,7 @@ const ms = {
     steps: [
       'Kita bersetuju tentang matlamat, masjid yang terlibat, tarikh dan ukuran kejayaan.',
       'Kami sediakan cabaran atau kempen dalam aplikasi, bersama nama organisasi anda dan hadiah, jika ada.',
-      'Orang ramai berkunjung dan mendaftar masuk di lokasi. Setiap kunjungan hanya dikira selepas 10 minit di masjid.',
+      'Orang ramai berkunjung dan mendaftar masuk di masjid. Kunjungan kempen hanya dikira selepas 15 minit di situ.',
       'Anda menerima laporan jumlah peserta, kunjungan lengkap dan masjid yang dicapai, mengikut negeri dan minggu.',
     ],
     stepsNote: 'Skop dan yuran dipersetujui bagi setiap kempen. Laporan hanya mengandungi jumlah keseluruhan, bukan rekod kunjungan individu.',
@@ -62,7 +62,7 @@ const en = {
     steps: [
       'We agree the goal, the masjid involved, the dates and what success looks like.',
       'We set up the challenge or campaign in the app, with your name and any prizes.',
-      'People visit and check in on site. Each visit counts only after 10 minutes at the masjid.',
+      'People visit and check in at the masjid. A campaign visit counts only after 15 minutes there.',
       'You receive a report with participants, completed visits and masjid reached, by state and week.',
     ],
     stepsNote: 'Scope and fees are agreed for each campaign. Reports contain totals only, never an individual’s visits.',
