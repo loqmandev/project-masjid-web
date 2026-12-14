@@ -34,6 +34,7 @@ import { Route as LaluanCodeRouteImport } from './routes/laluan.$code'
 import { Route as EnPartnersRouteImport } from './routes/en_.partners'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
 import { Route as EnAboutRouteImport } from './routes/en_.about'
+import { Route as CollabSlugRouteImport } from './routes/collab.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known.apple-app-site-association'
@@ -168,6 +169,11 @@ const EnAboutRoute = EnAboutRouteImport.update({
   path: '/en/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollabSlugRoute = CollabSlugRouteImport.update({
+  id: '/collab/$slug',
+  path: '/collab/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/collab/$slug': typeof CollabSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
   '/en/partners': typeof EnPartnersRoute
@@ -263,6 +270,7 @@ export interface FileRoutesByTo {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/collab/$slug': typeof CollabSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
   '/en/partners': typeof EnPartnersRoute
@@ -299,6 +307,7 @@ export interface FileRoutesById {
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/collab/$slug': typeof CollabSlugRoute
   '/en_/about': typeof EnAboutRoute
   '/en_/collaboration': typeof EnCollaborationRoute
   '/en_/partners': typeof EnPartnersRoute
@@ -336,6 +345,7 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/collab/$slug'
     | '/en/about'
     | '/en/collaboration'
     | '/en/partners'
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/collab/$slug'
     | '/en/about'
     | '/en/collaboration'
     | '/en/partners'
@@ -406,6 +417,7 @@ export interface FileRouteTypes {
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
     | '/blog/$slug'
+    | '/collab/$slug'
     | '/en_/about'
     | '/en_/collaboration'
     | '/en_/partners'
@@ -442,6 +454,7 @@ export interface RootRouteChildren {
   DotwellKnownAppleAppSiteAssociationRoute: typeof DotwellKnownAppleAppSiteAssociationRoute
   DotwellKnownAssetlinksDotjsonRoute: typeof DotwellKnownAssetlinksDotjsonRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CollabSlugRoute: typeof CollabSlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnCollaborationRoute: typeof EnCollaborationRoute
   EnPartnersRoute: typeof EnPartnersRoute
@@ -638,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collab/$slug': {
+      id: '/collab/$slug'
+      path: '/collab/$slug'
+      fullPath: '/collab/$slug'
+      preLoaderRoute: typeof CollabSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
@@ -715,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
     DotwellKnownAppleAppSiteAssociationRoute,
   DotwellKnownAssetlinksDotjsonRoute: DotwellKnownAssetlinksDotjsonRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CollabSlugRoute: CollabSlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnCollaborationRoute: EnCollaborationRoute,
   EnPartnersRoute: EnPartnersRoute,

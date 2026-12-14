@@ -144,6 +144,19 @@ update that assertion in the same change.
   `lang="ms"`. The site's own import buttons (blog, station/line pages) stay hidden until the app build with `/wishlist`
   links is live in both stores. Never log the code.
 
+**Collab fallback page** (JM-044, gsd `SPEC_collab-tracking-links.md` §6.2). `/collab/<slug>?ref=<code>` is what a
+partner's tracking link or poster QR shows when the app is not installed. `lib/collab.ts` (slug/ref rules copied from the
+backend, strict intro validator, MYT dates, `jejakmasjidmobile://collab/<slug>?ref=` + Android intent URL),
+`lib/collab-api.ts` (server-only: `GET /api/collabs/:slug/intro` and `POST /api/collabs/:slug/ref-open` through `JM_API`
+with `X-JM-Client-IP`, like the wishlist pages), `lib/collab-server.ts` (loader + the beacon server fn),
+`components/CollabPage.tsx`, `routes/collab.$slug.tsx`. English, noindex, canonical without the ref,
+`public, max-age=60`. The browser fires the open beacon once per page load (only with a well-formed ref) through this
+Worker, because the backend sends no CORS for `ref-open`. Unknown/unpublished Collab, or backend `COLLAB_ENABLED` off
+(the intro 404s then too), = "Collab not found". Ended = "This Collab has ended." "Open in Jejak Masjid" never
+auto-redirects. Until the `JM_API` WebGateway binding exists every visitor shares this Worker's ref-open bucket
+(10/hour per link). The AASA claims `/collab/*` only with `COLLAB_APP_LINKS="true"` (default off; Android already
+claims `/collab/` in the 2.8.0 intent filter).
+
 **Station and line pages** (JM-005, masjid-transit SPEC §2/§3; backend JM-003 `/api/public/stations|lines|station-sitemap`).
 Gate: Worker var `STATION_PAGES_ENABLED`, exactly `"true"` = on; ships `"false"` in `wrangler.jsonc`. Off = `/stesen/*`,
 `/laluan/*` and `/sitemaps/stations` 404 before any backend call, the sitemap index leaves it out, and the masjid page has no
