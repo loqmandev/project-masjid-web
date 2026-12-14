@@ -94,10 +94,32 @@ describe('buildAppleAppSiteAssociation', () => {
     ])
   })
 
+  it('claims the station and line pages only with STATION_APP_LINKS="true" (JM-042)', () => {
+    const components = (env: Record<string, unknown>) =>
+      buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID, ...env })?.applinks.details[0].components
+    for (const off of [undefined, 'false', 'TRUE', '1', ' true', true]) {
+      expect(components({ STATION_APP_LINKS: off })).toEqual([{ '/': '/prayer-circles/invite/*' }])
+    }
+    expect(components({ STATION_APP_LINKS: 'true' })).toEqual([
+      { '/': '/prayer-circles/invite/*' },
+      { '/': '/stesen/*' },
+      { '/': '/laluan/*' },
+    ])
+    expect(components({ STATION_APP_LINKS: 'true', WISHLIST_APP_LINKS: 'true' })).toEqual([
+      { '/': '/prayer-circles/invite/*' },
+      { '/': '/wishlist/*' },
+      { '/': '/stesen/*' },
+      { '/': '/laluan/*' },
+    ])
+    // Never the whole site.
+    expect(components({ STATION_APP_LINKS: 'true', WISHLIST_APP_LINKS: 'true' })).not.toContainEqual({ '/': '/*' })
+  })
+
   it('fails closed without a valid team ID', () => {
     expect(buildAppleAppSiteAssociation({})).toBeNull()
     expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: 'TEAMID' })).toBeNull()
     expect(buildAppleAppSiteAssociation({ WISHLIST_APP_LINKS: 'true' })).toBeNull()
+    expect(buildAppleAppSiteAssociation({ STATION_APP_LINKS: 'true' })).toBeNull()
   })
 })
 
