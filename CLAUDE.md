@@ -195,7 +195,10 @@ present and well-formed, and 200 `application/json` with `Cache-Control: public,
 otherwise. Never publish placeholder IDs — the OS caches a bad document. The app claims only
 `/prayer-circles/invite/*`, plus `/wishlist/*` only when the `WISHLIST_APP_LINKS` var is exactly `"true"` (unset = off;
 `appPathPatterns`). Turn it on, the same way as `APPLE_TEAM_ID`, only once the app build that handles `/wishlist` links is
-live in both stores, so older builds are never sent links they cannot open. Nothing in `public/` or `_headers` may touch `/.well-known/*`
+live in both stores, so older builds are never sent links they cannot open. JM-042: `/stesen/*` and `/laluan/*` (station
+ticket and line screen) are claimed only when `STATION_APP_LINKS` is exactly `"true"` (ships `"false"` in `wrangler.jsonc`);
+flip it once the app build with JM-042 is live in both stores. Android has no per-path document: the app's intent filters
+(`pathPrefix` `/stesen/`, `/laluan/`) decide, and `assetlinks.json` only needs the fingerprints. Nothing in `public/` or `_headers` may touch `/.well-known/*`
 (a static file there would shadow the Worker route).
 
 **Path Aliases**: `@/` → `src/`.

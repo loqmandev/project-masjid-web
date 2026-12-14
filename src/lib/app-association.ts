@@ -2,7 +2,9 @@ import { APP_BUNDLE_ID } from './app'
 
 /**
  * iOS Universal Links (apple-app-site-association) and Android App Links
- * (assetlinks.json) for the Prayer Circle invite and JM Wishlist paths.
+ * (assetlinks.json) for the Prayer Circle invite, JM Wishlist and station/line
+ * page paths. (Android App Links verify the whole host: which paths open the app
+ * is decided by the app's intent filters, not by assetlinks.json.)
  *
  * Fail closed: each builder returns `null` when its Worker var is missing or
  * malformed, and the route answers 404. A document with a placeholder or wrong
@@ -19,12 +21,26 @@ export const INVITE_PATH_PATTERN = '/prayer-circles/invite/*'
  * APPLE_TEAM_ID never sends /wishlist links to app builds that cannot open them.
  */
 export const WISHLIST_PATH_PATTERN = '/wishlist/*'
+/**
+ * Station and line pages (JM-042): `/stesen/<slug>` opens the app's station ticket, `/laluan/<code>` its line screen.
+ * Only app builds with JM-042 map these https links; older builds would open on Home. So, like `/wishlist/*`, the AASA
+ * claims them only when the `STATION_APP_LINKS` var is exactly "true" (default off). `/wishlist/stesen/*` is a
+ * different path and is never matched by these patterns (AASA paths match from the start).
+ */
+export const STATION_PATH_PATTERNS = ['/stesen/*', '/laluan/*'] as const
 /** Every path the app may claim. Everything else on the site stays on the web. */
-export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN] as const
+export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN, ...STATION_PATH_PATTERNS] as const
 
-/** The paths the AASA claims for this env: invites always, `/wishlist/*` only with WISHLIST_APP_LINKS="true". */
+/**
+ * The paths the AASA claims for this env: invites always, `/wishlist/*` only with WISHLIST_APP_LINKS="true",
+ * `/stesen/*` and `/laluan/*` only with STATION_APP_LINKS="true".
+ */
 export function appPathPatterns(env: AssociationEnv): string[] {
-  return env.WISHLIST_APP_LINKS === 'true' ? [...APP_PATH_PATTERNS] : [INVITE_PATH_PATTERN]
+  return [
+    INVITE_PATH_PATTERN,
+    ...(env.WISHLIST_APP_LINKS === 'true' ? [WISHLIST_PATH_PATTERN] : []),
+    ...(env.STATION_APP_LINKS === 'true' ? STATION_PATH_PATTERNS : []),
+  ]
 }
 
 const TEAM_ID = /^[A-Z0-9]{10}$/
@@ -35,6 +51,8 @@ export type AssociationEnv = {
   ANDROID_SHA256_CERT_FINGERPRINTS?: unknown
   /** "true" adds `/wishlist/*` to the AASA. Anything else (or unset) leaves it out. */
   WISHLIST_APP_LINKS?: unknown
+  /** "true" adds `/stesen/*` and `/laluan/*` to the AASA (JM-042). Anything else (or unset) leaves them out. */
+  STATION_APP_LINKS?: unknown
 }
 
 export function parseAppleTeamId(raw: unknown): string | null {
