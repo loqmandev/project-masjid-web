@@ -2,7 +2,7 @@ import { APP_BUNDLE_ID } from './app'
 
 /**
  * iOS Universal Links (apple-app-site-association) and Android App Links
- * (assetlinks.json) for the Prayer Circle invite and JM Wishlist paths.
+ * (assetlinks.json) for the Prayer Circle invite, JM Wishlist and Collab paths.
  *
  * Fail closed: each builder returns `null` when its Worker var is missing or
  * malformed, and the route answers 404. A document with a placeholder or wrong
@@ -19,12 +19,26 @@ export const INVITE_PATH_PATTERN = '/prayer-circles/invite/*'
  * APPLE_TEAM_ID never sends /wishlist links to app builds that cannot open them.
  */
 export const WISHLIST_PATH_PATTERN = '/wishlist/*'
+/**
+ * Collab tracking links and poster QR codes (JM-044, D25). Android already claims `/collab/` through the 2.8.0 intent
+ * filter (assetlinks lists no paths). iOS needs the AASA to claim it; that waits for the `COLLAB_APP_LINKS` var (exactly
+ * "true", default off) so older iOS builds that have no Collab routes are never sent these links. Until then iOS shows
+ * the web fallback page, whose button opens the app by custom scheme with the same `ref`.
+ */
+export const COLLAB_PATH_PATTERN = '/collab/*'
 /** Every path the app may claim. Everything else on the site stays on the web. */
-export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN] as const
+export const APP_PATH_PATTERNS = [INVITE_PATH_PATTERN, WISHLIST_PATH_PATTERN, COLLAB_PATH_PATTERN] as const
 
-/** The paths the AASA claims for this env: invites always, `/wishlist/*` only with WISHLIST_APP_LINKS="true". */
+/**
+ * The paths the AASA claims for this env: invites always, `/wishlist/*` only with WISHLIST_APP_LINKS="true",
+ * `/collab/*` only with COLLAB_APP_LINKS="true".
+ */
 export function appPathPatterns(env: AssociationEnv): string[] {
-  return env.WISHLIST_APP_LINKS === 'true' ? [...APP_PATH_PATTERNS] : [INVITE_PATH_PATTERN]
+  return [
+    INVITE_PATH_PATTERN,
+    ...(env.WISHLIST_APP_LINKS === 'true' ? [WISHLIST_PATH_PATTERN] : []),
+    ...(env.COLLAB_APP_LINKS === 'true' ? [COLLAB_PATH_PATTERN] : []),
+  ]
 }
 
 const TEAM_ID = /^[A-Z0-9]{10}$/
@@ -35,6 +49,8 @@ export type AssociationEnv = {
   ANDROID_SHA256_CERT_FINGERPRINTS?: unknown
   /** "true" adds `/wishlist/*` to the AASA. Anything else (or unset) leaves it out. */
   WISHLIST_APP_LINKS?: unknown
+  /** "true" adds `/collab/*` to the AASA (JM-044). Anything else (or unset) leaves it out. */
+  COLLAB_APP_LINKS?: unknown
 }
 
 export function parseAppleTeamId(raw: unknown): string | null {

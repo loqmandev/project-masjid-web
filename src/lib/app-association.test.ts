@@ -80,6 +80,20 @@ describe('buildAppleAppSiteAssociation', () => {
     })
   })
 
+  it('claims /collab/* only with COLLAB_APP_LINKS="true" (JM-044)', () => {
+    const components = (env: Record<string, unknown>) =>
+      buildAppleAppSiteAssociation({ APPLE_TEAM_ID: TEAM_ID, ...env })?.applinks.details[0].components
+    for (const off of [undefined, 'false', 'TRUE', '1', true]) {
+      expect(components({ COLLAB_APP_LINKS: off })).toEqual([{ '/': '/prayer-circles/invite/*' }])
+    }
+    expect(components({ COLLAB_APP_LINKS: 'true' })).toEqual([{ '/': '/prayer-circles/invite/*' }, { '/': '/collab/*' }])
+    expect(components({ WISHLIST_APP_LINKS: 'true', COLLAB_APP_LINKS: 'true' })).toEqual([
+      { '/': '/prayer-circles/invite/*' },
+      { '/': '/wishlist/*' },
+      { '/': '/collab/*' },
+    ])
+  })
+
   it('fails closed without a valid team ID', () => {
     expect(buildAppleAppSiteAssociation({})).toBeNull()
     expect(buildAppleAppSiteAssociation({ APPLE_TEAM_ID: 'TEAMID' })).toBeNull()
