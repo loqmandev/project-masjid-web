@@ -45,6 +45,10 @@ describe('privacy policy accuracy', () => {
     expect(ms).toContain('Kami menggunakannya hanya untuk menjawab permintaan itu dan tidak menyimpannya.')
     expect(ms).toContain('Maklumat ini boleh menggambarkan amalan agama anda.')
   })
+  it('describes Travel Mode as foreground-only and opt-in in both languages', () => {
+    expect(en).toContain('It uses your location only while the app is open, never in the background, and it starts a trip only after you say yes.')
+    expect(ms).toContain('Ia menggunakan lokasi anda hanya semasa aplikasi dibuka, tidak sekali-kali di latar belakang, dan ia memulakan perjalanan hanya selepas anda menjawab ya.')
+  })
   it('keeps the two language versions in the same section structure', () => {
     const headings = (component: () => unknown, tag: string) =>
       (renderToStaticMarkup(createElement(component as never)).match(new RegExp(`<${tag}>`, 'g')) ?? []).length
