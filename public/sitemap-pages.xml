@@ -17,7 +17,19 @@
   </url>
   <url>
     <loc>https://jejakmasjid.my/privacy</loc>
-    <lastmod>2026-08-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/privasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/privacy" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://jejakmasjid.my/privasi</loc>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/privasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/privacy" />
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
