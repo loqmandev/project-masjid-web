@@ -18,6 +18,24 @@ describe('privacy policy accuracy', () => {
     expect(en).not.toContain('We do not track your location in the background')
     expect(en).not.toContain('we do not collect location outside a check-in or check-out')
     expect(en).not.toMatch(/do not collect sensitive personal information such as race, ethnicity, religious beliefs/)
+    expect(en).not.toContain('no third-party tracking or analytics SDKs')
+    expect(ms).not.toContain('SDK penjejakan atau analitik pihak ketiga')
+    expect(en).not.toContain('rejected as suspicious')
+    expect(ms).not.toContain('ditolak kerana mencurigakan')
+  })
+  it('names Sentry and RevenueCat with links to their privacy policies in both languages', () => {
+    for (const markup of [renderToStaticMarkup(createElement(PrivacyPolicy)), renderToStaticMarkup(createElement(PrivacyPolicyMs))]) {
+      expect(markup).toContain('<strong>Sentry</strong>')
+      expect(markup).toContain('<strong>RevenueCat</strong>')
+      expect(markup).toContain('href="https://sentry.io/privacy/"')
+      expect(markup).toContain('href="https://www.revenuecat.com/privacy/"')
+    }
+    expect(en).toContain('The app contains no advertising or cross-app tracking SDKs.')
+    expect(ms).toContain('Aplikasi ini tidak mengandungi SDK pengiklanan atau penjejakan merentas aplikasi.')
+  })
+  it('says motion data stays on the phone in both languages', () => {
+    expect(en).toContain('This motion data is used only on your phone and is not sent to us.')
+    expect(ms).toContain('Data pergerakan ini digunakan hanya pada telefon anda dan tidak dihantar kepada kami.')
   })
   it('describes background location, request-only lookups and religious practice in both languages', () => {
     expect(en).toContain('uses your location in the background only if you allow location access "Always" (iPhone) or "Allow all the time" (Android)')

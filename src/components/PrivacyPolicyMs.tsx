@@ -27,10 +27,10 @@ const PrivacyPolicyMs = () => {
           Semasa anda menggunakan aplikasi, kami menggunakan lokasi peranti anda untuk menunjukkan masjid berdekatan dan waktu solat bagi kawasan anda, serta untuk mengesahkan bahawa daftar masuk (check-in) dan daftar keluar (check-out) benar-benar berlaku di masjid yang anda pilih.
         </p>
         <p>
-          Untuk menjawab permintaan masjid berdekatan atau waktu solat, peranti anda menghantar lokasinya ke pelayan kami. Kami menggunakannya hanya untuk menjawab permintaan itu dan tidak menyimpannya.
+          Untuk menjawab permintaan senarai masjid berdekatan atau waktu solat, peranti anda menghantar lokasinya ke pelayan kami. Kami menggunakannya hanya untuk menjawab permintaan itu dan tidak menyimpannya.
         </p>
         <p>
-          Apabila anda daftar masuk, kami menyimpan koordinat daftar masuk dan daftar keluar anda, ketepatan yang dilaporkan oleh peranti anda, alamat IP anda dan ejen pengguna (user agent) peranti anda, bersama rekod kunjungan tersebut. Pada Android, kami juga menyimpan sama ada telefon anda melaporkan lokasi simulasi (mock). Jika sesuatu daftar masuk ditolak kerana mencurigakan, kami menyimpan koordinat, ketepatan, alamat IP dan ejen pengguna bagi cubaan yang ditolak itu. Inilah yang membolehkan sesuatu kunjungan disahkan, bukan sekadar didakwa, dan cara kami mengesan lokasi GPS palsu.
+          Apabila anda daftar masuk, kami menyimpan koordinat daftar masuk dan daftar keluar anda, ketepatan yang dilaporkan oleh peranti anda, alamat IP anda dan ejen pengguna (user agent) peranti anda, bersama rekod kunjungan tersebut. Pada Android, kami juga menyimpan sama ada telefon anda melaporkan lokasi simulasi (mock). Jika sesuatu cubaan daftar masuk ditolak (contohnya kerana anda terlalu jauh dari masjid, ketepatan lokasi yang dilaporkan oleh telefon anda terlalu rendah, anda baru sahaja daftar masuk, atau lokasi anda berubah lebih pantas daripada yang mungkin dilalui, yang boleh menandakan lokasi palsu), kami menyimpan koordinat, ketepatan, alamat IP dan ejen pengguna bagi cubaan yang ditolak itu. Inilah yang membolehkan sesuatu kunjungan disahkan, bukan sekadar didakwa, dan cara kami mengesan lokasi GPS palsu.
         </p>
         <p>
           Jika anda melaporkan masjid atau surau yang tiada dalam aplikasi, kami menyimpan lokasi yang anda tandakan untuknya. Jika anda memulakan kunjungan di situ, lokasi daftar masuk dan daftar keluarnya disimpan dengan cara yang sama.
@@ -43,15 +43,26 @@ const PrivacyPolicyMs = () => {
             <strong>Nearby Masjid Reminders</strong> (peringatan masjid berdekatan), jika anda menghidupkannya. Telefon anda mengesan apabila anda tiba berhampiran masjid, walaupun aplikasi ditutup, dan mengingatkan anda untuk daftar masuk. Semasa anda bergerak, telefon anda juga meminta senarai masjid berdekatan daripada pelayan kami, seperti yang diterangkan di atas, supaya peringatan dan masjid terdekat yang dipaparkan dalam widget aplikasi sentiasa terkini.
           </li>
           <li>
-            <strong>Peringatan daftar keluar</strong>, selepas anda daftar masuk. Telefon anda mengesan apabila anda meninggalkan masjid itu dan mengingatkan anda untuk daftar keluar. Jika "Check out automatically when I leave" dihidupkan, aplikasi akan mendaftar keluar anda, dan lokasi anda pada ketika itu disimpan bersama daftar keluar tersebut seperti yang diterangkan di atas.
+            <strong>Check-out Reminders</strong> (peringatan daftar keluar), selepas anda daftar masuk. Telefon anda mengesan apabila anda meninggalkan masjid itu dan mengingatkan anda untuk daftar keluar. Jika "Check out automatically when I leave" dihidupkan, aplikasi akan membuat daftar keluar bagi pihak anda, dan lokasi anda pada ketika itu disimpan bersama daftar keluar tersebut seperti yang diterangkan di atas.
           </li>
         </ul>
         <p>
-          Lokasi latar belakang tidak sekali-kali mendaftar masuk anda. Anda boleh mematikan Nearby Masjid Reminders, Check-out Reminders dan daftar keluar automatik pada bila-bila masa di Settings (Tetapan) aplikasi, atau menukar akses lokasi dalam tetapan telefon anda.
+          Lokasi latar belakang tidak akan sekali-kali mendaftar masuk anda secara automatik. Anda boleh mematikan Nearby Masjid Reminders, Check-out Reminders dan daftar keluar automatik pada bila-bila masa di Settings (Tetapan) aplikasi, atau menukar akses lokasi dalam tetapan telefon anda.
         </p>
         <p>
-          Kami tidak menjual data lokasi dan kami tidak berkongsinya dengan pengiklan atau penyedia analitik. Aplikasi ini tidak mengandungi SDK penjejakan atau analitik pihak ketiga.
+          <strong>Motion &amp; Fitness.</strong> Pada iPhone, apabila anda menghidupkan Nearby Masjid Reminders, aplikasi akan meminta akses Motion &amp; Fitness (pergerakan dan kecergasan). Jika anda membenarkannya, aplikasi menggunakannya untuk mengenal pasti sama ada anda berada dalam kenderaan, supaya anda tidak diingatkan semasa memandu melepasi masjid. Data pergerakan ini digunakan hanya pada telefon anda dan tidak dihantar kepada kami. Laporan ranap dan ralat kami (lihat di bawah) mungkin mencatatkan bahawa sesuatu peringatan dilangkau kerana anda kelihatan sedang memandu. Pada Android, aplikasi tidak menggunakan pengecaman aktiviti; sebaliknya ia menggunakan kelajuan yang dilaporkan bersama lokasi anda.
         </p>
+        <p>
+          Kami tidak menjual data lokasi dan kami tidak berkongsinya dengan pengiklan atau penyedia analitik. Aplikasi ini tidak mengandungi SDK pengiklanan atau penjejakan merentas aplikasi. Namun, aplikasi ini menggunakan dua perkhidmatan pihak ketiga:
+        </p>
+        <ul>
+          <li>
+            <strong>Sentry</strong>, untuk laporan ranap (crash) dan ralat. Apabila aplikasi ranap atau menghadapi ralat, laporan dihantar kepada Sentry dengan butiran teknikal seperti ralat itu, model peranti, sistem pengendalian dan versi aplikasi anda, serta sama ada aplikasi sedang dibuka atau berjalan di latar belakang. Sentry juga mengira sesi aplikasi supaya kami dapat melihat kekerapan aplikasi ranap. Aplikasi ini ditetapkan untuk membuang koordinat lokasi dan bahagian pertanyaan (query) alamat web, yang boleh mengandungi lokasi anda, daripada laporan ini, dan tidak menyertakan nama, e-mel atau ID akaun anda. Lihat <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Dasar Privasi Sentry</a>.
+          </li>
+          <li>
+            <strong>RevenueCat</strong>, untuk memproses langganan dalam aplikasi apabila langganan ditawarkan dalam aplikasi. RevenueCat digunakan hanya apabila anda membuka skrin langganan. RevenueCat kemudian menerima ID profil Jejak Masjid anda (satu kod, bukan nama atau e-mel anda), butiran pembelian anda daripada Apple atau Google dan maklumat asas peranti, supaya langganan anda dapat disahkan dan dipulihkan. Lihat <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">Dasar Privasi RevenueCat</a>.
+          </li>
+        </ul>
         <p>
           <strong>Penggunaan aplikasi.</strong> Apabila anda log masuk, kami merekodkan hari-hari anda membuka aplikasi, bersama jenis peranti anda (iOS atau Android) dan versi aplikasi. Kami menggunakan maklumat ini hanya untuk memahami berapa ramai orang menggunakan Jejak Masjid dan ciri yang mereka gunakan. Maklumat ini disimpan di pelayan kami sendiri dengan ID berkod, bukan nama atau e-mel anda, dan ia tidak sekali-kali mengandungi lokasi anda. Kami tidak berkongsinya atau menggunakannya untuk pengiklanan. Kami memadamkannya dalam masa 7 hari selepas anda memadamkan akaun anda.
         </p>
@@ -83,7 +94,7 @@ const PrivacyPolicyMs = () => {
         <ul>
           <li>Untuk memudahkan pendaftaran akaun dan log masuk melalui pengesahan tanpa kata laluan (kod OTP yang dihantar ke e-mel) atau penyedia OAuth (Google, Apple).</li>
           <li><strong>Penting:</strong> Kami TIDAK menyimpan kata laluan dalam pangkalan data kami. Semua pengesahan adalah tanpa kata laluan.</li>
-          <li>Untuk mencari masjid berdekatan dan menunjukkan waktu solat bagi kawasan anda menggunakan lokasi peranti anda, untuk mengesahkan daftar masuk dan daftar keluar, dan, jika anda membenarkan lokasi latar belakang, untuk menghantar peringatan masjid berdekatan dan peringatan daftar keluar (lihat Data Lokasi di atas untuk maklumat yang disimpan).</li>
+          <li>Untuk mencari masjid berdekatan dan menunjukkan waktu solat bagi kawasan anda menggunakan lokasi peranti anda, untuk mengesahkan daftar masuk dan daftar keluar, dan, jika anda membenarkan lokasi latar belakang, untuk menghantar Nearby Masjid Reminders dan Check-out Reminders (lihat Data Lokasi di atas untuk maklumat yang disimpan).</li>
           <li>Untuk merekodkan sejarah kunjungan masjid peribadi anda sebagai rujukan anda sendiri.</li>
           <li>Untuk memaparkan nama pengguna dan gambar profil anda di papan pendahulu (jika anda memilih untuk menyertainya).</li>
           <li>Untuk menghantar komunikasi pemasaran dan promosi kepada anda (jika anda memilih untuk menerimanya).</li>

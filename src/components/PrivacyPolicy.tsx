@@ -29,7 +29,7 @@ const PrivacyPolicy = () => {
           To answer a request for nearby masjids or prayer times, your device sends its location to our server. We use it only to answer that request and do not store it.
         </p>
         <p>
-          When you check in, we store the coordinates of your check-in and check-out, the accuracy reported by your device, your IP address and your device user agent, attached to that visit record. On Android, we also store whether your phone reported a simulated (mock) location. If a check-in is rejected as suspicious, we store its coordinates, accuracy, IP address and user agent against that rejected attempt. This is what allows a visit to be verified rather than simply claimed, and it is how we detect falsified GPS locations.
+          When you check in, we store the coordinates of your check-in and check-out, the accuracy reported by your device, your IP address and your device user agent, attached to that visit record. On Android, we also store whether your phone reported a simulated (mock) location. If a check-in attempt is rejected (for example because you are too far from the masjid, the location accuracy reported by your phone is too low, you checked in too recently, or your location changed faster than anyone could travel, which can mean a falsified location), we store its coordinates, accuracy, IP address and user agent against that rejected attempt. This is what allows a visit to be verified rather than simply claimed, and it is how we detect falsified GPS locations.
         </p>
         <p>
           If you report a masjid or surau that is missing from the app, we store the location you pin for it. If you start a visit there, its check-in and check-out locations are stored in the same way.
@@ -42,15 +42,26 @@ const PrivacyPolicy = () => {
             <strong>Nearby Masjid Reminders</strong>, if you turn them on. Your phone notices when you arrive near a masjid, even when the app is closed, and reminds you to check in. As you move, it also asks our server for the masjids near you, as described above, so that the reminders and the nearest masjid shown in the app's widget stay up to date.
           </li>
           <li>
-            <strong>Check-out reminders</strong>, after you check in. Your phone notices when you leave that masjid and reminds you to check out. If "Check out automatically when I leave" is on, the app checks you out, and your location at that moment is stored with the check-out as described above.
+            <strong>Check-out Reminders</strong>, after you check in. Your phone notices when you leave that masjid and reminds you to check out. If "Check out automatically when I leave" is on, the app checks you out, and your location at that moment is stored with the check-out as described above.
           </li>
         </ul>
         <p>
-          Background location never checks you in. You can turn off Nearby Masjid Reminders, Check-out Reminders and automatic check-out at any time in the app's Settings, or change location access in your phone's settings.
+          Background location never checks you in automatically. You can turn off Nearby Masjid Reminders, Check-out Reminders and automatic check-out at any time in the app's Settings, or change location access in your phone's settings.
         </p>
         <p>
-          We do not sell location data and we do not share it with advertisers or analytics providers. The app contains no third-party tracking or analytics SDKs.
+          <strong>Motion &amp; Fitness.</strong> On iPhone, when you turn on Nearby Masjid Reminders, the app asks for Motion &amp; Fitness access. If you allow it, the app uses it to tell whether you are in a vehicle, so that you are not reminded while driving past a masjid. This motion data is used only on your phone and is not sent to us. Our crash and error reports (see below) may note that a reminder was skipped because you seemed to be driving. On Android, the app does not use activity recognition; it uses the speed reported with your location instead.
         </p>
+        <p>
+          We do not sell location data and we do not share it with advertisers or analytics providers. The app contains no advertising or cross-app tracking SDKs. It does include two third-party services:
+        </p>
+        <ul>
+          <li>
+            <strong>Sentry</strong>, for crash and error reports. When the app crashes or hits an error, a report is sent to Sentry with technical details such as the error, your device model, operating system and app version, and whether the app was open or in the background. Sentry also counts app sessions, so we can see how often the app crashes. The app is set up to remove location coordinates and the query part of web addresses (which can contain your location) from these reports, and it does not attach your name, email or account ID. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>RevenueCat</strong>, to process in-app subscriptions when they are offered in the app. RevenueCat is used only when you open the subscription screen. It then receives your Jejak Masjid profile ID (a code, not your name or email), the details of your purchases from Apple or Google and basic device information, so that your subscription can be confirmed and restored. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.
+          </li>
+        </ul>
         <p>
           <strong>App usage.</strong> When you are signed in, we record the days you open the app, together with your device type (iOS or Android) and app version. We use this only to understand how many people use Jejak Masjid and which features they use. It is kept on our own servers under a coded ID instead of your name or email, and it never includes your location. We do not share it or use it for advertising. We delete it within 7 days after you delete your account.
         </p>
@@ -82,7 +93,7 @@ const PrivacyPolicy = () => {
         <ul>
           <li>To facilitate account creation and login via passwordless authentication (OTP code sent to email) or OAuth providers (Google, Apple).</li>
           <li><strong>Important:</strong> We do NOT store passwords in our database. All authentication is passwordless.</li>
-          <li>To find nearby masjids and show prayer times for your area using your device location, to verify check-ins and check-outs, and, if you allow background location, to send nearby masjid and check-out reminders (see Location Data above for what is stored).</li>
+          <li>To find nearby masjids and show prayer times for your area using your device location, to verify check-ins and check-outs, and, if you allow background location, to send Nearby Masjid Reminders and Check-out Reminders (see Location Data above for what is stored).</li>
           <li>To track your personal masjid visit history for your own reference.</li>
           <li>To display your username and profile picture on the leaderboard (if you choose to participate).</li>
           <li>To send you marketing and promotional communications (if you opt-in).</li>
