@@ -63,7 +63,7 @@ const PrivacyPolicyMs = () => {
             <strong>RevenueCat</strong>, untuk memproses langganan dalam aplikasi apabila langganan ditawarkan dalam aplikasi. RevenueCat digunakan hanya apabila anda membuka skrin langganan. RevenueCat kemudian menerima ID profil Jejak Masjid anda (satu kod, bukan nama atau e-mel anda), butiran pembelian anda daripada Apple atau Google dan maklumat asas peranti, supaya langganan anda dapat disahkan dan dipulihkan. Lihat <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">Dasar Privasi RevenueCat</a>.
           </li>
         </ul>
-        <p>
+        <p id="travel-mode">
           <strong>Travel Mode.</strong> Travel Mode ialah ciri pilihan yang, apabila tersedia dalam aplikasi, boleh membantu melindungi streak solat anda pada hari anda tidak dapat daftar masuk kerana sedang dalam perjalanan. Ia menggunakan lokasi anda hanya semasa aplikasi dibuka, tidak sekali-kali di latar belakang, dan ia memulakan perjalanan hanya selepas anda menjawab ya.
         </p>
         <p>

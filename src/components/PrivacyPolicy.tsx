@@ -62,7 +62,7 @@ const PrivacyPolicy = () => {
             <strong>RevenueCat</strong>, to process in-app subscriptions when they are offered in the app. RevenueCat is used only when you open the subscription screen. It then receives your Jejak Masjid profile ID (a code, not your name or email), the details of your purchases from Apple or Google and basic device information, so that your subscription can be confirmed and restored. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.
           </li>
         </ul>
-        <p>
+        <p id="travel-mode">
           <strong>Travel Mode.</strong> Travel Mode is an optional feature that, when it is available in the app, can help protect your prayer streaks on days you cannot check in because you are travelling. It uses your location only while the app is open, never in the background, and it starts a trip only after you say yes.
         </p>
         <p>
