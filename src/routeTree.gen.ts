@@ -14,6 +14,7 @@ import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RakanRouteImport } from './routes/rakan'
+import { Route as PrivasiRouteImport } from './routes/privasi'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as KolaborasiRouteImport } from './routes/kolaborasi'
 import { Route as GoogleGroupsRouteImport } from './routes/google-groups'
@@ -66,6 +67,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const RakanRoute = RakanRouteImport.update({
   id: '/rakan',
   path: '/rakan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivasiRoute = PrivasiRouteImport.update({
+  id: '/privasi',
+  path: '/privasi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -255,6 +262,7 @@ export interface FileRoutesByTo {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/google-groups': typeof GoogleGroupsRoute
   '/kolaborasi': typeof KolaborasiRoute
   '/privacy': typeof PrivacyRoute
+  '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -328,6 +337,7 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/privasi'
     | '/rakan'
     | '/sitemap.xml'
     | '/support'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/privasi'
     | '/rakan'
     | '/sitemap.xml'
     | '/support'
@@ -398,6 +409,7 @@ export interface FileRouteTypes {
     | '/google-groups'
     | '/kolaborasi'
     | '/privacy'
+    | '/privasi'
     | '/rakan'
     | '/sitemap.xml'
     | '/support'
@@ -434,6 +446,7 @@ export interface RootRouteChildren {
   GoogleGroupsRoute: typeof GoogleGroupsRoute
   KolaborasiRoute: typeof KolaborasiRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivasiRoute: typeof PrivasiRoute
   RakanRoute: typeof RakanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
@@ -496,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/rakan'
       fullPath: '/rakan'
       preLoaderRoute: typeof RakanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privasi': {
+      id: '/privasi'
+      path: '/privasi'
+      fullPath: '/privasi'
+      preLoaderRoute: typeof PrivasiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -706,6 +726,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleGroupsRoute: GoogleGroupsRoute,
   KolaborasiRoute: KolaborasiRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivasiRoute: PrivasiRoute,
   RakanRoute: RakanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
