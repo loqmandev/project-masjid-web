@@ -49,6 +49,13 @@ describe('privacy policy accuracy', () => {
     expect(en).toContain('It uses your location only while the app is open, never in the background, and it starts a trip only after you say yes.')
     expect(ms).toContain('Ia menggunakan lokasi anda hanya semasa aplikasi dibuka, tidak sekali-kali di latar belakang, dan ia memulakan perjalanan hanya selepas anda menjawab ya.')
   })
+  it('gives the Travel Mode section a stable #travel-mode anchor on /privacy and /privasi', () => {
+    for (const component of [PrivacyPolicy, PrivacyPolicyMs]) {
+      const markup = renderToStaticMarkup(createElement(component))
+      expect(markup.match(/id="travel-mode"/g)).toHaveLength(1)
+      expect(markup).toMatch(/<p id="travel-mode"><strong>Travel Mode\.<\/strong>/)
+    }
+  })
   it('keeps the two language versions in the same section structure', () => {
     const headings = (component: () => unknown, tag: string) =>
       (renderToStaticMarkup(createElement(component as never)).match(new RegExp(`<${tag}>`, 'g')) ?? []).length
