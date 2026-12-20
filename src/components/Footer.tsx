@@ -35,7 +35,7 @@ export default function Footer() {
           <nav aria-label={copy.footer.company}>
             <h2 className="mb-4 text-lg text-deep-foreground">{copy.footer.company}</h2>
             <ul className="space-y-3 text-sm text-deep-muted">
-              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/rakan' : '/en/partners'} className="hover:text-deep-foreground">{copy.nav.collaborate}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">Support</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/tos">Terms of Service</a></li>
+              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/rakan' : '/en/partners'} className="hover:text-deep-foreground">{copy.nav.collaborate}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">Support</a></li><li>{locale === 'ms' ? <a href="/privasi">Dasar Privasi</a> : <a href="/privacy">Privacy Policy</a>}</li><li><a href="/tos">Terms of Service</a></li>
               <li><a className="break-words" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             </ul>
           </nav>

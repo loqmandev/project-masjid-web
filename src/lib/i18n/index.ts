@@ -6,9 +6,11 @@ export const t = (locale: Locale) => locale === 'ms' ? ms : en
 export const HOME_ALTERNATES = { ms: '/', en: '/en' } as const
 export const PARTNERS_ALTERNATES = { ms: '/rakan', en: '/en/partners' } as const
 export const ABOUT_ALTERNATES = { ms: '/tentang', en: '/en/about' } as const
+/** The English policy keeps its original URL; /privasi is its Malay twin. */
+export const PRIVACY_ALTERNATES = { ms: '/privasi', en: '/privacy' } as const
 /** Retired in 2026-12: /kolaborasi and /en/collaboration 301 to the Partners pages. */
 export const LEGACY_COLLABORATION_REDIRECTS = { '/kolaborasi': '/rakan', '/en/collaboration': '/en/partners' } as const
-const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang'])
+const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang', '/privasi'])
 
 export function localeForPath(path: string): Locale {
   path = path.replace(/\/+$/, '') || '/'
@@ -28,7 +30,7 @@ export function htmlLangForPath(path: string) {
 
 export function twinForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
-  for (const pair of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES]) {
+  for (const pair of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES, PRIVACY_ALTERNATES]) {
     if (path === pair.ms) return pair.en
     if (path === pair.en) return pair.ms
   }

@@ -23,13 +23,33 @@ const PrivacyPolicy = () => {
 
         <h3>Location Data</h3>
         <p>
-          We use your device location for two things: showing you masjids near you, and confirming that a check-in and check-out actually took place at the masjid you selected.
+          While you use the app, we use your device location to show you masjids near you and prayer times for your area, and to confirm that a check-in and check-out actually took place at the masjid you selected.
         </p>
         <p>
-          When you check in, we store the coordinates of your check-in and check-out, the accuracy reported by your device, your IP address and your device user agent, attached to that visit record. If a check-in is rejected as suspicious, we store the same details against that rejected attempt. This is what allows a visit to be verified rather than simply claimed, and it is how we detect falsified GPS locations.
+          To answer a request for nearby masjids or prayer times, your device sends its location to our server. We use it only to answer that request and do not store it.
         </p>
         <p>
-          We do not track your location in the background, and we do not collect location outside a check-in or check-out. We do not sell location data and we do not share it with advertisers or analytics providers. The app contains no third-party tracking or analytics SDKs.
+          When you check in, we store the coordinates of your check-in and check-out, the accuracy reported by your device, your IP address and your device user agent, attached to that visit record. On Android, we also store whether your phone reported a simulated (mock) location. If a check-in is rejected as suspicious, we store its coordinates, accuracy, IP address and user agent against that rejected attempt. This is what allows a visit to be verified rather than simply claimed, and it is how we detect falsified GPS locations.
+        </p>
+        <p>
+          If you report a masjid or surau that is missing from the app, we store the location you pin for it. If you start a visit there, its check-in and check-out locations are stored in the same way.
+        </p>
+        <p>
+          <strong>Background location.</strong> Jejak Masjid uses your location in the background only if you allow location access "Always" (iPhone) or "Allow all the time" (Android). It then uses it only for the following:
+        </p>
+        <ul>
+          <li>
+            <strong>Nearby Masjid Reminders</strong>, if you turn them on. Your phone notices when you arrive near a masjid, even when the app is closed, and reminds you to check in. As you move, it also asks our server for the masjids near you, as described above, so that the reminders and the nearest masjid shown in the app's widget stay up to date.
+          </li>
+          <li>
+            <strong>Check-out reminders</strong>, after you check in. Your phone notices when you leave that masjid and reminds you to check out. If "Check out automatically when I leave" is on, the app checks you out, and your location at that moment is stored with the check-out as described above.
+          </li>
+        </ul>
+        <p>
+          Background location never checks you in. You can turn off Nearby Masjid Reminders, Check-out Reminders and automatic check-out at any time in the app's Settings, or change location access in your phone's settings.
+        </p>
+        <p>
+          We do not sell location data and we do not share it with advertisers or analytics providers. The app contains no third-party tracking or analytics SDKs.
         </p>
         <p>
           <strong>App usage.</strong> When you are signed in, we record the days you open the app, together with your device type (iOS or Android) and app version. We use this only to understand how many people use Jejak Masjid and which features they use. It is kept on our own servers under a coded ID instead of your name or email, and it never includes your location. We do not share it or use it for advertising. We delete it within 7 days after you delete your account.
@@ -54,7 +74,7 @@ const PrivacyPolicy = () => {
           Masjid pages can show a map from Google Maps. When the map loads, Google receives your IP address and may set cookies, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
         </p>
         <p>
-          We do not collect sensitive personal information such as race, ethnicity, religious beliefs, health data, or financial information.
+          We do not ask for your race, ethnicity, health or financial information. Jejak Masjid does record the masjids you visit and, when you check in at prayer times, which prayers you attended and your prayer streaks. This information can reveal your religious practice. We use it only to provide these features to you, keep it private to your account as described above, and never use it for advertising.
         </p>
 
         <h2>3. How We Use Your Information</h2>
@@ -62,7 +82,7 @@ const PrivacyPolicy = () => {
         <ul>
           <li>To facilitate account creation and login via passwordless authentication (OTP code sent to email) or OAuth providers (Google, Apple).</li>
           <li><strong>Important:</strong> We do NOT store passwords in our database. All authentication is passwordless.</li>
-          <li>To find nearby masjids using your device location, and to verify check-ins and check-outs (see Location Data above for what is stored).</li>
+          <li>To find nearby masjids and show prayer times for your area using your device location, to verify check-ins and check-outs, and, if you allow background location, to send nearby masjid and check-out reminders (see Location Data above for what is stored).</li>
           <li>To track your personal masjid visit history for your own reference.</li>
           <li>To display your username and profile picture on the leaderboard (if you choose to participate).</li>
           <li>To send you marketing and promotional communications (if you opt-in).</li>
@@ -95,7 +115,7 @@ const PrivacyPolicy = () => {
         <ul>
           <li>Your masjid visit history is NEVER shared with other users.</li>
           <li>The leaderboard only displays public-facing information (username, profile picture) which you can choose to anonymize.</li>
-          <li>Your location data is never stored on our servers or shared with third parties.</li>
+          <li>We store your location as described under Location Data, and we never sell it or use it for advertising. We share it only with service providers that process it on our behalf: our hosting provider and, when you report a missing masjid or surau, Google Maps and an AI review service, which help us check the place you reported.</li>
         </ul>
         <ul>
           <li>
