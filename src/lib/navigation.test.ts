@@ -40,6 +40,8 @@ describe('shared navigation', () => {
     expect(container.querySelector('a[href="/rakan"][lang="ms"]')).toBeTruthy()
     expect(container.querySelector('a[href="https://shop.jejakmasjid.my"]')?.getAttribute('target')).toBeNull()
     rerender(createElement(HeaderContent, { path: '/privacy' }))
+    expect(container.querySelector('a[href="/privasi"][lang="ms"]')).toBeTruthy()
+    rerender(createElement(HeaderContent, { path: '/support' }))
     expect(container.querySelector('a[lang]')).toBeNull()
     expect(container.querySelector('a[href="/en#ciri"]')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Open menu' })).toBeTruthy()
