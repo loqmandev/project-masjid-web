@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import PrivacyPolicy from '@/components/PrivacyPolicy'
 import PrivacyPolicyMs from '@/components/PrivacyPolicyMs'
 import { PRIVACY_ALTERNATES, htmlLangForPath, twinForPath } from './i18n'
+import { PRIVACY_UPDATED } from './privacy'
 
 const text = (component: () => unknown) =>
   renderToStaticMarkup(createElement(component as never)).replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
@@ -45,6 +46,17 @@ describe('privacy policy accuracy', () => {
     expect(ms).toContain('Kami menggunakannya hanya untuk menjawab permintaan itu dan tidak menyimpannya.')
     expect(ms).toContain('Maklumat ini boleh menggambarkan amalan agama anda.')
   })
+  it('describes Travel Mode as foreground-only and opt-in in both languages', () => {
+    expect(en).toContain('It uses your location only while the app is open, never in the background, and it starts a trip only after you say yes.')
+    expect(ms).toContain('Ia menggunakan lokasi anda hanya semasa aplikasi dibuka, tidak sekali-kali di latar belakang, dan ia memulakan perjalanan hanya selepas anda menjawab ya.')
+  })
+  it('gives the Travel Mode section a stable #travel-mode anchor on /privacy and /privasi', () => {
+    for (const component of [PrivacyPolicy, PrivacyPolicyMs]) {
+      const markup = renderToStaticMarkup(createElement(component))
+      expect(markup.match(/id="travel-mode"/g)).toHaveLength(1)
+      expect(markup).toMatch(/<p id="travel-mode"><strong>Travel Mode\.<\/strong>/)
+    }
+  })
   it('keeps the two language versions in the same section structure', () => {
     const headings = (component: () => unknown, tag: string) =>
       (renderToStaticMarkup(createElement(component as never)).match(new RegExp(`<${tag}>`, 'g')) ?? []).length
@@ -58,6 +70,16 @@ describe('privacy policy language twins', () => {
     expect(twinForPath('/privacy')).toBe('/privasi')
     expect(twinForPath('/privasi')).toBe('/privacy')
     expect(htmlLangForPath('/privasi')).toBe('ms')
+  })
+  it('shows the Travel Mode revision date on both pages and in the sitemap', () => {
+    expect(PRIVACY_UPDATED).toEqual({ en: '22 December 2026', ms: '22 Disember 2026' })
+    expect(readFileSync('src/routes/privacy.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.en}')
+    expect(readFileSync('src/routes/privasi.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.ms}')
+    const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8')
+    for (const path of ['/privacy', '/privasi']) {
+      const entry = sitemap.match(new RegExp(`<loc>https://jejakmasjid\\.my${path}</loc>[\\s\\S]*?</url>`))![0]
+      expect(entry).toContain('<lastmod>2026-12-22</lastmod>')
+    }
   })
   it('lists both pages with hreflang in the sitemap', () => {
     const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8')
