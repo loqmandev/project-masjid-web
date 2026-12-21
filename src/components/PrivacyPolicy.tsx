@@ -62,6 +62,15 @@ const PrivacyPolicy = () => {
             <strong>RevenueCat</strong>, to process in-app subscriptions when they are offered in the app. RevenueCat is used only when you open the subscription screen. It then receives your Jejak Masjid profile ID (a code, not your name or email), the details of your purchases from Apple or Google and basic device information, so that your subscription can be confirmed and restored. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.
           </li>
         </ul>
+        <p id="travel-mode">
+          <strong>Travel Mode.</strong> Travel Mode is an optional feature that, when it is available in the app, can help protect your prayer streaks on days you cannot check in because you are travelling. It uses your location only while the app is open, never in the background, and it starts a trip only after you say yes.
+        </p>
+        <p>
+          When you open the app, your device compares its location with the masjids where you usually check in. We work these out from your own check-in history and send them to your device, and the comparison happens on your device. If you seem to be far from them, the app asks whether you are travelling. To check whether there is a registered masjid or surau near you, your device may send its location to our server. We use it only to answer that check and do not store it.
+        </p>
+        <p>
+          We record a trip only if you say yes. We then record when it started and ended, a distance range (for example "more than 300 km") and whether check-in was limited where you were, but not where you were. While the trip is on, each time you open the app your device tells us, in the same rough form, whether you are still away or back. We use this only to decide whether Travel Mode can protect a prayer streak. We also keep your answers to "Are you travelling?", under a coded ID instead of your name or email, to check how well Travel Mode works. We do not use any of this for advertising and do not share it, except with our hosting provider. You can stop Travel Mode at any time in the app's Settings.
+        </p>
         <p>
           <strong>App usage.</strong> When you are signed in, we record the days you open the app, together with your device type (iOS or Android) and app version. We use this only to understand how many people use Jejak Masjid and which features they use. It is kept on our own servers under a coded ID instead of your name or email, and it never includes your location. We do not share it or use it for advertising. We delete it within 7 days after you delete your account.
         </p>
