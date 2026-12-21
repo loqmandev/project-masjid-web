@@ -72,13 +72,13 @@ describe('privacy policy language twins', () => {
     expect(htmlLangForPath('/privasi')).toBe('ms')
   })
   it('shows the Travel Mode revision date on both pages and in the sitemap', () => {
-    expect(PRIVACY_UPDATED).toEqual({ en: '21 December 2026', ms: '21 Disember 2026' })
+    expect(PRIVACY_UPDATED).toEqual({ en: '22 December 2026', ms: '22 Disember 2026' })
     expect(readFileSync('src/routes/privacy.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.en}')
     expect(readFileSync('src/routes/privasi.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.ms}')
     const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8')
     for (const path of ['/privacy', '/privasi']) {
       const entry = sitemap.match(new RegExp(`<loc>https://jejakmasjid\\.my${path}</loc>[\\s\\S]*?</url>`))![0]
-      expect(entry).toContain('<lastmod>2026-12-21</lastmod>')
+      expect(entry).toContain('<lastmod>2026-12-22</lastmod>')
     }
   })
   it('lists both pages with hreflang in the sitemap', () => {
