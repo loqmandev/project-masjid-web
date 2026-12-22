@@ -7,6 +7,10 @@ type SeoInput = {
   /** Site-root-relative path, e.g. `/privacy`. Used for the canonical URL. */
   path?: string
   image?: string
+  /** Size and alt text of a non-default `image` (emitted only when given). */
+  imageWidth?: number
+  imageHeight?: number
+  imageAlt?: string
   /** Redirect/utility routes should not be indexed. */
   noindex?: boolean
   type?: 'website' | 'article'
@@ -26,6 +30,9 @@ export function seo({
   description = SITE.description,
   path = '/',
   image = SITE.ogImage,
+  imageWidth,
+  imageHeight,
+  imageAlt,
   noindex = false,
   type = 'website',
   socialTitle,
@@ -63,8 +70,13 @@ export function seo({
           { property: 'og:image:width', content: '1200' },
           { property: 'og:image:height', content: '630' },
         ]
-      : []),
-    { property: 'og:image:alt', content: `${SITE.name}: ${SITE.tagline}` },
+      : imageWidth && imageHeight
+        ? [
+            { property: 'og:image:width', content: String(imageWidth) },
+            { property: 'og:image:height', content: String(imageHeight) },
+          ]
+        : []),
+    { property: 'og:image:alt', content: image !== SITE.ogImage && imageAlt ? imageAlt : `${SITE.name}: ${SITE.tagline}` },
 
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: cardTitle },

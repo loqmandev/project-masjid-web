@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { GuideView } from '@/lib/visual-directions'
 import PageLayout from './PageLayout'
 import MasjidPlacePage from './masjid/MasjidPlacePage'
 import { OpenMasjid } from './masjid/OpenMasjid'
@@ -117,6 +118,7 @@ export function MasjidPage({
   reviews = null,
   facilityCatalogue = [],
   nearestStations = null,
+  guide = null,
 }: {
   page: PublicMasjidPage
   prayers: Record<string, string> | null
@@ -126,6 +128,8 @@ export function MasjidPage({
   reviews?: MasjidReviews | null
   facilityCatalogue?: FacilityCatalogueDetails[]
   nearestStations?: NearestStation[] | null
+  /** JM-075 visitor template (allowlisted venue only). */
+  guide?: GuideView | null
 }) {
   const m = page.masjid
   return (
@@ -137,6 +141,7 @@ export function MasjidPage({
         mapKey={mapKey}
         reviews={reviews}
         facilityCatalogue={facilityCatalogue}
+        guide={guide}
         stations={nearestStations?.length ? <NearestStationsBlock stations={nearestStations} /> : null}
         about={<AboutSection page={page} />}
         ajk={

@@ -4,6 +4,7 @@ import { placeParts } from './masjid-format'
 import { roomDescription, roomTitle, venueDescription, venueHubLabel, verifiedRooms } from './venue-rooms'
 import type { PublicVenuePage } from './masjid-types'
 import { countryAddress } from './jsonld'
+import type { GuideView } from './visual-directions'
 export function trustedImage(url: string | null | undefined, program = false) {
   if (!url) return undefined
   try {
@@ -77,7 +78,7 @@ export function searchName(name: string) {
     .replace(/\br\s?&\s?r\b/gi, 'R&R')
     .replace(/(\S)\(/g, '$1 (')
 }
-export function masjidSeo(p: PublicMasjidPage, ajk = false) {
+export function masjidSeo(p: PublicMasjidPage, ajk = false, guide: GuideView | null = null) {
   const m = { ...p.masjid, name: searchName(p.masjid.name) },
     text = sentenceDescription(p.profile?.description),
     place = placeParts(m.districtName, m.stateName),
@@ -86,6 +87,9 @@ export function masjidSeo(p: PublicMasjidPage, ajk = false) {
     title: roomTitle(m.name, placeShort, p.rooms),
     description:
       text ||
+      // JM-075: the guide's own Malay description (no repeated zone); the title is unchanged. An
+      // AJK profile description keeps precedence (existing rule; MyTOWN is unclaimed).
+      guide?.description ||
       roomDescription(p.rooms) ||
       fallbackDescription(
         m.name,
@@ -95,13 +99,22 @@ export function masjidSeo(p: PublicMasjidPage, ajk = false) {
         holdsJumaat(m.type, m.name),
       ),
     path: `/masjid/${m.slug}`,
-    noindex: !p.indexable,
-    image:
-      trustedImage(p.profile?.coverUrl) ||
+    // JM-075: a local QA preview is never indexable.
+    noindex: !p.indexable || guide?.mode === 'preview',
+    // JM-075: a released guide shares its approved image with real size and alt; a preview shares
+    // the 1200x630 site image (with its own alt); never a listing or cover photo.
+    ...(guide
+      ? guide.og
+        ? { image: guide.og.src, imageWidth: guide.og.width, imageHeight: guide.og.height, imageAlt: guide.og.alt }
+        : {}
+      : {
+          image:
+            trustedImage(p.profile?.coverUrl) ||
       p.photos
         .filter((photo) => photo.confirmed !== false)
         .map((photo) => trustedImage(photo.url))
         .find(Boolean),
+        }),
   })
 }
 export function programSeo(p: PublicProgramDetail, now = Date.now()) {

@@ -14,7 +14,7 @@ export const Route = createFileRoute('/masjid/$slug')({
     if (!loaderData) return { meta: [] }
     const breadcrumb = venueBreadcrumbJsonLd(loaderData.page)
     return {
-      ...masjidSeo(loaderData.page, loaderData.ajk),
+      ...masjidSeo(loaderData.page, loaderData.ajk, loaderData.guide),
       scripts: [
         {
           type: 'application/ld+json',
@@ -47,6 +47,7 @@ function Page() {
       reviews={d.reviews}
       facilityCatalogue={d.facilityCatalogue}
       nearestStations={d.nearestStations}
+      guide={d.guide}
     />
   )
 }

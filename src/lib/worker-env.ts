@@ -14,6 +14,8 @@ export type WebEnv = AssociationEnv & {
   GOOGLE_MAPS_EMBED_KEY?: string
   /** About page (/tentang, /en/about): built but unpublished. Exactly "true" = on; absent/other = 404. */
   ABOUT_PAGE_ENABLED?: string
+  /** JM-075 visitor template: comma-separated masjid slugs. Unset = no venue. wrangler.jsonc lists MyTOWN only; release still needs every evidence hold cleared. */
+  VISUAL_DIRECTIONS_VENUES?: string
   JM_API_BASE?: string
   JM_API?: { fetch(request: Request): Promise<Response> }
 }

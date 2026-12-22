@@ -41,6 +41,7 @@ import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]w
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known.apple-app-site-association'
 import { Route as WishlistStesenSlugRouteImport } from './routes/wishlist.stesen.$slug'
 import { Route as WishlistLaluanCodeRouteImport } from './routes/wishlist.laluan.$code'
+import { Route as VisualDirectionsFolderFileRouteImport } from './routes/visual-directions.$folder.$file'
 import { Route as SitemapsMasjidPageRouteImport } from './routes/sitemaps.masjid.$page'
 import { Route as PrayerCirclesInviteCodeRouteImport } from './routes/prayer-circles.invite.$code'
 import { Route as MasjidSlugPProgramIdRouteImport } from './routes/masjid.$slug_.p.$programId'
@@ -207,6 +208,12 @@ const WishlistLaluanCodeRoute = WishlistLaluanCodeRouteImport.update({
   path: '/wishlist/laluan/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisualDirectionsFolderFileRoute =
+  VisualDirectionsFolderFileRouteImport.update({
+    id: '/visual-directions/$folder/$file',
+    path: '/visual-directions/$folder/$file',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SitemapsMasjidPageRoute = SitemapsMasjidPageRouteImport.update({
   id: '/sitemaps/masjid/$page',
   path: '/sitemaps/masjid/$page',
@@ -256,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/visual-directions/$folder/$file': typeof VisualDirectionsFolderFileRoute
   '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
   '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug/p/$programId': typeof MasjidSlugPProgramIdRoute
@@ -293,6 +301,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/visual-directions/$folder/$file': typeof VisualDirectionsFolderFileRoute
   '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
   '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug/p/$programId': typeof MasjidSlugPProgramIdRoute
@@ -331,6 +340,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/prayer-circles/invite/$code': typeof PrayerCirclesInviteCodeRoute
   '/sitemaps/masjid/$page': typeof SitemapsMasjidPageRoute
+  '/visual-directions/$folder/$file': typeof VisualDirectionsFolderFileRoute
   '/wishlist/laluan/$code': typeof WishlistLaluanCodeRoute
   '/wishlist/stesen/$slug': typeof WishlistStesenSlugRoute
   '/masjid/$slug_/p/$programId': typeof MasjidSlugPProgramIdRoute
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/visual-directions/$folder/$file'
     | '/wishlist/laluan/$code'
     | '/wishlist/stesen/$slug'
     | '/masjid/$slug/p/$programId'
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/visual-directions/$folder/$file'
     | '/wishlist/laluan/$code'
     | '/wishlist/stesen/$slug'
     | '/masjid/$slug/p/$programId'
@@ -444,6 +456,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/prayer-circles/invite/$code'
     | '/sitemaps/masjid/$page'
+    | '/visual-directions/$folder/$file'
     | '/wishlist/laluan/$code'
     | '/wishlist/stesen/$slug'
     | '/masjid/$slug_/p/$programId'
@@ -482,6 +495,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   PrayerCirclesInviteCodeRoute: typeof PrayerCirclesInviteCodeRoute
   SitemapsMasjidPageRoute: typeof SitemapsMasjidPageRoute
+  VisualDirectionsFolderFileRoute: typeof VisualDirectionsFolderFileRoute
   WishlistLaluanCodeRoute: typeof WishlistLaluanCodeRoute
   WishlistStesenSlugRoute: typeof WishlistStesenSlugRoute
   MasjidSlugPProgramIdRoute: typeof MasjidSlugPProgramIdRoute
@@ -713,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WishlistLaluanCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visual-directions/$folder/$file': {
+      id: '/visual-directions/$folder/$file'
+      path: '/visual-directions/$folder/$file'
+      fullPath: '/visual-directions/$folder/$file'
+      preLoaderRoute: typeof VisualDirectionsFolderFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemaps/masjid/$page': {
       id: '/sitemaps/masjid/$page'
       path: '/sitemaps/masjid/$page'
@@ -771,6 +792,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   PrayerCirclesInviteCodeRoute: PrayerCirclesInviteCodeRoute,
   SitemapsMasjidPageRoute: SitemapsMasjidPageRoute,
+  VisualDirectionsFolderFileRoute: VisualDirectionsFolderFileRoute,
   WishlistLaluanCodeRoute: WishlistLaluanCodeRoute,
   WishlistStesenSlugRoute: WishlistStesenSlugRoute,
   MasjidSlugPProgramIdRoute: MasjidSlugPProgramIdRoute,
