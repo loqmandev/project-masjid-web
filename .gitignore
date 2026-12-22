@@ -2,3 +2,5 @@
 dist
 node_modules
 .dev.vars
+# Private build inputs (never committed): guide photos supplied locally, see docs/jm075-mytown-photos.md
+/private-media/

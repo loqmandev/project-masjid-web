@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { Check, CircleDashed, ShieldCheck, UsersRound } from 'lucide-react'
 import {
   facilityTrustLine,
@@ -9,6 +9,8 @@ import { trustedImage } from '@/lib/masjid-seo'
 import type { FacilityCatalogueDetails, PublicFacility } from '@/lib/masjid-types'
 
 type FacilityDetails = ReturnType<typeof publicFacilityDetails>[number]
+/** JM-075 guide pages drop proof photos from the payload; the trust line then says so. */
+const PhotosHidden = createContext(false)
 const groupLabels: Record<string, string> = {
   amenities: 'Amenities',
   parking: 'Parking',
@@ -43,6 +45,7 @@ function FacilityChip({
   details,
   masjidName,
 }: FacilityDetails & { masjidName: string }) {
+  const photosHidden = useContext(PhotosHidden)
   const photos = facility.photos
     .filter((photo) => trustedImage(photo.url))
     .slice(0, 4)
@@ -54,7 +57,7 @@ function FacilityChip({
       </summary>
       <div className="facility-info">
         <p>{details.definition || details.shortDescription}</p>
-        <p className="facility-trust">{facilityTrustLine(facility)}</p>
+        <p className="facility-trust">{facilityTrustLine(facility, { photosHidden })}</p>
         {facility.state === 'masjid_verified' && (
           <p>Confirmed by the committee of {masjidName}.</p>
         )}
@@ -101,10 +104,13 @@ export default function MasjidFacilities({
   facilities,
   catalogue,
   masjidName,
+  photosHidden = false,
 }: {
   facilities: PublicFacility[]
   catalogue: FacilityCatalogueDetails[]
   masjidName: string
+  /** Proof photos were removed from this page's payload (JM-075 guide). */
+  photosHidden?: boolean
 }) {
   const items = publicFacilityDetails(facilities, catalogue)
   const proven = items.filter(({ facility }) => isProvenFacility(facility))
@@ -133,6 +139,7 @@ export default function MasjidFacilities({
     </details>
   )
   return (
+    <PhotosHidden.Provider value={photosHidden}>
     <section className="facility-section" aria-labelledby="facilities-title">
       <h2 id="facilities-title">Facilities</h2>
       {!facilities.some(isProvenFacility) && <p>No confirmed facilities yet.</p>}
@@ -179,5 +186,6 @@ export default function MasjidFacilities({
         </ul>
       </details>
     </section>
+    </PhotosHidden.Provider>
   )
 }

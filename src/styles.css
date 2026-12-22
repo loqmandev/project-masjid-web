@@ -557,6 +557,259 @@
     aspect-ratio: 3 / 4;
     border-radius: var(--radius-xl);
   }
+  /* ---- JM-075 visual surau directions (allowlisted venues only) ---- */
+  .vd-answer {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--primary);
+  }
+  /* Local QA preview banner (never rendered in production builds). */
+  .vd-held {
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .vd-preview {
+    margin: 0.5rem 0;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 0.85rem;
+  }
+  .vd-preview summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .vd-preview ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  /* Grid items in the page column: never wider than the column at 320 px. */
+  .vd-card,
+  .vd-section {
+    min-width: 0;
+  }
+  .vd-card {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+  }
+  .vd-floors {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr);
+    gap: 0.375rem;
+  }
+  .vd-floor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 46px;
+    padding: 0 0.25rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .vd-floor[aria-pressed='true'] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .vd-routes {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .vd-route,
+  .vd-arrival {
+    padding: 0.75rem 0.875rem;
+    border-radius: 14px;
+    background: var(--surface-sunken);
+  }
+  .vd-route[hidden] {
+    display: none;
+  }
+  .vd-route h3,
+  .vd-arrival h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+  .vd-route p,
+  .vd-arrival p {
+    margin: 0.125rem 0 0;
+  }
+  .vd-arrival {
+    margin-top: 0.5rem;
+  }
+  .vd-muted,
+  .vd-note {
+    color: var(--muted-foreground);
+    font-size: 0.88rem;
+  }
+  .vd-note {
+    margin: 0.625rem 0 0;
+  }
+  .vd-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .vd-strip {
+    display: flex;
+    max-width: 100%;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 16px;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .vd-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .vd-shot {
+    flex: 0 0 min(86%, 30rem);
+    margin: 0;
+    scroll-snap-align: center;
+  }
+  .vd-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    /* Whole photo, letterboxed: a crop could hide the sign or the door. */
+    object-fit: contain;
+    border-radius: 16px;
+    background: var(--surface-sunken);
+    cursor: zoom-in;
+  }
+  .vd-shot figcaption {
+    margin-top: 0.375rem;
+    font-size: 0.88rem;
+    color: var(--muted-foreground);
+  }
+  .vd-count {
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .vd-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    margin-top: 0.5rem;
+  }
+  .vd-counter {
+    min-width: 3.5rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .vd-enlarge {
+    margin-left: auto;
+  }
+  .vd-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .vd-icon:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .vd-viewer {
+    width: min(100vw, 960px);
+    max-width: 100vw;
+    max-height: 100dvh;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 16px;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .vd-viewer::backdrop {
+    background: rgb(0 49 48 / 0.85);
+  }
+  .vd-viewer-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .vd-viewer-bar h2 {
+    margin: 0 auto 0 0;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+  .vd-viewer-frame {
+    margin: 0.5rem 0;
+    max-height: 70dvh;
+    overflow: auto;
+    /* Unzoomed: horizontal touch stays with the page script (swipe to the next photo); allowing
+       pan-x here makes Chrome claim the gesture and fire pointercancel. Vertical scroll and native
+       pinch stay with the browser. */
+    touch-action: pan-y pinch-zoom;
+  }
+  .vd-viewer-frame[data-zoom='on'],
+  .vd-viewer-frame[data-page-zoom='on'] {
+    /* Zoomed (button zoom, or the page itself pinch-zoomed): the browser pans both ways; the
+       swipe handler ignores both states. */
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .vd-viewer-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70dvh;
+    object-fit: contain;
+  }
+  .vd-viewer-frame[data-zoom='on'] img {
+    width: 200%;
+    max-width: none;
+    max-height: none;
+  }
+  .vd-viewer-caption {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 359px) {
+    .vd-floors {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .vd-floors > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
   /* Neutral information, never a warning: no amber, red or gold. */
   .m-unconfirmed {
     position: absolute;

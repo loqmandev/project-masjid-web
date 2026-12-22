@@ -15,6 +15,8 @@ import Reviews from './Reviews'
 import { RoomsBlock } from './RoomsBlock'
 import { VenueBreadcrumb } from './VenueBreadcrumb'
 import { hubVenue } from '@/lib/venue-rooms'
+import type { GuideView } from '@/lib/visual-directions'
+import { FloorPicker, GuideAnswer, GuideGallery, PrayerFallback, PreviewBanner } from './VisualDirections'
 
 /**
  * The public masjid page, sketch 108 variant A "Place card". Two columns from lg
@@ -30,6 +32,7 @@ export default function MasjidPlacePage({
   about,
   ajk,
   stations,
+  guide = null,
 }: {
   page: PublicMasjidPage
   prayers: Record<string, string> | null
@@ -40,6 +43,8 @@ export default function MasjidPlacePage({
   ajk?: ReactNode
   /** JM-005 "Stesen terdekat" block, already flag-gated. */
   stations?: ReactNode
+  /** JM-075 visitor template, only for an allowlisted venue; its loader already dropped raw photos. */
+  guide?: GuideView | null
 }) {
   const m = page.masjid
   const photos = galleryPhotos(page)
@@ -47,7 +52,7 @@ export default function MasjidPlacePage({
   const venue = venueLabel(m.type, m.name)
   const address = titleCaseAddress(m.address)
   const hub = hubVenue(page)
-  const hasPhotos = photos.length > 0
+  const hasPhotos = photos.length > 0 || !!guide
   // Only a key that yields a valid embed URL for this masjid counts as a map.
   const key = mapKey && googleMapEmbedUrl(mapKey, m.lat, m.lng) ? mapKey : null
   return (
@@ -64,7 +69,7 @@ export default function MasjidPlacePage({
             </p>
           )}
 
-          {hasPhotos ? (
+          {guide ? null : hasPhotos ? (
             <Gallery photos={photos} name={m.name} />
           ) : key ? (
             <MapHero mapKey={key} lat={m.lat} lng={m.lng} name={m.name} />
@@ -82,19 +87,29 @@ export default function MasjidPlacePage({
                 <h1 className="mt-2 mb-1.5 text-[2rem] leading-[1.1] text-primary text-balance lg:text-[2.7rem]">
                   {m.name}
                 </h1>
-                <RoomsBlock rooms={page.rooms} venue={page.venue} />
+                {guide?.mode === 'preview' && <PreviewBanner guide={guide} />}
+                {guide ? <GuideAnswer guide={guide} /> : <RoomsBlock rooms={page.rooms} venue={page.venue} />}
                 <Address address={address} className="mt-2.5" />
                 <MapLinks lat={m.lat} lng={m.lng} className="mt-4 flex-wrap lg:hidden" />
               </header>
 
+              {guide && <FloorPicker guide={guide} />}
+
+              {guide && guide.photos.length > 0 && <GuideGallery photos={guide.photos} />}
+
               {about}
 
-              {prayers && <PrayerTimes prayers={prayers} />}
+              {prayers ? (
+                <PrayerTimes prayers={prayers} />
+              ) : guide ? (
+                <PrayerFallback zone={guide.esolatZone} zoneName={guide.esolatZoneName} />
+              ) : null}
 
               {stations}
 
               {Array.isArray(page.facilities) ? (
                 <MasjidFacilities
+                  photosHidden={!!guide}
                   facilities={page.facilities}
                   catalogue={facilityCatalogue}
                   masjidName={m.name}

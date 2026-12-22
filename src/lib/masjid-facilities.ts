@@ -40,7 +40,7 @@ function facilityDate(value: string | null, monthOnly = false) {
   }).format(date)
 }
 
-export function facilityTrustLine(facility: PublicFacility) {
+export function facilityTrustLine(facility: PublicFacility, { photosHidden = false } = {}) {
   const { summary } = facility
   if (facility.state === 'masjid_verified') {
     const updated = facilityDate(summary.verifiedAt, true)
@@ -51,7 +51,9 @@ export function facilityTrustLine(facility: PublicFacility) {
   return [
     `Confirmed by ${summary.visitorConfirmations} ${summary.visitorConfirmations === 1 ? 'visitor' : 'visitors'}`,
     ...(summary.proofPhotos > 0
-      ? [`${summary.proofPhotos} ${summary.proofPhotos === 1 ? 'photo' : 'photos'}`]
+      ? [
+          `${summary.proofPhotos} ${summary.proofPhotos === 1 ? 'photo' : 'photos'}${photosHidden ? ' (not shown on this page)' : ''}`,
+        ]
       : []),
     ...(checked ? [`last checked ${checked}`] : []),
   ].join(' · ')

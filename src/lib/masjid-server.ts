@@ -1,11 +1,14 @@
 import { createServerFn } from '@tanstack/react-start'
-import { setResponseHeader } from '@tanstack/react-start/server'
+import { getRequestUrl, setResponseHeader } from '@tanstack/react-start/server'
 import { validPrayerTimes } from './masjid-format'
 import { validatePhotos } from './masjid-gallery'
 import { validateReviews } from './masjid-reviews'
 import { validEmbedKey } from './embed-map'
 import { validateRooms, validateVenueSummary, validateVenuePage } from './venue-rooms'
 import { getWorkerEnv } from './worker-env'
+import { prayersForToday, withoutRawPhotos } from './visual-directions'
+// Server-only records and holds: used only inside the handler below, so the client build drops them.
+import { guideViewFor, localPreview, previewFlag } from './visual-directions.server'
 import { stationPagesEnabled, validateNearestStations } from './stations'
 import { notFound, redirect } from '@tanstack/react-router'
 import {
@@ -20,6 +23,14 @@ import {
 function unavailable(): never {
   setResponseHeader('Cache-Control', 'no-store')
   throw new Error('JM_API_UNAVAILABLE')
+}
+/** The request URL, or '' when unavailable (then no local preview: fail closed). */
+function requestHref() {
+  try {
+    return getRequestUrl().href
+  } catch {
+    return ''
+  }
 }
 export const loadMasjid = createServerFn({ method: 'GET' })
   .inputValidator((data: { slug: string }) => data)
@@ -50,18 +61,26 @@ export const loadMasjid = createServerFn({ method: 'GET' })
       nearestStations: rawStations,
       ...rest
     } = r.body
-    const page = {
+    const validated = {
       ...rest,
       photos: validatePhotos(rawPhotos),
       ...(rawVenue !== undefined ? { venue: validateVenueSummary(rawVenue) } : {}),
       ...(rawRooms !== undefined ? { rooms: validateRooms(rawRooms) } : {}),
     }
+    // JM-075: the guide renders only when allowlisted AND its release holds are cleared, or in a
+    // local QA preview (flagged build on a loopback host). It then shows only its sanitized
+    // photos, so every raw photo URL is dropped before HTML, hydration data, og and JSON-LD.
+    const guidePreview = localPreview(requestHref(), previewFlag())
+    const guide = guideViewFor(validated.masjid.slug, env.VISUAL_DIRECTIONS_VENUES, guidePreview)
+    const page = guide ? withoutRawPhotos(validated) : validated
     return {
       page,
+      guide,
       reviews: validateReviews(rawReviews),
       // "Stesen terdekat" links to /stesen pages, so it shows only with STATION_PAGES_ENABLED="true" too.
       nearestStations: stationPagesEnabled(env) ? validateNearestStations(rawStations) : null,
-      prayers: times,
+      // A guide page never shows another day's times (cached across KL midnight): e-Solat instead.
+      prayers: guide ? prayersForToday(times, Date.now()) : times,
       ajk: env.MASJID_AJK_ENABLED === 'true',
       mapKey: validEmbedKey(env.GOOGLE_MAPS_EMBED_KEY),
       facilityCatalogue:
