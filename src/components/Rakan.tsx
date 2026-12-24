@@ -17,16 +17,18 @@ const examples = [
   ['03-Komuniti','Taja penghasilan cerita','Cerita yang diterbitkan dan jumlah klik jika diukur, bukan rekod lawatan individu.', 'Pembaca boleh menikmati cerita secara percuma. Penghargaan kepada penaja dipaparkan berasingan daripada isi cerita.'],
 ]
 
-function Enquiry({ topic }: { topic: string }) {
+const formats = ['Panduan lokasi surau', 'Tip komuniti', ...copy.ways.map(way => way.title)]
+
+function Enquiry({ topic, onTopic }: { topic: string; onTopic: (topic: string) => void }) {
   const [draft, setDraft] = useState('')
   const [fields, setFields] = useState(['','',''])
-  const labels = ['Jenama atau organisasi', 'Lokasi dan tarikh cadangan', 'Matlamat, bajet atau bentuk sumbangan']
-  const hints = ['Nama organisasi', 'Contoh: Shah Alam, Ramadan 2027', 'Apa yang anda harap dapat dicapai?']
+  const labels = ['Jenama atau organisasi', 'Lokasi dan tarikh cadangan', 'Satu perkara yang boleh disemak atau dikongsi']
+  const hints = ['Nama organisasi', 'Contoh: Kuala Lumpur, Januari', 'Contoh: aras surau dan laluan dari lif']
   const message = `Assalamualaikum Loqman, saya berminat untuk berbincang tentang kerjasama dengan Jejak Masjid.\nMinat: ${topic}\n${draft}`
   const encoded = encodeURIComponent(message)
   return <section className="contact" id="idea">
     <div className="eyebrow">HUBUNGI PENGASAS</div><h2>Ceritakan idea anda.</h2>
-    <p>Minat: <strong>{topic}</strong> · <a href="#ways-heading">Tukar</a></p>
+    <label>Minat<select value={topic} onChange={e=>{setDraft('');onTopic(e.target.value)}}>{formats.map(f=><option key={f}>{f}</option>)}</select></label>
     <p>Isi mana-mana ruangan yang sesuai. Semak mesej sebelum membukanya di WhatsApp atau e-mel. Tiada mesej dihantar secara automatik.</p>
     {labels.map((label,i) => {
       const Field = i === 2 ? 'textarea' : 'input'
@@ -45,28 +47,35 @@ function Enquiry({ topic }: { topic: string }) {
 
 export default function Rakan({ stats }: { stats: Stats | null }) {
   const [topic, select] = useState(0)
+  const [interest, setInterest] = useState(formats[0])
   return <><Header/><main id="main-content">
     <div className="jm-rakan"><div className="inner">
       <div className="hero"><div><div className="eyebrow">RAKAN KERJASAMA</div><h1>{copy.hero}</h1>
-        <p>Kami mencari penerbit yang ada cerita tempatan dan jenama yang ingin menaja penghasilannya. Ideanya, sesiapa pun boleh membaca secara percuma tanpa perlu daftar masuk di masjid.</p>
-        <p><strong>Masih di peringkat cadangan.</strong> Mari kita bentuk bersama.</p>
+        <p>“Surau dekat mana ya?” Kalau pasukan anda selalu terima soalan macam ini, jom buat satu panduan yang boleh disimpan.</p>
+        <p><strong>Tiada yuran untuk percubaan ini.</strong> Anda semak satu fakta. Kami sediakan satu kad. Selepas kedua-dua pihak setuju, kita masing-masing kongsi sekali.</p>
         <div className="row"><a className="btn" href="#idea">Bincang dengan Loqman ↓</a><a download href={partnerProfileUrl('ms')!}>{copy.pdf} ↓</a></div>
-      </div><div className="panel"><strong>646</strong><p>pengguna merekodkan kunjungan di Selangor, Kuala Lumpur atau Putrajaya.</p><hr/><p><b>438 daripada mereka</b> merekodkan kunjungan di lebih daripada satu lokasi di kawasan ini.</p><small>24 Nov – 23 Dis 2026 · Analisis Jejak Masjid<br/>Aktiviti direkodkan, bukan jaminan capaian.</small></div></div>
-      <section aria-labelledby="ways-heading"><div className="eyebrow">CONTOH KERJASAMA</div><h2 id="ways-heading">{copy.waysTitle}</h2>
-        <div className="choices">{copy.ways.map((w,i)=><button type="button" key={w.title} aria-pressed={topic===i} onClick={()=>select(i)}>{w.title}</button>)}</div>
+      </div><div className="panel"><div className="eyebrow">CONTOH PANDUAN JM</div><strong>LRT Masjid Jamek</strong><p>Turun di sini? Lihat pilihan masjid dan surau untuk persinggahan anda.</p><a className="btn" href="/stesen/masjid-jamek">Lihat panduan stesen →</a><small>Panduan sedia ada, bukan kerjasama rasmi.</small></div></div>
+      <section id="panduan"><h2>Anda tentukan soalan.</h2>
+        <p><b>Pengurusan lokasi:</b> semak aras, tanda arah dan laluan dari lif. Pembetulan maklumat sentiasa percuma, walaupun tanpa kerjasama.</p>
+        <p><b>Projek komuniti:</b> semak satu tip praktikal. Kami pautkan pembaca kepada rujukan asal anda.</p>
+        <p><b>Kedai buku atau penerbit:</b> cadangkan satu judul untuk pembaca yang ingin tahu kisah di sebalik sebuah masjid.</p>
+        <p>Kita setujui fakta, kredit, pautan, saluran dan tarikh secara bertulis. Selepas tujuh hari, kita semak siaran serta jumlah klik jika tersedia. Tiada janji capaian atau jualan.</p>
+      </section>
+      <section aria-labelledby="ways-heading"><div className="eyebrow">IDEA LANJUTAN</div><h2 id="ways-heading">Satu masjid, satu cerita.</h2><p><strong>Masih di peringkat cadangan.</strong> Contoh dalam aplikasi ini berasingan daripada percubaan kad percuma.</p>
+        <div className="choices">{copy.ways.map((w,i)=><button type="button" key={w.title} aria-pressed={topic===i} onClick={()=>{select(i);setInterest(w.title)}}>{w.title}</button>)}</div>
         {copy.ways.map((w,i)=>{const [image,title,metric,reader]=examples[i];return <article key={image} hidden={topic!==i}>
           <div className="showcase"><img loading="lazy" width="1080" height="1350" src={`/rakan-2026/${image}.png`} alt={`Konsep ${w.title} pada skrin utama Jejak Masjid, belum dalam aplikasi`}/>
           <div><div className="card"><h3>{title}</h3><p>{w.body}</p><b>Ukuran yang dicadangkan</b><p>{metric}</p></div>
           <details><summary>Contoh pengalaman pembaca</summary><p>{reader}</p>{i!==2 && <small><a href="https://rolkl.jwp.gov.my/ms/posts/masjid-jamek">Sumber sejarah: River of Life</a></small>}</details></div></div>
         </article>})}<p><small>Contoh untuk perbincangan. Pelaksanaan tertakluk kepada persetujuan dan ketersediaan fungsi.</small></p>
       </section>
-      <section><h2>Apa yang boleh dilaporkan?</h2><p>Dalam cabaran Jejak Masjid pada 9–30 November 2026, <b>761 daripada 1,013 peserta</b> merekodkan sekurang-kurangnya satu kunjungan selepas menyertai cabaran. Daripada 761 itu, <b>616</b> kembali pada hari berbeza.</p>
+      <section><h2>Apa yang boleh dilaporkan?</h2><p>Dalam analisis 24 Nov – 23 Dis 2026, 646 pengguna merekodkan kunjungan di Selangor, Kuala Lumpur atau Putrajaya. Daripada jumlah itu, 438 di lebih daripada satu lokasi di kawasan ini. Ini bukan jaminan capaian.</p><p>Dalam cabaran Jejak Masjid pada 9–30 November 2026, <b>761 daripada 1,013 peserta</b> merekodkan sekurang-kurangnya satu kunjungan selepas menyertai cabaran. Daripada 761 itu, <b>616</b> kembali pada hari berbeza.</p>
         <details><summary>Bagaimana angka ini dikira?</summary><p>Analisis profil unik dengan rekod daftar masuk lengkap sekurang-kurangnya 10 minit dan daftar keluar berdekatan. Rekod demo, rekod dimasukkan kemudian dan lokasi bertanda simulasi dikecualikan. Kunjungan boleh berlaku di lokasi yang sama. Tarikh mengikut waktu Malaysia.</p><p>Ini aktiviti selepas penyertaan, bukan bukti ibadah atau kesan tajaan. Angka kajian bertarikh ini berbeza daripada statistik platform yang dikemas kini secara berkala di bawah.</p></details>
         <details><summary>Adakah penaja menerima maklumat individu?</summary><p>Tidak. Laporan penaja hanya menunjukkan jumlah keseluruhan. Kumpulan kecil dilindungi dan rekod lawatan peribadi tidak dikongsi. Tiada nilai tunai atau ganjaran untuk ibadah.</p></details>
-        <details><summary>Bagaimana dengan yuran?</summary><p>Kita boleh bincang pertukaran promosi atau kempen berbayar. {copy.stepsNote}</p></details>
+        <details><summary>Bagaimana dengan yuran?</summary><p>Percubaan satu kad ini tanpa yuran. Kempen khas memerlukan perbincangan berasingan. {copy.stepsNote}</p></details>
       </section>
       <section><h2>{copy.stepsTitle}</h2><ol>{copy.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
-      <Enquiry topic={copy.ways[topic].title}/>
+      <Enquiry topic={interest} onTopic={setInterest}/>
       <h2>{copy.whoTitle}</h2><p>{copy.who}</p>
     </div></div>
     <PublicStats locale="ms" stats={stats} summary/>

@@ -27,7 +27,7 @@ export function operatorLine(locale: Locale) {
  * Partner profile PDFs. Only the Malay sheet is available.
  * While a value is empty the download button is hidden rather than linked to a 404.
  */
-export const PARTNER_PROFILE_PDF: Record<Locale, string> = { ms: '/rakan-2026/JM-Rakan.pdf', en: '' }
+export const PARTNER_PROFILE_PDF: Record<Locale, string> = { ms: '/rakan-2026/Panduan-JM.pdf', en: '' }
 
 export const partnerProfileUrl = (locale: Locale, files: Record<Locale, string> = PARTNER_PROFILE_PDF) => {
   const url = files[locale].trim()
@@ -46,10 +46,10 @@ export const PRINCIPLES: Record<Locale, readonly { name: string; body: string }[
     { name: 'Tepat', body: 'Sebelum kempen bermula, kami tunjukkan negeri tempat pengunjung kami bersolat, supaya anda boleh menilai kesesuaiannya.' },
   ],
   en: [
-    { name: 'Hadir · Real presence', body: 'A campaign visit counts only after 15 minutes at the masjid, so every number means someone stayed, not just passed by.' },
-    { name: 'Mudah · Easy to run', body: 'You set the goal and the prizes. We set up the campaign in the app, run it and send you the totals.' },
-    { name: 'Jujur · Trustworthy', body: 'Every campaign visit is checked at the masjid, and doubtful ones are reviewed before they count. Every figure we publish carries a date, and small numbers are hidden.' },
-    { name: 'Tepat · The right audience', body: 'Before a campaign starts, we show you which states our visitors pray in, so you can judge the fit.' },
+    { name: 'Hadir · Useful on arrival', body: 'A reader should be able to use the guide without checking in or disclosing a location.' },
+    { name: 'Mudah · Simple to try', body: 'One question, one draft and one agreed share each. No platform integration is required.' },
+    { name: 'Jujur · Transparent', body: 'We credit contributions, label sponsorship and distinguish examples from live programmes.' },
+    { name: 'Tepat · Accurate', body: 'We check directions with the people who know the location. No partner can buy a ranking or a verification label.' },
   ],
 }
 

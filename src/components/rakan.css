@@ -10,10 +10,15 @@ h2{font-size:clamp(30px,4vw,43px)}
 small{font-size:13px;line-height:1.48;display:block}
 .eyebrow{font:bold 12px system-ui;letter-spacing:2px;color:#75500a}
 .panel{background:#004c46;color:white;border-radius:170px 170px 24px 24px;text-align:center;padding:53px 28px 27px;max-width:420px;margin:auto}
-.panel strong{font:68px Georgia;color:#ffda8e}
+
 .panel p{margin:4px 0 14px}
 .panel small{color:#d6ede6}
-.panel hr{border:0;border-top:1px solid #ffffff42}
+.panel .eyebrow{color:#b2f4eb;letter-spacing:1px;margin:8px 0 15px}
+.panel .btn{background:#e1f8ef;color:#003130;margin:5px 0 16px}
+.panel strong{font:600 clamp(29px,3vw,42px)/1.1 Georgia;display:block;max-width:14ch;margin:auto;color:#fff3d8}
+.contact select{display:block;width:100%;min-height:46px;margin:6px 0 14px;padding:9px;background:white;color:#073e3b;font:16px system-ui;border:1px solid #9fbcb4;border-radius:12px;color-scheme:light}
+#panduan{padding:clamp(18px,4vw,36px);border-radius:24px;background:#e7f2eb}
+#panduan h2{margin-top:0}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
 button{background:#e5eee8;color:#064741}
 button[aria-pressed=true]{background:#00655b;color:white}
@@ -28,7 +33,7 @@ label{font-size:15px;font-weight:600}
 #msg{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px;border-radius:12px}
 @media(max-width:750px){.hero{grid-template-columns:1fr;margin:10px 0 30px}
 .panel{border-radius:24px;padding:24px}
-.panel strong{font-size:52px}
+.panel strong{font-size:32px}
 button{padding:11px 13px}
 .contact{padding:19px}
 }

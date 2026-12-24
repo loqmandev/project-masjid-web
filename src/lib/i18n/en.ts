@@ -43,7 +43,7 @@ export const en = {
     external: 'External site',
     cards: [
       { id: 'app', name: 'Jejak Masjid', label: 'The free app', line: 'Remember where you prayed.', text: 'Find masjid and surau nearby, check prayer times, and keep a personal passport of every place you have prayed. Free for everyone, and your visit record stays private.', cta: 'Download' },
-      { id: 'partners', name: 'Campaigns with partners', label: 'For mosques, institutions and brands', line: '', text: 'Sponsored challenges, mosque campaigns and educational or heritage programmes in the app that bring more people to the masjid. Partners get reports with totals, never individual data.', cta: 'Work with us' },
+      { id: 'partners', name: 'Visitor guides with partners', label: 'For mosques, institutions and brands', line: '', text: 'Start with one free card: a local tip, directions or a story. You check the facts, we prepare the card, and we both share the approved version.', cta: 'Work with us' },
       { id: 'shop', name: 'Jejak Masjid Shop', label: 'Official merchandise', line: '', text: 'Prayer mats, clothing, fragrances, books and mosque souvenirs from sellers vetted by Jejak Masjid. Pay and track orders in the app.', cta: 'Visit the shop' },
     ],
   },
@@ -68,7 +68,7 @@ export const en = {
     intro: 'Have an idea that could bring us closer to the mosque? We’re open to discussing it.',
     cards: [
       { title: 'Islamic organisations & NGOs', body: 'Explore ideas for community challenges or events that invite people to come together.' },
-      { title: 'Brands & sponsors', body: 'Discuss suitable Featured sponsored slots on Home or prizes for challenges.' },
+      { title: 'Brands & sponsors', body: 'Help visitors find the surau. Check one detail and share a useful guide with us.' },
       { title: 'Media & researchers', body: 'Get in touch with stories, data or research ideas about the community.' },
     ],
     bandTitle: 'Collaborate with us', contact: 'Email us', subject: 'Jejak Masjid collaboration', whatsapp: 'WhatsApp us', copy: 'Copy email', copied: 'Email copied.', select: 'Email selected. Copy this text manually.',

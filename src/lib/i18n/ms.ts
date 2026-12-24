@@ -41,7 +41,7 @@ export const ms = {
     external: 'Pautan luar',
     cards: [
       { id: 'app', name: 'Jejak Masjid', label: 'Aplikasi percuma', line: 'Ingat di mana anda pernah solat.', text: 'Cari masjid dan surau berdekatan, semak waktu solat, dan simpan pasport peribadi bagi setiap tempat anda singgah solat. Percuma untuk semua, dan rekod kunjungan anda kekal peribadi.', cta: 'Muat turun' },
-      { id: 'partners', name: 'Kempen bersama rakan kongsi', label: 'Untuk masjid, institusi dan jenama', line: '', text: 'Cabaran tajaan, kempen masjid dan program pendidikan atau warisan dalam aplikasi, yang membawa lebih ramai orang ke masjid. Rakan kongsi menerima laporan jumlah keseluruhan, bukan data individu.', cta: 'Bekerjasama dengan kami' },
+      { id: 'partners', name: 'Panduan bersama rakan kongsi', label: 'Untuk masjid, institusi dan jenama', line: '', text: 'Mulakan dengan satu kad percuma: tip, arah ke surau atau cerita tempatan. Anda semak fakta, kami sediakan kad dan kita kongsi selepas dipersetujui.', cta: 'Bekerjasama dengan kami' },
       { id: 'shop', name: 'Jejak Masjid Shop', label: 'Barangan rasmi', line: '', text: 'Sejadah, pakaian, wangian, buku dan cenderamata masjid daripada penjual yang disemak oleh Jejak Masjid. Bayar dan jejak pesanan dalam aplikasi.', cta: 'Ke kedai' },
     ],
   },
@@ -66,7 +66,7 @@ export const ms = {
     intro: 'Ada idea yang boleh membawa kita lebih dekat dengan masjid? Kami terbuka untuk berbincang.',
     cards: [
       { title: 'Organisasi Islam & NGO', body: 'Terokai idea untuk cabaran komuniti atau acara yang mengajak orang hadir bersama.' },
-      { title: 'Jenama & penaja', body: 'Bincangkan slot tajaan Featured di Home atau hadiah cabaran yang sesuai.' },
+      { title: 'Jenama & penaja', body: 'Bantu pengunjung mencari surau. Semak satu fakta dan kongsi panduan bersama kami.' },
       { title: 'Media & penyelidik', body: 'Hubungi kami untuk pertanyaan, cerita, data atau idea penyelidikan berkaitan komuniti.' },
     ],
     bandTitle: 'Kolaborasi', contact: 'E-mel kami', subject: 'Kolaborasi Jejak Masjid', whatsapp: 'WhatsApp kami', copy: 'Salin e-mel', copied: 'E-mel disalin.', select: 'E-mel dipilih. Salin teks ini secara manual.',

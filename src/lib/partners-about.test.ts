@@ -83,6 +83,9 @@ describe('Partners page', () => {
     const copy = PARTNERS_COPY[locale].partners
     const { container } = render(createElement(Partners, { locale, stats }))
     expect(container.querySelector('h1')!.textContent).toBe(copy.hero)
+    expect(container.querySelector('a[href="/stesen/masjid-jamek"]')).toBeTruthy()
+    expect(container.textContent).not.toMatch(/which states our visitors pray in|We set up the challenge|15 minutes at the masjid/)
+
     expect(container.querySelectorAll('ol > li')).toHaveLength(4)
     expect(container.textContent).toContain(copy.who)
     expect(container.textContent).toContain(copy.closing)
@@ -91,7 +94,9 @@ describe('Partners page', () => {
     if (locale === 'ms') {
       expect(container.textContent).toContain('Masih di peringkat cadangan')
       expect(container.textContent).toContain('rekod lawatan peribadi tidak dikongsi')
-      expect(container.querySelector('a[download]')?.getAttribute('href')).toBe('/rakan-2026/JM-Rakan.pdf')
+      expect(container.querySelector('a[download]')?.getAttribute('href')).toBe('/rakan-2026/Panduan-JM.pdf')
+      expect(container.textContent).toContain('Tiada yuran untuk percubaan ini')
+      expect(container.querySelector('select')?.value).toBe('Panduan lokasi surau')
       expect(container.querySelectorAll('button[aria-pressed]')).toHaveLength(3)
       expect(container.querySelector('a[href*="?text="]')).toBeNull()
     } else {
