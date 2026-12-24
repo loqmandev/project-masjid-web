@@ -1,3 +1,4 @@
+import Rakan from './Rakan'
 import Header from './Header'
 import Footer from './Footer'
 import { Container } from './ui/Section'
@@ -19,6 +20,7 @@ export function partnersHead(locale: Locale) {
 const button = 'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-sm font-semibold'
 
 export default function Partners({ locale, stats = null }: { locale: Locale; stats?: Stats | null }) {
+  if (locale === 'ms') return <Rakan stats={stats} />
   const copy = partnersCopy(locale).partners
   const pdf = partnerProfileUrl(locale)
   return <><Header /><main id="main-content">

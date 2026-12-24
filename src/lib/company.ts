@@ -24,10 +24,10 @@ export function operatorLine(locale: Locale) {
 }
 
 /**
- * Partner profile PDFs. PLACEHOLDER: the owner has not supplied the two files yet.
+ * Partner profile PDFs. Only the Malay sheet is available.
  * While a value is empty the download button is hidden rather than linked to a 404.
  */
-export const PARTNER_PROFILE_PDF: Record<Locale, string> = { ms: '', en: '' }
+export const PARTNER_PROFILE_PDF: Record<Locale, string> = { ms: '/rakan-2026/JM-Rakan.pdf', en: '' }
 
 export const partnerProfileUrl = (locale: Locale, files: Record<Locale, string> = PARTNER_PROFILE_PDF) => {
   const url = files[locale].trim()
