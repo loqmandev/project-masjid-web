@@ -41,7 +41,7 @@ export const ms = {
     external: 'Pautan luar',
     cards: [
       { id: 'app', name: 'Jejak Masjid', label: 'Aplikasi percuma', line: 'Ingat di mana anda pernah solat.', text: 'Cari masjid dan surau berdekatan, semak waktu solat, dan simpan pasport peribadi bagi setiap tempat anda singgah solat. Percuma untuk semua, dan rekod kunjungan anda kekal peribadi.', cta: 'Muat turun' },
-      { id: 'partners', name: 'Panduan bersama rakan kongsi', label: 'Untuk masjid, institusi dan jenama', line: '', text: 'Mulakan dengan satu kad percuma: tip, arah ke surau atau cerita tempatan. Anda semak fakta, kami sediakan kad dan kita kongsi selepas dipersetujui.', cta: 'Bekerjasama dengan kami' },
+      { id: 'partners', name: 'Rakan kerjasama', label: 'Untuk masjid, institusi dan jenama', line: '', text: 'Terokai cadangan Misi 100,000 KM dan pilih cara jenama atau komuniti anda boleh terlibat melalui kempen, produk, kandungan atau teknologi.', cta: 'Bekerjasama dengan kami' },
       { id: 'shop', name: 'Jejak Masjid Shop', label: 'Barangan rasmi', line: '', text: 'Sejadah, pakaian, wangian, buku dan cenderamata masjid daripada penjual yang disemak oleh Jejak Masjid. Bayar dan jejak pesanan dalam aplikasi.', cta: 'Ke kedai' },
     ],
   },
@@ -87,7 +87,7 @@ export const ms = {
     intro: 'Ada idea yang boleh membawa kita lebih dekat dengan masjid? Kami terbuka untuk berbincang.',
     cards: [
       { title: 'Organisasi Islam & NGO', body: 'Terokai idea untuk cabaran komuniti atau acara yang mengajak orang hadir bersama.' },
-      { title: 'Jenama & penaja', body: 'Bantu pengunjung mencari surau. Semak satu fakta dan kongsi panduan bersama kami.' },
+      { title: 'Jenama & penaja', body: 'Bincang kempen bersama, tajaan produk atau program komuniti.' },
       { title: 'Media & penyelidik', body: 'Hubungi kami untuk pertanyaan, cerita, data atau idea penyelidikan berkaitan komuniti.' },
     ],
     bandTitle: 'Kolaborasi', contact: 'E-mel kami', subject: 'Kolaborasi Jejak Masjid', whatsapp: 'WhatsApp kami', copy: 'Salin e-mel', copied: 'E-mel disalin.', select: 'E-mel dipilih. Salin teks ini secara manual.',
