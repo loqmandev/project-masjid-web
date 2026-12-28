@@ -151,14 +151,14 @@ const PrivacyPolicyMs = () => {
         </ul>
         <p>
           Bagi tujuan pengesahan Google OAuth, kami menyatakan dengan jelas bahawa:
-          <ul>
-            <li>Kami hanya mengakses alamat e-mel dan maklumat profil asas anda (nama, gambar profil) untuk memudahkan pendaftaran akaun dan log masuk anda.</li>
-            <li>Kami tidak memindahkan data ini kepada mana-mana pihak ketiga lain.</li>
-            <li>Kami tidak menggunakan data ini untuk pengiklanan yang diperibadikan.</li>
-            <li>Kami tidak menjual data pengguna.</li>
-            <li>Kami hanya menggunakan data ini untuk menyediakan fungsi teras Jejak Masjid, iaitu membantu anda merekod dan mengingati kunjungan anda ke masjid.</li>
-          </ul>
         </p>
+        <ul>
+          <li>Kami hanya mengakses alamat e-mel dan maklumat profil asas anda (nama, gambar profil) untuk memudahkan pendaftaran akaun dan log masuk anda.</li>
+          <li>Kami tidak memindahkan data ini kepada mana-mana pihak ketiga lain.</li>
+          <li>Kami tidak menggunakan data ini untuk pengiklanan yang diperibadikan.</li>
+          <li>Kami tidak menjual data pengguna.</li>
+          <li>Kami hanya menggunakan data ini untuk menyediakan fungsi teras Jejak Masjid, iaitu membantu anda merekod dan mengingati kunjungan anda ke masjid.</li>
+        </ul>
 
         <h2>6. Keselamatan Data</h2>
         <p>

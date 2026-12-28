@@ -57,6 +57,12 @@ describe('privacy policy accuracy', () => {
       expect(markup).toMatch(/<p id="travel-mode"><strong>Travel Mode\.<\/strong>/)
     }
   })
+  it('puts no list inside a paragraph: browsers move it out and React then reports error 418', () => {
+    for (const component of [PrivacyPolicy, PrivacyPolicyMs]) {
+      const markup = renderToStaticMarkup(createElement(component))
+      expect(markup.split('<p').slice(1).filter(part => /<(ul|ol|div|table|h[1-6])\b/.test(part.split('</p>')[0]))).toEqual([])
+    }
+  })
   it('keeps the two language versions in the same section structure', () => {
     const headings = (component: () => unknown, tag: string) =>
       (renderToStaticMarkup(createElement(component as never)).match(new RegExp(`<${tag}>`, 'g')) ?? []).length

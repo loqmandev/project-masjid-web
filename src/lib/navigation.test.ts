@@ -90,3 +90,12 @@ it('links the contribution page from the top bar and the mobile menu on every pa
     unmount()
   }
 })
+
+it('gives Malay blog readers the Malay top bar and contribution page', () => {
+  for (const path of ['/blog', '/blog/', '/blog/masjid-dekat-stesen-lrt-mrt-ktm']) {
+    const { container, unmount } = render(createElement(HeaderContent, { path }))
+    expect(container.querySelector('.header-navigation a[href="/sokong"]')?.textContent).toBe('Sokong kami')
+    expect(container.querySelector('a[href="/en/support-us"]')).toBeNull()
+    unmount()
+  }
+})

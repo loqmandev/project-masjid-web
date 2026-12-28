@@ -19,6 +19,8 @@ describe('route languages and dictionaries', () => {
     expect(localeForPath('/ajk')).toBe('en')
     expect(localeForPath('/privacy')).toBe('en')
     expect(localeForPath('/privasi')).toBe('ms')
+    for (const path of ['/blog', '/blog/', '/blog/any-post']) expect(localeForPath(path)).toBe('ms')
+    expect(localeForPath('/bloggers')).toBe('en')
   })
   it('round-trips only pages with actual language twins', () => {
     for (const path of ['/', '/en', '/rakan', '/en/partners', '/tentang', '/en/about', '/privacy', '/privasi', '/sokong', '/en/support-us']) expect(twinForPath(twinForPath(path)!)).toBe(path)

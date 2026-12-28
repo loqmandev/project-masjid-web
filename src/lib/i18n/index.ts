@@ -14,15 +14,17 @@ export const PRIVACY_ALTERNATES = { ms: '/privasi', en: '/privacy' } as const
 export const LEGACY_COLLABORATION_REDIRECTS = { '/kolaborasi': '/rakan', '/en/collaboration': '/en/partners' } as const
 const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang', '/privasi', '/sokong'])
 
+// Blog posts (JM-006) are written in Malay and have no English version.
+const isBlog = (path: string) => path === '/blog' || path.startsWith('/blog/')
+
 export function localeForPath(path: string): Locale {
   path = path.replace(/\/+$/, '') || '/'
-  return MS_PATHS.has(path) ? 'ms' : 'en'
+  return MS_PATHS.has(path) || isBlog(path) ? 'ms' : 'en'
 }
 
 export function htmlLangForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
-  // Blog posts (JM-006) are written in Malay.
-  if (path === '/blog' || path.startsWith('/blog/')) return 'ms'
+  if (isBlog(path)) return 'ms'
   if (MS_PATHS.has(path)) return 'ms'
   if (path === '/en' || path === '/en/partners' || path === '/en/about' || path === '/en/support-us') return 'en'
   // JM Wishlist pages (JM-008) are written in Malay.

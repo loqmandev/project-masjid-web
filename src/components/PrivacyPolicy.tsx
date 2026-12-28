@@ -150,14 +150,14 @@ const PrivacyPolicy = () => {
         </ul>
         <p>
           For Google OAuth verification purposes, we explicitly state that:
-          <ul>
-            <li>We only access your email address and basic profile information (name, profile picture) to facilitate your account creation and login experience.</li>
-            <li>We do not transfer this data to any other third parties.</li>
-            <li>We do not use this data for personalized advertising.</li>
-            <li>We do not sell user data.</li>
-            <li>We only use the data to provide the core functionality of Jejak Masjid, which is to help you track and remember your mosque visits.</li>
-          </ul>
         </p>
+        <ul>
+          <li>We only access your email address and basic profile information (name, profile picture) to facilitate your account creation and login experience.</li>
+          <li>We do not transfer this data to any other third parties.</li>
+          <li>We do not use this data for personalized advertising.</li>
+          <li>We do not sell user data.</li>
+          <li>We only use the data to provide the core functionality of Jejak Masjid, which is to help you track and remember your mosque visits.</li>
+        </ul>
 
         <h2>6. Data Security</h2>
         <p>
