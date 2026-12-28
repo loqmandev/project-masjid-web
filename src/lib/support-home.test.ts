@@ -36,7 +36,7 @@ describe('contribution page', () => {
       expect(section).not.toContain('gate.chip-in.asia')
       const footer = renderToStaticMarkup(createElement(Footer))
       expect(footer).toContain(`href="${path}"`)
-      expect(footer).toContain('href="/support"')
+      expect(footer).toContain(`<a href="/support">${locale === 'ms' ? 'Bantuan' : 'Help'}</a>`)
     })
   }
   it('keeps the shared #sokong homepage links working with a banner that leads to the page, and no second form', () => {
