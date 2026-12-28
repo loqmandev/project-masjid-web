@@ -6,6 +6,7 @@ import Reviews from './Reviews'
 import Media from './Media'
 import Ecosystem from './Ecosystem'
 import Faq from './Faq'
+import DevelopmentSupport from './DevelopmentSupport'
 import Cta from './Cta'
 import Footer from './Footer'
 import PublicStats from './PublicStats'
@@ -21,8 +22,8 @@ export function homepageHead(locale: Locale) {
   return seo({ title, description, path: HOME_ALTERNATES[locale], alternates: HOME_ALTERNATES })
 }
 
-export default function Homepage({ locale, stats = null }: { locale: Locale; stats?: Stats | null }) {
-  return <><Header /><main id="main-content"><Hero locale={locale} /><TrustStrip locale={locale} /><PublicStats locale={locale} stats={stats} /><Features locale={locale} /><Reviews locale={locale} /><BlogTeaser locale={locale} /><Media locale={locale} /><CollaborationBand locale={locale} /><Ecosystem locale={locale} /><Faq locale={locale} /><Cta locale={locale} /></main><Footer />
+export default function Homepage({ locale, stats = null, chipEnabled = false }: { locale: Locale; stats?: Stats | null; chipEnabled?: boolean }) {
+  return <><Header /><main id="main-content"><Hero locale={locale} /><TrustStrip locale={locale} /><PublicStats locale={locale} stats={stats} /><Features locale={locale} /><Reviews locale={locale} /><BlogTeaser locale={locale} /><Media locale={locale} /><CollaborationBand locale={locale} /><Ecosystem locale={locale} /><DevelopmentSupport locale={locale} enabled={chipEnabled} /><Faq locale={locale} /><Cta locale={locale} /></main><Footer />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData(t(locale).faq.items)) }} />
   </>
 }

@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jejak-masjid",
+  "ratelimits": [
+    { "name": "SUPPORT_CHIP_LIMITER", "namespace_id": "2082001", "simple": { "limit": 6, "period": 60 } }
+  ],
   "compatibility_date": "2025-09-02",
   "compatibility_flags": [
     "nodejs_compat"

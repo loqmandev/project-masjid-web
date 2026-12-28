@@ -1,13 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import Homepage, { homepageHead } from '@/components/Homepage'
-import { loadPublicStats } from '@/lib/public-stats-server'
+import { loadHomepage } from '@/lib/homepage-server'
 
 export const Route = createFileRoute('/en')({
-  loader: () => loadPublicStats(),
+  loader: () => loadHomepage(),
   head: () => homepageHead('en'),
   component: HomePage,
 })
 
 function HomePage() {
-  return <Homepage locale="en" stats={Route.useLoaderData()} />
+  const { stats, chipEnabled } = Route.useLoaderData()
+  return <Homepage locale="en" stats={stats} chipEnabled={chipEnabled} />
 }

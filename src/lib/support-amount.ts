@@ -1,0 +1,25 @@
+export const supportPresets = ['5', '10', '20', '50', '100'] as const
+export const minimumSen = 500
+
+/** One source of truth for both the amount picker and the Worker. Never round a contribution. */
+export function amountInSen(raw: unknown): number | null {
+  if (typeof raw !== 'string' || raw.length > 32) return null
+  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(raw)
+  if (!match) return null
+  const sen = Number(match[1] + (match[2] ?? '').padEnd(2, '0'))
+  return Number.isSafeInteger(sen) && sen >= minimumSen ? sen : null
+}
+
+export function formatRinggit(sen: number) {
+  const digits = String(sen)
+  const suffix = digits.endsWith('00') ? '' : `.${digits.slice(-2)}`
+  return `RM${digits.slice(0, -2)}${suffix}`
+}
+
+/** Provider-hosted checkout only, no credentials, user-supplied domains or redirects. */
+export const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i
+export function isChipCheckout(value: unknown): value is string {
+  if (typeof value !== 'string') return false
+  const id = value.split('/')[4]
+  return !!id && uuid.test(id) && value === `https://gate.chip-in.asia/p/${id}/`
+}

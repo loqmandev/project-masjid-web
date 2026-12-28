@@ -36,6 +36,7 @@ import { Route as EnPartnersRouteImport } from './routes/en_.partners'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
 import { Route as EnAboutRouteImport } from './routes/en_.about'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ApiDevelopmentSupportRouteImport } from './routes/api.development-support'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
 import { Route as DotwellKnownAppleAppSiteAssociationRouteImport } from './routes/[.]well-known.apple-app-site-association'
 import { Route as WishlistStesenSlugRouteImport } from './routes/wishlist.stesen.$slug'
@@ -179,6 +180,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDevelopmentSupportRoute = ApiDevelopmentSupportRouteImport.update({
+  id: '/api/development-support',
+  path: '/api/development-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotwellKnownAssetlinksDotjsonRoute =
   DotwellKnownAssetlinksDotjsonRouteImport.update({
     id: '/.well-known/assetlinks.json',
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
+  '/api/development-support': typeof ApiDevelopmentSupportRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
+  '/api/development-support': typeof ApiDevelopmentSupportRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/tos': typeof TosRoute
   '/.well-known/apple-app-site-association': typeof DotwellKnownAppleAppSiteAssociationRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
+  '/api/development-support': typeof ApiDevelopmentSupportRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en_/about': typeof EnAboutRoute
   '/en_/collaboration': typeof EnCollaborationRoute
@@ -345,6 +354,7 @@ export interface FileRouteTypes {
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
+    | '/api/development-support'
     | '/blog/$slug'
     | '/en/about'
     | '/en/collaboration'
@@ -381,6 +391,7 @@ export interface FileRouteTypes {
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
+    | '/api/development-support'
     | '/blog/$slug'
     | '/en/about'
     | '/en/collaboration'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/tos'
     | '/.well-known/apple-app-site-association'
     | '/.well-known/assetlinks.json'
+    | '/api/development-support'
     | '/blog/$slug'
     | '/en_/about'
     | '/en_/collaboration'
@@ -454,6 +466,7 @@ export interface RootRouteChildren {
   TosRoute: typeof TosRoute
   DotwellKnownAppleAppSiteAssociationRoute: typeof DotwellKnownAppleAppSiteAssociationRoute
   DotwellKnownAssetlinksDotjsonRoute: typeof DotwellKnownAssetlinksDotjsonRoute
+  ApiDevelopmentSupportRoute: typeof ApiDevelopmentSupportRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnCollaborationRoute: typeof EnCollaborationRoute
@@ -665,6 +678,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/development-support': {
+      id: '/api/development-support'
+      path: '/api/development-support'
+      fullPath: '/api/development-support'
+      preLoaderRoute: typeof ApiDevelopmentSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/assetlinks.json': {
       id: '/.well-known/assetlinks.json'
       path: '/.well-known/assetlinks.json'
@@ -735,6 +755,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotwellKnownAppleAppSiteAssociationRoute:
     DotwellKnownAppleAppSiteAssociationRoute,
   DotwellKnownAssetlinksDotjsonRoute: DotwellKnownAssetlinksDotjsonRoute,
+  ApiDevelopmentSupportRoute: ApiDevelopmentSupportRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnCollaborationRoute: EnCollaborationRoute,

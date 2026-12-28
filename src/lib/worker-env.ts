@@ -14,6 +14,11 @@ export type WebEnv = AssociationEnv & {
   GOOGLE_MAPS_EMBED_KEY?: string
   /** About page (/tentang, /en/about): built but unpublished. Exactly "true" = on; absent/other = 404. */
   ABOUT_PAGE_ENABLED?: string
+  // Dedicated development-support configuration; never the Shop account or a browser key.
+  SUPPORT_CHIP_MODE?: string
+  SUPPORT_CHIP_BRAND_ID?: string
+  SUPPORT_CHIP_SECRET?: string
+  SUPPORT_CHIP_LIMITER?: { limit(input: { key: string }): Promise<{ success: boolean }> }
   JM_API_BASE?: string
   JM_API?: { fetch(request: Request): Promise<Response> }
 }

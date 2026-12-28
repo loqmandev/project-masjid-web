@@ -29,6 +29,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-deep-muted">
               <li><a href={APP_STORE_URL} className="hover:text-deep-foreground">App Store</a></li>
               <li><a href={PLAY_STORE_URL} className="hover:text-deep-foreground">Google Play</a></li>
+              <li><a href={locale === 'ms' ? '/#sokong' : '/en#sokong'} className="hover:text-deep-foreground">{copy.development.link}</a></li>
               <li><a href="/download" className="hover:text-deep-foreground">{copy.nav.download}</a></li>
             </ul>
           </nav>

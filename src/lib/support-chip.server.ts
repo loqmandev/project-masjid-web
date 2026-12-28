@@ -1,0 +1,100 @@
+import { amountInSen, isChipCheckout, uuid } from './support-amount'
+import { HOME_ALTERNATES } from './i18n'
+import { SITE } from './site'
+import type { WebEnv } from './worker-env'
+
+const purchaseUrl = 'https://gate.chip-in.asia/api/v1/purchases/'
+const maxBodyBytes = 1024
+const reply = (status: number, checkout?: string) => Response.json(checkout ? { checkout } : { error: true }, {
+  status, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' },
+})
+
+export function chipConfigured(env: WebEnv) {
+  return (env.SUPPORT_CHIP_MODE === 'live' || env.SUPPORT_CHIP_MODE === 'test') &&
+    !!env.SUPPORT_CHIP_SECRET && !/\s/.test(env.SUPPORT_CHIP_SECRET) &&
+    uuid.test(env.SUPPORT_CHIP_BRAND_ID ?? '') && typeof env.SUPPORT_CHIP_LIMITER?.limit === 'function'
+}
+
+function allowedHost(env: WebEnv, url: URL) {
+  return env.SUPPORT_CHIP_MODE === 'test' ? ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    : [SITE.url, 'https://www.jejakmasjid.my'].includes(url.origin)
+}
+
+export function supportEnabled(env: WebEnv, url: URL) {
+  return allowedHost(env, url) && chipConfigured(env)
+}
+
+// Bound streamed bodies too; Content-Length can be absent on a Worker.
+async function readBody(request: Request) {
+  const reader = request.body?.getReader()
+  if (!reader) return null
+  const buffer = new Uint8Array(maxBodyBytes)
+  let length = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (length + value.byteLength > maxBodyBytes) {
+        void reader.cancel().catch(() => {})
+        return null
+      }
+      buffer.set(value, length)
+      length += value.byteLength
+    }
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, length))) as unknown
+  } catch {
+    return null
+  }
+}
+
+export async function supportPurchase(
+  request: Request, env: WebEnv, send: (url: string, init: RequestInit) => Promise<Response> = fetch,
+): Promise<Response> {
+  if (request.method !== 'POST') return reply(405)
+  const url = new URL(request.url)
+  const test = env.SUPPORT_CHIP_MODE === 'test'
+  if (!allowedHost(env, url) || url.search || request.headers.get('Origin') !== url.origin) return reply(403)
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reply(415)
+  if (!chipConfigured(env)) return reply(503)
+  const ip = request.headers.get('CF-Connecting-IP') || (test ? 'loopback' : '')
+  if (!ip) return reply(403)
+  const body = await readBody(request)
+  if (!body || typeof body !== 'object' || Object.keys(body).sort().join(',') !== 'amount,email,locale') return reply(400)
+  const { amount, email, locale } = body as Record<string, unknown>
+  const sen = amountInSen(amount)
+  if (sen === null || (locale !== 'ms' && locale !== 'en') || typeof email !== 'string' || email.length > 254 ||
+      !/^[^\s@<>\x00-\x1f]+@[^\s@<>\x00-\x1f]+\.[^\s@<>\x00-\x1f]+$/.test(email)) return reply(400)
+  try {
+    const gate = await env.SUPPORT_CHIP_LIMITER!.limit({ key: `development:${ip}` })
+    if (!gate.success) return reply(429)
+  } catch {
+    return reply(503)
+  }
+
+  // CHIP hosts the payment and the result. No app entitlements, stored donor records,
+  // arbitrary return targets or success claims based on the browser coming back.
+  try {
+    const response = await send(purchaseUrl, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(9000),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.SUPPORT_CHIP_SECRET}` },
+      body: JSON.stringify({
+        brand_id: env.SUPPORT_CHIP_BRAND_ID,
+        client: { email },
+        purchase: { currency: 'MYR', products: [{ name: 'Jejak Masjid development support', price: sen }] },
+        force_recurring: false, send_receipt: false,
+        cancel_redirect: `${SITE.url}${HOME_ALTERNATES[locale]}#sokong`,
+      }),
+    })
+    if (!response.ok) return reply(502)
+    const created = await response.json() as {
+      id?: string; checkout_url?: string; brand_id?: string; status?: string; is_test?: boolean
+      purchase?: { currency?: string; total?: number }
+    }
+    if (!isChipCheckout(created?.checkout_url) || created.checkout_url.split('/')[4] !== created.id ||
+        created.brand_id !== env.SUPPORT_CHIP_BRAND_ID || created.status !== 'created' || created.is_test !== test ||
+        created.purchase?.currency !== 'MYR' || created.purchase.total !== sen) return reply(502)
+    return reply(200, created.checkout_url)
+  } catch {
+    return reply(502)
+  }
+}
