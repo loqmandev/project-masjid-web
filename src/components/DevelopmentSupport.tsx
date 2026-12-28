@@ -3,7 +3,7 @@ import { ArrowRight, CircleCheck, Download, Heart, Maximize2, X } from 'lucide-r
 import { Container } from './ui/Section'
 import { SITE } from '@/lib/site'
 import { t, type Locale } from '@/lib/i18n'
-import { amountInSen, formatRinggit, isChipCheckout, supportPresets } from '@/lib/support-amount'
+import { amountInSen, amountProblem, formatRinggit, isChipCheckout, supportPresets } from '@/lib/support-amount'
 import './development-support.css'
 
 const qr = '/support/duitnow-41c96cdc.png'
@@ -45,7 +45,9 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   const variable = choice === 'custom'
   const amount = variable ? custom : choice
   const sen = amountInSen(amount)
-  const error = variable && sen === null && touched
+  // Typing more can fix a low or unfinished amount, so those wait for blur. It cannot fix one over the maximum.
+  const refused = variable ? amountProblem(custom) : null
+  const error = refused !== null && (touched || refused === 'maximum')
   const display = sen === null ? '' : formatRinggit(sen)
 
   // Coming back from CHIP can restore this page exactly as it was left: open dialog, "Opening CHIP…".
@@ -122,9 +124,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
           aria-invalid={error} aria-describedby={error ? 'chip-help support-error' : 'chip-help'} value={custom}
           onChange={event => setCustom(event.target.value)} onBlur={() => setTouched(true)} />
       </div>
-      {error && <p className="ds-error" id="support-error" role="alert">
-        {!custom || /^0*[0-4](?:[.,]\d{1,2})?$/.test(custom) ? copy.minimum : copy.invalid}
-      </p>}
+      {error && <p className="ds-error" id="support-error" role="alert">{copy[refused]}</p>}
     </div>}
     <button type="button" className="ds-primary" aria-haspopup="dialog" disabled={!enabled || sen === null || pending}
       aria-describedby="support-terms" onClick={() => dialog.current?.showModal()}>

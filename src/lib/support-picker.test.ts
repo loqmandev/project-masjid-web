@@ -42,6 +42,20 @@ describe('CHIP review', () => {
     expect(button.textContent).toContain('RM20')
     expect(button.textContent).not.toContain('8.45')
   })
+  it('explains the RM1,000 maximum as soon as it is passed and accepts exactly RM1,000', () => {
+    const { button } = mount()
+    fireEvent.click(screen.getByText('Custom'))
+    const field = screen.getByLabelText('Custom amount', { selector: 'input' })
+    for (const value of ['1000.01', '5000', '999999999999999999999']) {
+      fireEvent.change(field, { target: { value } })
+      expect(button.disabled).toBe(true)
+      expect(screen.getByRole('alert').textContent).toMatch(/maximum per CHIP payment is RM1,000.*DuitNow QR/)
+    }
+    fireEvent.change(field, { target: { value: '1000' } })
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(button.disabled).toBe(false)
+    expect(button.textContent).toContain('RM1000')
+  })
   it('names the amount group on its own', () => {
     mount()
     expect(screen.getByRole('group', { name: 'Contribution amount' })).toBeTruthy()

@@ -1,13 +1,25 @@
 export const supportPresets = ['5', '10', '20', '50', '100'] as const
 export const minimumSen = 500
+export const maximumSen = 100_000
+
+function parseSen(raw: unknown): number | null {
+  if (typeof raw !== 'string' || raw.length > 32) return null
+  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(raw)
+  return match && Number(match[1] + (match[2] ?? '').padEnd(2, '0'))
+}
 
 /** One source of truth for both the amount picker and the Worker. Never round a contribution. */
 export function amountInSen(raw: unknown): number | null {
-  if (typeof raw !== 'string' || raw.length > 32) return null
-  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(raw)
-  if (!match) return null
-  const sen = Number(match[1] + (match[2] ?? '').padEnd(2, '0'))
-  return Number.isSafeInteger(sen) && sen >= minimumSen ? sen : null
+  const sen = parseSen(raw)
+  return sen !== null && sen >= minimumSen && sen <= maximumSen ? sen : null
+}
+
+/** Which message explains a refused amount. An empty field asks for the minimum. */
+export function amountProblem(raw: string): 'minimum' | 'maximum' | 'invalid' | null {
+  if (!raw) return 'minimum'
+  const sen = parseSen(raw)
+  if (sen === null) return 'invalid'
+  return sen < minimumSen ? 'minimum' : sen > maximumSen ? 'maximum' : null
 }
 
 export function formatRinggit(sen: number) {
