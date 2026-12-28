@@ -30,10 +30,11 @@ export function formatRinggit(sen: number) {
   return `RM${digits.slice(0, -2).replace(/\B(?=(?:\d{3})+$)/g, ',')}${suffix}`
 }
 
-/** Provider-hosted checkout only, no credentials, user-supplied domains or redirects. */
+/** CHIP's own payment page for one purchase: no other host, credentials, port, query or fragment. The docs show /p/<id>/;
+ * real live purchases return /p/<id>/details/, so plain page names after the ID are allowed. */
 export const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i
 export function isChipCheckout(value: unknown): value is string {
   if (typeof value !== 'string') return false
   const id = value.split('/')[4]
-  return !!id && uuid.test(id) && value === `https://gate.chip-in.asia/p/${id}/`
+  return !!id && uuid.test(id) && /^https:\/\/gate\.chip-in\.asia\/p\/[\da-f-]{36}\/(?:[a-z][a-z_-]{0,30}\/){0,2}$/i.test(value)
 }

@@ -109,7 +109,7 @@ describe('CHIP review', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/check your email/))
   })
   it('stays busy while leaving for CHIP and is usable again when the browser restores the page', async () => {
-    const checkout = 'https://gate.chip-in.asia/p/11111111-2222-3333-4444-555555555555/'
+    const checkout = 'https://gate.chip-in.asia/p/11111111-2222-3333-4444-555555555555/details/'
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ checkout })))
     vi.spyOn(console, 'error').mockImplementation(() => {}) // jsdom cannot navigate
     const { button, container } = mount()

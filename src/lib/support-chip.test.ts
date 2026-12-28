@@ -101,8 +101,17 @@ describe('one-time CHIP contributions', () => {
     expect((await supportPurchase(post({...input, locale:'en'}, {}, 'http://127.0.0.1:4173'),env,send)).status).toBe(200)
     expect(JSON.parse(String(send.mock.calls[0][1].body)).cancel_redirect).toBe(origin+'/en#sokong')
   })
+  it('accepts the documented link and the /details/ link that live CHIP really returns', async () => {
+    for (const url of [checkout, checkout + 'details/']) {
+      const r = await supportPurchase(post(), config(), gateway(500, { checkout_url: url }))
+      expect(r.status).toBe(200)
+      expect(await r.json()).toEqual({ checkout: url })
+    }
+  })
   it('does not expose wrong currency, totals, brands, URLs, secrets or a fake success', async () => {
     for (const patch of [{checkout_url:checkout.replace('asia/','asia.example/')},{checkout_url:checkout+'?bad=1'},
+      ...['details/?next=https://other.example','details/#x','../../other/','//other.example/','details','%2e%2e/','details/\n'].map(end => ({ checkout_url: checkout + end })),
+      {checkout_url:checkout.replace('https://','https://user@')+'details/'}, {checkout_url:checkout.replace('asia/','asia:8443/')+'details/'}, {checkout_url:checkout.replace('https:','http:')+'details/'},
       {checkout_url:'https://other.example'}, {id:brand}, {brand_id:id}, {status:'paid'}, {is_test:true},
       {purchase:{currency:'USD',total:500}}, {purchase:{currency:'MYR',total:499}}, {purchase:null}]) {
       const r=await supportPurchase(post(),config(),gateway(500,patch))
