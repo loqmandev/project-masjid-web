@@ -1,7 +1,7 @@
 import type { Dictionary } from './ms'
 
 export const en = {
-  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Partners', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
+  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Partners', supportUs: 'Support us', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
   products: {
     app: { name: 'Jejak Masjid', status: 'iOS & Android app', description: 'Find nearby mosques and keep a record of your visits.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Official merchandise', description: 'Get to know the official Jejak Masjid merchandise.' },
@@ -43,9 +43,40 @@ export const en = {
     external: 'External site',
     cards: [
       { id: 'app', name: 'Jejak Masjid', label: 'The free app', line: 'Remember where you prayed.', text: 'Find masjid and surau nearby, check prayer times, and keep a personal passport of every place you have prayed. Free for everyone, and your visit record stays private.', cta: 'Download' },
-      { id: 'partners', name: 'Campaigns with partners', label: 'For mosques, institutions and brands', line: '', text: 'Sponsored challenges, mosque campaigns and educational or heritage programmes in the app that bring more people to the masjid. Partners get reports with totals, never individual data.', cta: 'Work with us' },
+      { id: 'partners', name: 'Visitor guides with partners', label: 'For mosques, institutions and brands', line: '', text: 'Start with one free card: a local tip, directions or a story. You check the facts, we prepare the card, and we both share the approved version.', cta: 'Work with us' },
       { id: 'shop', name: 'Jejak Masjid Shop', label: 'Official merchandise', line: '', text: 'Prayer mats, clothing, fragrances, books and mosque souvenirs from sellers vetted by Jejak Masjid. Pay and track orders in the app.', cta: 'Visit the shop' },
     ],
+  },
+  development: {
+    or: 'or', link: 'Support us', go: 'Ways to contribute',
+    description: 'Support the free Jejak Masjid app with a one-time contribution by DuitNow QR, or by CHIP from RM5.',
+    label: 'Voluntary support', title: 'Support Jejak Masjid development',
+    intro: 'Help us improve the app’s maps and mosque search for everyone.',
+    purpose: 'Your contribution funds app development, not individual mosques or surau.',
+    once: 'One-time', nonRefundable: 'Non-refundable',
+    terms: 'For both DuitNow QR and CHIP, refunds are only available where required by law.',
+    scan: 'Scan and enter the amount in your banking app.',
+    verify: 'Check the recipient and amount in your banking app before paying.',
+    save: 'Save QR', expand: 'Enlarge', close: 'Close',
+    chip: 'Support via CHIP', choose: 'Choose a contribution amount. Minimum RM5, maximum RM1,000.',
+    maximum: 'The maximum per CHIP payment is RM1,000. For a larger amount, use DuitNow QR.',
+    custom: 'Custom', group: 'Contribution amount', amount: 'Custom amount', proceed: 'Continue to CHIP',
+    minimum: 'The minimum CHIP contribution is RM5.', invalid: 'Use a number with up to two decimal places, e.g. 12.50.',
+    unavailable: 'CHIP is unavailable. You can still use DuitNow QR.',
+    review: 'Review your contribution', email: 'Email',
+    privacy: 'You’ll pay on CHIP’s page, which asks for your full name. We send your email address and contribution amount to CHIP to process this payment and email your receipt.',
+    checkEmail: 'Please check your email address and try again.',
+    pending: 'Opening CHIP…', retry: 'We couldn’t open CHIP. No payment was taken on this site. Please try again.',
+    limited: 'Too many attempts. Please wait a minute before trying again.',
+    js: 'Enable JavaScript to use CHIP, or use DuitNow QR.',
+    factsTitle: 'Before you contribute',
+    facts: [
+      { q: 'What is my contribution for?', a: 'Developing the Jejak Masjid app. It is not collected for any mosque or surau. To give to a mosque, please contribute to it directly.' },
+      { q: 'Do I have to contribute to use the app?', a: 'No. The app is free to download and use.' },
+      { q: 'Will I get a receipt?', a: 'With CHIP, a receipt is sent to the email address you enter. With DuitNow QR, keep the transaction record in your banking app.' },
+      { q: 'Who receives the payment?', a: 'Jejak Manfaat Digital Solutions, the business that operates Jejak Masjid.' },
+    ],
+    contact: 'Questions about your payment? Email us at',
   },
   faq: {
     title: 'Things people ask', help: 'Need a hand?', support: 'Visit Support',
@@ -68,7 +99,7 @@ export const en = {
     intro: 'Have an idea that could bring us closer to the mosque? We’re open to discussing it.',
     cards: [
       { title: 'Islamic organisations & NGOs', body: 'Explore ideas for community challenges or events that invite people to come together.' },
-      { title: 'Brands & sponsors', body: 'Discuss suitable Featured sponsored slots on Home or prizes for challenges.' },
+      { title: 'Brands & sponsors', body: 'Help visitors find the surau. Check one detail and share a useful guide with us.' },
       { title: 'Media & researchers', body: 'Get in touch with stories, data or research ideas about the community.' },
     ],
     bandTitle: 'Collaborate with us', contact: 'Email us', subject: 'Jejak Masjid collaboration', whatsapp: 'WhatsApp us', copy: 'Copy email', copied: 'Email copied.', select: 'Email selected. Copy this text manually.',

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { aboutPageEnabled, COMPANY, operatorLine, partnerProfileUrl, PRINCIPLES, PRINCIPLES_CLOSING } from './company'
@@ -83,22 +83,71 @@ describe('Partners page', () => {
     const copy = PARTNERS_COPY[locale].partners
     const { container } = render(createElement(Partners, { locale, stats }))
     expect(container.querySelector('h1')!.textContent).toBe(copy.hero)
+    expect(container.querySelector('a[href="/stesen/masjid-jamek"]')).toBeTruthy()
+    expect(container.textContent).not.toMatch(/which states our visitors pray in|We set up the challenge|15 minutes at the masjid/)
+
     expect(container.querySelectorAll('ol > li')).toHaveLength(4)
     expect(container.textContent).toContain(copy.who)
     expect(container.textContent).toContain(copy.closing)
     expect(container.textContent).toContain(COMPANY.address[0])
     expect(container.textContent).toContain('PPAM Seruling, Jalan Seruling P5A/5, Presint 5, 62200 Putrajaya, W.P. Putrajaya')
-    for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
-    for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.name)
-    expect(container.textContent).toContain(PRINCIPLES_CLOSING[locale])
-    expect(PRINCIPLES[locale]).toHaveLength(4)
+    if (locale === 'ms') {
+      expect(container.textContent).toContain('Misi 100,000 KM')
+      expect(container.textContent).toContain('Dalam perancangan')
+      expect(container.textContent).toContain('garis lurus')
+      expect(container.textContent).toContain('Rekod kunjungan individu tidak dikongsi')
+      expect(container.querySelector('a[download]')?.getAttribute('href')).toBe('/rakan-2026/Panduan-JM.pdf')
+      expect(container.textContent).toContain('tiada yuran')
+      const buttons = [...container.querySelectorAll('button[aria-pressed]')]
+      expect(buttons.map(b => b.textContent)).toEqual(['Kempen','Produk','Kandungan','Komuniti & CSR','Teknologi'])
+      for (const button of buttons) {
+        fireEvent.click(button)
+        expect(button.getAttribute('aria-pressed')).toBe('true')
+        fireEvent.click(container.querySelector('#choose')!)
+        const message=container.querySelector('textarea')!
+        expect(message.value).toContain(container.querySelector('#idea-title')!.textContent!)
+        fireEvent.change(message,{target:{value:message.value.split('\n')[0]+'\nA & B + C?'}})
+        for (const [id,key] of [['wa','text'],['email','body']]) {
+          const url=new URL(container.querySelector('#'+id)!.getAttribute('href')!)
+          expect(url.searchParams.get(key)).toBe(message.value)
+        }
+      }
+      fireEvent.click(container.querySelector('#misi a')!)
+      expect(container.querySelector('textarea')!.value).toContain('Misi 100,000 KM')
+      expect(container.querySelector('textarea')!.value).toContain('A & B + C?')
+    } else {
+      for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
+      for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.name)
+      expect(container.textContent).toContain(PRINCIPLES_CLOSING[locale])
+      expect(PRINCIPLES[locale]).toHaveLength(4)
+    }
     for (const gone of OLD_PRINCIPLE_FRAGMENTS) expect(container.textContent).not.toContain(gone)
-    expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
+    if (locale === "en") expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
     expect(container.querySelector(`a[href="${COMPANY.whatsapp}"]`)).toBeTruthy()
     expect(container.querySelector(`a[href="${COMPANY.phoneTel}"]`)).toBeTruthy()
     expect(container.querySelector('#angka time')).toBeTruthy()
     expect(container.querySelector('a[href="#maklumat-syarikat"]')!.textContent).toBe(copy.contact)
     expect(container.textContent).not.toMatch(/RM\s?\d|\bMYR\b/)
+  })
+  for (const draft of ['Assalamualaikum Loqman, saya ada idea.', 'A'.repeat(1200)]) {
+    it(`preserves a custom ${draft.length}-character draft when switching topics`, () => {
+      const { container } = render(createElement(Partners, { locale: 'ms', stats }))
+      const message = container.querySelector('textarea')!
+      fireEvent.change(message, { target: { value: draft } })
+      fireEvent.click(container.querySelector('#misi a')!)
+      fireEvent.click(container.querySelector('#choose')!)
+      expect(message.value).toBe(draft)
+      expect(new URL(container.querySelector('#wa')!.getAttribute('href')!).searchParams.get('text')).toBe(draft)
+    })
+  }
+  it('keeps the existing draft when a longer greeting would overflow', () => {
+    const { container } = render(createElement(Partners, { locale: 'ms', stats }))
+    const message = container.querySelector('textarea')!
+    fireEvent.click(container.querySelector('#misi a')!)
+    const draft = (message.value + '\n').padEnd(1200, 'x')
+    fireEvent.change(message, { target: { value: draft } })
+    fireEvent.click(container.querySelector('#choose')!)
+    expect(message.value).toBe(draft)
   })
   it('hides the PDF button while no profile is uploaded, and links it once there is one', () => {
     const { container } = render(createElement(Partners, { locale: 'en', stats }))

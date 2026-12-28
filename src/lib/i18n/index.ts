@@ -6,11 +6,13 @@ export const t = (locale: Locale) => locale === 'ms' ? ms : en
 export const HOME_ALTERNATES = { ms: '/', en: '/en' } as const
 export const PARTNERS_ALTERNATES = { ms: '/rakan', en: '/en/partners' } as const
 export const ABOUT_ALTERNATES = { ms: '/tentang', en: '/en/about' } as const
+/** Contributions to app development. /support is the help page. */
+export const SUPPORT_ALTERNATES = { ms: '/sokong', en: '/en/support-us' } as const
 /** The English policy keeps its original URL; /privasi is its Malay twin. */
 export const PRIVACY_ALTERNATES = { ms: '/privasi', en: '/privacy' } as const
 /** Retired in 2026-12: /kolaborasi and /en/collaboration 301 to the Partners pages. */
 export const LEGACY_COLLABORATION_REDIRECTS = { '/kolaborasi': '/rakan', '/en/collaboration': '/en/partners' } as const
-const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang', '/privasi'])
+const MS_PATHS: ReadonlySet<string> = new Set(['/', '/rakan', '/tentang', '/privasi', '/sokong'])
 
 export function localeForPath(path: string): Locale {
   path = path.replace(/\/+$/, '') || '/'
@@ -22,7 +24,7 @@ export function htmlLangForPath(path: string) {
   // Blog posts (JM-006) are written in Malay.
   if (path === '/blog' || path.startsWith('/blog/')) return 'ms'
   if (MS_PATHS.has(path)) return 'ms'
-  if (path === '/en' || path === '/en/partners' || path === '/en/about') return 'en'
+  if (path === '/en' || path === '/en/partners' || path === '/en/about' || path === '/en/support-us') return 'en'
   // JM Wishlist pages (JM-008) are written in Malay.
   if (path.startsWith('/wishlist/')) return 'ms'
   return 'en-MY'
@@ -30,7 +32,7 @@ export function htmlLangForPath(path: string) {
 
 export function twinForPath(path: string) {
   path = path.replace(/\/+$/, '') || '/'
-  for (const pair of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES, PRIVACY_ALTERNATES]) {
+  for (const pair of [HOME_ALTERNATES, PARTNERS_ALTERNATES, ABOUT_ALTERNATES, PRIVACY_ALTERNATES, SUPPORT_ALTERNATES]) {
     if (path === pair.ms) return pair.en
     if (path === pair.en) return pair.ms
   }

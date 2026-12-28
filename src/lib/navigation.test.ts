@@ -80,3 +80,13 @@ it('links the blog from desktop and mobile navigation', () => {
     unmount()
   }
 })
+
+it('links the contribution page from the top bar and the mobile menu on every page', () => {
+  for (const [path, href, name] of [['/', '/sokong', 'Sokong kami'], ['/sokong', '/sokong', 'Sokong kami'], ['/en', '/en/support-us', 'Support us'], ['/en/support-us', '/en/support-us', 'Support us'], ['/support', '/en/support-us', 'Support us']]) {
+    const { container, unmount } = render(createElement(HeaderContent, { path }))
+    for (const nav of ['.header-navigation', '#mobile-nav']) {
+      expect([...container.querySelectorAll(`${nav} a[href="${href}"]:not([lang])`)].map(link => link.textContent)).toEqual([name])
+    }
+    unmount()
+  }
+})

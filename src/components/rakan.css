@@ -1,0 +1,333 @@
+.jm-rakan * {
+  box-sizing: border-box;
+}
+.jm-rakan .r-wrap {
+  margin: 0;
+  background: #fcfaf3;
+  color: #003532;
+  font:
+    16px/1.65 'Plus Jakarta Sans',
+    sans-serif;
+}
+.jm-rakan .r-inner {
+  width: min(1110px, 90%);
+  margin: auto;
+}
+.jm-rakan .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.jm-rakan a {
+  color: #00675f;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+.jm-rakan h1,
+.jm-rakan h2,
+.jm-rakan h3,
+.jm-rakan strong {
+  font:
+    800 clamp(36px, 5vw, 66px)/1.04 Nunito,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.jm-rakan h2,
+.jm-rakan strong {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.jm-rakan h3 {
+  font-size: 27px;
+}
+.jm-rakan em {
+  color: #007c70;
+  font-style: normal;
+}
+.jm-rakan p {
+  max-width: 62ch;
+  margin: 16px 0 24px;
+}
+.jm-rakan small {
+  display: block;
+  font-size: 13px;
+  color: #466560;
+}
+.jm-rakan label,
+.jm-rakan .k {
+  display: block;
+  text-transform: uppercase;
+  font: bold 12px/1.5 'Plus Jakarta Sans';
+  letter-spacing: 0.13em;
+  color: #006d61;
+}
+.jm-rakan .btn,
+.jm-rakan button {
+  display: inline-block;
+  background: #006960;
+  color: white;
+  border: 0;
+  border-radius: 32px;
+  text-decoration: none;
+  font: bold 15px/1.4 'Plus Jakarta Sans';
+  padding: 15px 23px;
+  cursor: pointer;
+}
+.jm-rakan .btn:hover,
+.jm-rakan button:hover {
+  background: #004a45;
+  color: white;
+}
+.jm-rakan .r-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 54px 0;
+}
+.jm-rakan .poster {
+  text-align: center;
+  display: block;
+  background: radial-gradient(ellipse at 50% 80%, #11776a, #003130 80%);
+  border-radius: 30px;
+  overflow: hidden;
+  color: #fcf7dd;
+  text-decoration: none;
+  padding-top: 28px;
+}
+.jm-rakan .poster span {
+  display: inline-block;
+  border: 1px solid #77ad9d;
+  border-radius: 30px;
+  padding: 5px 14px;
+  color: #c7f9eb;
+  font-size: 12px;
+}
+.jm-rakan .poster b {
+  display: block;
+  font: 800 min(5vw, 59px)/1 Nunito;
+  letter-spacing: -0.045em;
+  color: #ffda87;
+}
+.jm-rakan .poster div:not(.poster-link) {
+  margin: 18px auto 8px;
+  font: 800 21px Nunito;
+}
+.jm-rakan .poster img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-top: -4%;
+}
+.jm-rakan .poster .poster-link {
+  padding: 0 12px 22px;
+  background: #003130;
+  font-size: 14px;
+}
+.jm-rakan .numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+.jm-rakan .numbers strong {
+  display: block;
+  margin: 0 0 4px;
+}
+.jm-rakan .band {
+  background: #e0f2e9;
+  border-radius: 26px;
+  padding: 32px;
+}
+.jm-rakan .r-block {
+  padding: 58px 0;
+  border-bottom: 1px solid #cbded5;
+}
+.jm-rakan .tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 26px 0 16px;
+}
+.jm-rakan .tabs button {
+  background: none;
+  border: 1px solid #97bcb0;
+  color: #005951;
+  padding: 11px 16px;
+}
+.jm-rakan .tabs button[aria-pressed='true'],
+.jm-rakan .tabs button:hover {
+  background: #003d39;
+  color: white;
+}
+.jm-rakan .detail {
+  background: white;
+  border: 1px solid #d9e2d9;
+  border-radius: 24px;
+  padding: 30px;
+}
+.jm-rakan .detail p {
+  margin: 10px 0 18px;
+}
+.jm-rakan .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.jm-rakan details {
+  border-top: 1px solid #cbded5;
+  padding: 17px 0;
+}
+.jm-rakan summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.jm-rakan .contact {
+  background: #003b39;
+  color: white;
+  padding: 38px;
+  border-radius: 28px;
+  margin: 48px 0;
+}
+.jm-rakan .contact a {
+  color: #bcf6de;
+  overflow-wrap: anywhere;
+}
+.jm-rakan .contact .btn {
+  background: #ffdf99;
+  color: #003532;
+}
+.jm-rakan .contact small {
+  color: #cae6dd;
+  margin-top: 20px;
+}
+.jm-rakan section {
+  scroll-margin-top: 90px;
+}
+.jm-rakan #idea {
+  margin-left: 16px;
+  font-size: 14px;
+  display: inline-block;
+  padding: 12px 0;
+}
+.jm-rakan #message {
+  font: inherit;
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 14px;
+  margin: 10px 0 15px;
+  background: white;
+  resize: vertical;
+  color: #003532;
+}
+.jm-rakan .contact label {
+  color: #bcf6de;
+}
+@media (max-width: 760px) {
+  .jm-rakan .r-wrap {
+    font-size: 15px;
+  }
+  .jm-rakan .r-grid,
+  .jm-rakan .pair {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .jm-rakan .r-grid,
+  .jm-rakan .r-block {
+    padding: 32px 0;
+  }
+  .jm-rakan .band,
+  .jm-rakan .detail,
+  .jm-rakan .contact {
+    padding: 21px;
+  }
+  .jm-rakan .numbers {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .jm-rakan .numbers div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .jm-rakan .numbers strong {
+    min-width: 98px;
+    font-size: 27px;
+  }
+  .jm-rakan .poster {
+    padding-top: 22px;
+  }
+  .jm-rakan .poster b {
+    font-size: min(10.8vw, 56px);
+  }
+  .jm-rakan .poster img {
+    max-height: 240px;
+  }
+  .jm-rakan .pair {
+    gap: 4px;
+  }
+  .jm-rakan .tabs button {
+    font-size: 14px;
+    padding: 11px 13px;
+  }
+  .jm-rakan #idea {
+    margin-left: 10px;
+  }
+  .jm-rakan .contact {
+    margin: 30px 0;
+  }
+  .jm-rakan h1 {
+    font-size: clamp(34px, 9.9vw, 50px);
+  }
+}
+.jm-rakan .r-wrap {
+  color-scheme: light;
+}
+.jm-rakan .poster img {
+  margin-inline: auto;
+}
+.jm-rakan .r-inner a:not(.btn, .poster) {
+  text-decoration: underline;
+}
+.jm-rakan summary {
+  display: list-item;
+}
+.jm-rakan .contact .btn {
+  color: #003532;
+}
+.jm-rakan .r-inner :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.jm-rakan .r-inner :is(.poster, .btn, button):focus-visible {
+  outline-color: #b96a04;
+}
+.jm-rakan .r-inner .contact :focus-visible {
+  outline-color: #ffdf99;
+}
+.jm-rakan .r-inner .numbers strong {
+  overflow-wrap: anywhere;
+}
+.jm-rakan .r-inner ol {
+  list-style: decimal;
+  padding-left: 24px;
+}
+.jm-rakan .r-inner img {
+  max-width: 100%;
+}
+.jm-rakan .r-inner .poster b {
+  font-weight: 800;
+}
+.jm-rakan .r-inner .contact textarea {
+  display: block;
+}
+.jm-rakan .r-inner p {
+  line-height: 1.65;
+}
+.jm-rakan .r-inner .poster span {
+  max-width: 92%;
+}
