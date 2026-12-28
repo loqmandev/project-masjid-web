@@ -21,7 +21,7 @@ function allowedHost(env: WebEnv, url: URL) {
 }
 
 export function supportEnabled(env: WebEnv, url: URL) {
-  // The homepage HTML is shared from the edge cache for every host and port, so in live mode this must not
+  // Page HTML can be shared from the edge cache for every host and port, so in live mode this must not
   // depend on who asked first. The purchase endpoint still checks the exact origin. Test mode is loopback only.
   return chipConfigured(env) && (env.SUPPORT_CHIP_MODE === 'live' || allowedHost(env, url))
 }

@@ -49,7 +49,7 @@ export const en = {
   },
   development: {
     or: 'or', link: 'Support us', go: 'Ways to contribute',
-    description: 'Support the free Jejak Masjid app with a one-time contribution from RM5, by DuitNow QR or CHIP.',
+    description: 'Support the free Jejak Masjid app with a one-time contribution by DuitNow QR, or by CHIP from RM5.',
     label: 'Voluntary support', title: 'Support Jejak Masjid development',
     intro: 'Help us improve the app’s maps and mosque search for everyone.',
     purpose: 'Your contribution funds app development, not individual mosques or surau.',

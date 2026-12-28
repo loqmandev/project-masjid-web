@@ -47,7 +47,7 @@ export const ms = {
   },
   development: {
     or: 'atau', link: 'Sokong kami', go: 'Lihat cara menyumbang',
-    description: 'Sokong aplikasi percuma Jejak Masjid dengan sumbangan sekali sahaja serendah RM5, melalui DuitNow QR atau CHIP.',
+    description: 'Sokong aplikasi percuma Jejak Masjid dengan sumbangan sekali sahaja melalui DuitNow QR, atau CHIP serendah RM5.',
     label: 'Sumbangan sukarela', title: 'Sokong pembangunan Jejak Masjid',
     intro: 'Bantu kami menambah baik peta dan carian masjid untuk semua.',
     purpose: 'Sumbangan ini untuk pembangunan aplikasi, bukan untuk tabung masjid atau surau.',
