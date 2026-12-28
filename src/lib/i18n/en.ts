@@ -93,7 +93,7 @@ export const en = {
     ],
   },
   cta: { title: 'A moment to stop by?', line: 'Start with a nearby mosque, at your own pace.' },
-  footer: { products: 'Products', app: 'App', company: 'Company', note: 'A quiet record of your visits, to remember your steps and choose where to go next.', thanks: 'Thank you for being present.', built: 'Built by' },
+  footer: { products: 'Products', app: 'App', company: 'Company', help: 'Help', note: 'A quiet record of your visits, to remember your steps and choose where to go next.', thanks: 'Thank you for being present.', built: 'Built by' },
   collaboration: {
     title: 'Collaborate with Jejak Masjid', description: 'We’re open to discussing ideas that benefit mosques and their communities. Contact Jejak Masjid about a collaboration.',
     intro: 'Have an idea that could bring us closer to the mosque? We’re open to discussing it.',

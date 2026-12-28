@@ -91,7 +91,7 @@ export const ms = {
     ],
   },
   cta: { title: 'Singgah sebentar?', line: 'Mulakan dengan masjid berdekatan, mengikut rentak anda.' },
-  footer: { products: 'Produk', app: 'Aplikasi', company: 'Syarikat', note: 'Rekod kecil kunjungan anda, untuk mengenang langkah dan memilih persinggahan seterusnya.', thanks: 'Terima kasih kerana hadir.', built: 'Dibina oleh' },
+  footer: { products: 'Produk', app: 'Aplikasi', company: 'Syarikat', help: 'Bantuan', note: 'Rekod kecil kunjungan anda, untuk mengenang langkah dan memilih persinggahan seterusnya.', thanks: 'Terima kasih kerana hadir.', built: 'Dibina oleh' },
   collaboration: {
     title: 'Kolaborasi Jejak Masjid', description: 'Terbuka untuk berbincang tentang idea yang bermanfaat untuk masjid dan komuniti. Hubungi Jejak Masjid untuk kolaborasi.',
     intro: 'Ada idea yang boleh membawa kita lebih dekat dengan masjid? Kami terbuka untuk berbincang.',
