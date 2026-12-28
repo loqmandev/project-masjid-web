@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { aboutPageEnabled, COMPANY, operatorLine, partnerProfileUrl, PRINCIPLES, PRINCIPLES_CLOSING } from './company'
@@ -92,13 +92,29 @@ describe('Partners page', () => {
     expect(container.textContent).toContain(COMPANY.address[0])
     expect(container.textContent).toContain('PPAM Seruling, Jalan Seruling P5A/5, Presint 5, 62200 Putrajaya, W.P. Putrajaya')
     if (locale === 'ms') {
-      expect(container.textContent).toContain('Masih di peringkat cadangan')
-      expect(container.textContent).toContain('rekod lawatan peribadi tidak dikongsi')
+      expect(container.textContent).toContain('Misi 100,000 KM')
+      expect(container.textContent).toContain('Dalam perancangan')
+      expect(container.textContent).toContain('garis lurus')
+      expect(container.textContent).toContain('Rekod kunjungan individu tidak dikongsi')
       expect(container.querySelector('a[download]')?.getAttribute('href')).toBe('/rakan-2026/Panduan-JM.pdf')
-      expect(container.textContent).toContain('Tiada yuran untuk percubaan ini')
-      expect(container.querySelector('select')?.value).toBe('Panduan lokasi surau')
-      expect(container.querySelectorAll('button[aria-pressed]')).toHaveLength(3)
-      expect(container.querySelector('a[href*="?text="]')).toBeNull()
+      expect(container.textContent).toContain('tiada yuran')
+      const buttons = [...container.querySelectorAll('button[aria-pressed]')]
+      expect(buttons.map(b => b.textContent)).toEqual(['Kempen','Produk','Kandungan','Komuniti & CSR','Teknologi'])
+      for (const button of buttons) {
+        fireEvent.click(button)
+        expect(button.getAttribute('aria-pressed')).toBe('true')
+        fireEvent.click(container.querySelector('#choose')!)
+        const message=container.querySelector('textarea')!
+        expect(message.value).toContain(container.querySelector('#idea-title')!.textContent!)
+        fireEvent.change(message,{target:{value:'A & B + C?'}})
+        for (const [id,key] of [['wa','text'],['email','body']]) {
+          const url=new URL(container.querySelector('#'+id)!.getAttribute('href')!)
+          expect(url.searchParams.get(key)).toBe(message.value)
+        }
+      }
+      fireEvent.click(container.querySelector('#misi a')!)
+      expect(container.querySelector('textarea')!.value).toContain('Misi 100,000 KM')
+      expect(container.querySelector('textarea')!.value).toContain('A & B + C?')
     } else {
       for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.body)
       for (const principle of PRINCIPLES[locale]) expect(container.textContent).toContain(principle.name)
@@ -106,7 +122,7 @@ describe('Partners page', () => {
       expect(PRINCIPLES[locale]).toHaveLength(4)
     }
     for (const gone of OLD_PRINCIPLE_FRAGMENTS) expect(container.textContent).not.toContain(gone)
-    expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
+    if (locale === "en") expect(container.querySelectorAll('section[aria-labelledby="ways-heading"] article')).toHaveLength(3)
     expect(container.querySelector(`a[href="${COMPANY.whatsapp}"]`)).toBeTruthy()
     expect(container.querySelector(`a[href="${COMPANY.phoneTel}"]`)).toBeTruthy()
     expect(container.querySelector('#angka time')).toBeTruthy()

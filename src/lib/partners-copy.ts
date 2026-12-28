@@ -4,8 +4,8 @@ import type { Locale } from './i18n'
 const ms = {
   partners: {
     title: 'Rakan kongsi',
-    description: 'Bina satu panduan ringkas bersama Jejak Masjid. Anda semak fakta, kami sediakan bahan dan kita kongsikan bersama. Tiada yuran untuk percubaan ini.',
-    hero: 'Satu panduan, dua komuniti.',
+    description: 'Terokai cadangan Misi 100,000 KM dan peluang kerjasama bersama Jejak Masjid melalui kempen, produk, kandungan, program komuniti atau teknologi.',
+    hero: 'Bantu orang ramai singgah di masjid.',
     pdf: 'Ringkasan percubaan (PDF)',
     contact: 'Hubungi kami',
     whoTitle: 'Siapa kami',
