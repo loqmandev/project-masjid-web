@@ -101,9 +101,13 @@ export async function supportPurchase(
       id?: string; checkout_url?: string; brand_id?: string; status?: string; is_test?: boolean
       purchase?: { currency?: string; total?: number }
     }
-    if (!isChipCheckout(created?.checkout_url) || created.checkout_url.split('/')[4] !== created.id ||
-        created.brand_id !== env.SUPPORT_CHIP_BRAND_ID || created.status !== 'created' || created.is_test !== test ||
-        created.purchase?.currency !== 'MYR' || created.purchase.total !== sen) return failed('mismatch', response.status)
+    // Name the fields that differ, never their values: this check once refused every genuine live purchase.
+    const wrong = Object.entries({
+      url: !isChipCheckout(created?.checkout_url) || created.checkout_url.split('/')[4] !== created.id,
+      brand: created?.brand_id !== env.SUPPORT_CHIP_BRAND_ID, status: created?.status !== 'created', test: created?.is_test !== test,
+      currency: created?.purchase?.currency !== 'MYR', total: created?.purchase?.total !== sen,
+    }).flatMap(([field, differs]) => differs ? field : [])
+    if (wrong.length) return failed(`mismatch:${wrong.join()}`, response.status)
     return reply(200, created.checkout_url)
   } catch (error) {
     return failed(error instanceof Error ? error.name : 'unknown')
