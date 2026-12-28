@@ -79,7 +79,7 @@
 .ds-dialog h3 { padding: 0 1.9rem 0 0; font-size: 1.3rem; text-align: left; }
 .ds-total { font: 800 2rem/1.2 var(--font-display); margin-top: 1.5rem; overflow-wrap: anywhere; }
 .ds-zoom { width: min(38rem,calc(100% - 1rem)); padding: 1.1rem .8rem; }
-.ds-zoom img { width: min(100%,52dvh); margin: 0 auto; }
+.ds-zoom img { width: min(100%,max(18rem,52dvh)); margin: 0 auto; }
 .ds-zoom .ds-hint { margin: .25rem auto .5rem; max-width: 42ch; }
 @container (min-width: 42rem) {
   .ds-copy { width: 64%; padding: 2.25rem 0 2.25rem 2.4rem; }

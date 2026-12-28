@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import DevelopmentSupport from '@/components/DevelopmentSupport'
@@ -8,7 +9,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
   HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new Event('close')) }
 })
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 function mount(enabled = true) {
   const { container } = render(createElement(DevelopmentSupport, { enabled, locale: 'en' }))
@@ -27,10 +28,14 @@ describe('CHIP review', () => {
     const { button } = mount()
     fireEvent.click(screen.getByText('Custom'))
     const field = screen.getByLabelText('Custom amount', { selector: 'input' })
+    const dialog = document.querySelector<HTMLDialogElement>('.ds-chip dialog')!
     for (const value of ['4.99', '-10', '5.999', '1e2', '0', '5.', '']) {
       fireEvent.change(field, { target: { value } })
-      expect(button.disabled).toBe(true)
       expect(screen.queryByRole('alert')).toBeNull()
+      fireEvent.click(button)
+      expect(dialog.open).toBeFalsy()
+      expect(document.activeElement).toBe(field)
+      expect(screen.getByRole('alert')).toBeTruthy()
     }
     fireEvent.change(field, { target: { value: '4.99' } })
     fireEvent.blur(field)
@@ -46,15 +51,48 @@ describe('CHIP review', () => {
     const { button } = mount()
     fireEvent.click(screen.getByText('Custom'))
     const field = screen.getByLabelText('Custom amount', { selector: 'input' })
-    for (const value of ['1000.01', '5000', '999999999999999999999']) {
+    for (const value of ['1000.01', '1,500', '5000', '9'.repeat(300)]) {
       fireEvent.change(field, { target: { value } })
-      expect(button.disabled).toBe(true)
+      fireEvent.click(button)
+      expect(document.querySelector<HTMLDialogElement>('.ds-chip dialog')!.open).toBeFalsy()
       expect(screen.getByRole('alert').textContent).toMatch(/maximum per CHIP payment is RM1,000.*DuitNow QR/)
     }
     fireEvent.change(field, { target: { value: '1000' } })
     expect(screen.queryByRole('alert')).toBeNull()
+    expect(button.textContent).toContain('RM1,000')
+    fireEvent.change(field, { target: { value: '1,000 ' } })
+    expect(button.textContent).toContain('RM1,000')
+  })
+  it.each(['50', 'custom'])('charges what the browser shows ticked (%s) after an early tap, a reload or Back', async value => {
+    const container = document.body.appendChild(document.createElement('div'))
+    const ui = createElement(DevelopmentSupport, { enabled: true, locale: 'en' })
+    container.innerHTML = renderToString(ui)
+    const radio = container.querySelector<HTMLInputElement>(`input[value="${value}"]`)!
+    radio.checked = true
+    render(ui, { container, hydrate: true })
+    const button = container.querySelector<HTMLButtonElement>('.ds-chip > button')!
+    expect(radio.checked).toBe(true)
+    if (value === 'custom') expect(container.querySelector('#support-custom')).not.toBeNull()
+    else expect(button.textContent).toContain('RM50')
+    expect(button.textContent).not.toMatch(/RM5$/)
+    // Some browsers restore the form only once the page has loaded.
+    container.querySelector<HTMLInputElement>('input[value="20"]')!.checked = true
+    fireEvent(window, new Event('pageshow'))
+    await waitFor(() => expect(button.textContent).toContain('RM20'))
+  })
+  it('stays on the page when the dialog is closed while CHIP is loading', async () => {
+    const stop = vi.spyOn(window, 'stop').mockImplementation(() => {})
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ checkout: 'https://gate.chip-in.asia/p/11111111-2222-3333-4444-555555555555/' })))
+    vi.spyOn(console, 'error').mockImplementation(() => {}) // jsdom cannot navigate
+    const { button, container } = mount()
+    fireEvent.click(button)
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'reader@example.org' } })
+    fireEvent.submit(container.querySelector('form')!)
+    await new Promise(done => setTimeout(done, 20))
+    expect(stop).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(stop).toHaveBeenCalledOnce()
     expect(button.disabled).toBe(false)
-    expect(button.textContent).toContain('RM1000')
   })
   it('names the amount group on its own', () => {
     mount()

@@ -41,6 +41,9 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   const [pending, setPending] = useState(false)
   const [problem, setProblem] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
+  const options = useRef<HTMLFieldSetElement>(null)
+  const field = useRef<HTMLInputElement>(null)
+  const leaving = useRef(false)
   const flight = useRef<AbortController | null>(null)
   const variable = choice === 'custom'
   const amount = variable ? custom : choice
@@ -50,14 +53,37 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   const error = refused !== null && (touched || refused === 'maximum')
   const display = sen === null ? '' : formatRinggit(sen)
 
-  // Coming back from CHIP can restore this page exactly as it was left: open dialog, "Opening CHIP…".
   useEffect(() => {
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) dialog.current?.close() }
-    window.addEventListener('pageshow', restored)
-    return () => window.removeEventListener('pageshow', restored)
+    // The browser can tick an amount React has not seen: a tap before hydration, a reload, or Back. The ticked
+    // amount must always be the one charged, so take it from the page.
+    const readTicked = () => {
+      const ticked = options.current?.querySelector<HTMLInputElement>('input:checked')
+      if (ticked) setChoice(ticked.value)
+    }
+    readTicked()
+    dialog.current?.querySelector('form')?.reset()
+    const shown = (event: PageTransitionEvent) => {
+      // Coming back from CHIP can restore this page exactly as it was left: open dialog, "Opening CHIP…".
+      if (event.persisted) {
+        leaving.current = false
+        dialog.current?.close()
+      }
+      readTicked()
+    }
+    window.addEventListener('pageshow', shown)
+    return () => window.removeEventListener('pageshow', shown)
   }, [])
 
+  function review() {
+    if (sen !== null) return dialog.current?.showModal()
+    setTouched(true)
+    field.current?.focus()
+  }
+
   function resetCheckout() {
+    // Closed while CHIP is still loading: stay here.
+    if (leaving.current) window.stop()
+    leaving.current = false
     flight.current?.abort()
     flight.current = null
     dialog.current?.querySelector('form')?.reset()
@@ -74,7 +100,6 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
     setPending(true)
     setProblem('')
     const timer = setTimeout(() => controller.abort(), 14000)
-    let leaving = false
     try {
       const response = await fetch(checkoutPath, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -90,14 +115,14 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
       const { checkout } = await response.json() as { checkout?: string }
       if (flight.current !== controller || !dialog.current?.open) return
       if (!isChipCheckout(checkout)) throw new Error('Unexpected checkout URL')
-      leaving = true
+      leaving.current = true
       window.location.assign(checkout)
     } catch {
-      leaving = false
+      leaving.current = false
       if (flight.current === controller) setProblem(copy.retry)
     } finally {
       clearTimeout(timer)
-      if (flight.current === controller && !leaving) {
+      if (flight.current === controller && !leaving.current) {
         flight.current = null
         setPending(false)
       }
@@ -107,7 +132,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   return <section className="ds-chip" aria-labelledby="chip-title">
     <h3 id="chip-title">{copy.chip}</h3>
     <p className="ds-hint" id="chip-help">{copy.choose}</p>
-    <fieldset aria-describedby="chip-help support-terms">
+    <fieldset ref={options} aria-describedby="chip-help support-terms">
       <legend className="sr-only">{copy.group}</legend>
       <div className="ds-options">
         {[...supportPresets, 'custom'].map(value => <label key={value}>
@@ -120,14 +145,14 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
     {variable && <div className="ds-custom">
       <label htmlFor="support-custom">{copy.amount}</label>
       <div className="ds-field"><span>RM</span>
-        <input id="support-custom" type="text" inputMode="decimal" autoComplete="off" placeholder="5.00"
+        <input ref={field} id="support-custom" type="text" inputMode="decimal" autoComplete="off" placeholder="5.00"
           aria-invalid={error} aria-describedby={error ? 'chip-help support-error' : 'chip-help'} value={custom}
-          onChange={event => setCustom(event.target.value)} onBlur={() => setTouched(true)} />
+          onChange={event => { setCustom(event.target.value.trim()); setTouched(false) }} onBlur={() => setTouched(true)} />
       </div>
       {error && <p className="ds-error" id="support-error" role="alert">{copy[refused]}</p>}
     </div>}
-    <button type="button" className="ds-primary" aria-haspopup="dialog" disabled={!enabled || sen === null || pending}
-      aria-describedby="support-terms" onClick={() => dialog.current?.showModal()}>
+    <button type="button" className="ds-primary" aria-haspopup="dialog" disabled={!enabled || pending}
+      aria-describedby="support-terms" onClick={review}>
       {copy.proceed}{display && ` · ${display}`}<ArrowRight aria-hidden="true" />
     </button>
     {!enabled && <p className="ds-hint">{copy.unavailable}</p>}

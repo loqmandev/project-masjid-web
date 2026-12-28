@@ -23,7 +23,7 @@ const gateway = (total = 500, patch: Record<string, unknown> = {}) => vi.fn(asyn
 
 describe('one-time CHIP contributions', () => {
   it('keeps the five presets in owner order', () => expect(supportPresets).toEqual(['5', '10', '20', '50', '100']))
-  it.each([['5',500],['10',1000],['20',2000],['50',5000],['100',10000],['5.00',500],['05.01',501],['5.1',510],['5,35',535],['12.34',1234],['200.40',20040],['999.99',99999],['1000',100000],['1000.00',100000]] as const)(
+  it.each([['5',500],['10',1000],['20',2000],['50',5000],['100',10000],['5.00',500],['05.01',501],['5.1',510],['5,35',535],['12.34',1234],['200.40',20040],['999.99',99999],['1000',100000],['1000.00',100000],['1,000',100000],['1,000.00',100000]] as const)(
     '%s uses exact integer sen at both boundaries', async (amount, sen) => {
       expect(amountInSen(amount)).toBe(sen)
       expect(amountInSen(formatRinggit(sen).slice(2))).toBe(sen)
@@ -47,7 +47,7 @@ describe('one-time CHIP contributions', () => {
       expect(data.send_receipt).toBe(true)
       expect(data.cancel_redirect).toBe(origin + '/#sokong')
     })
-  it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','1,000.00','Infinity','NaN','1000.01','1000,01','1001','5000','999999999999999999999',5,null,{},true])(
+  it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','1,00','1,0000','1,000,00','1,000.01','10,00,00','5,000','9'.repeat(400),'Infinity','NaN','1000.01','1000,01','1001','5000','999999999999999999999',5,null,{},true])(
     'rejects invalid, below-minimum or above-maximum %j before CHIP', async amount => {
       const send = gateway()
       expect(amountInSen(amount)).toBeNull()

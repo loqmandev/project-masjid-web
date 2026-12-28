@@ -2,9 +2,11 @@ export const supportPresets = ['5', '10', '20', '50', '100'] as const
 export const minimumSen = 500
 export const maximumSen = 100_000
 
+/** A comma before exactly three digits groups thousands, as in the RM1,000 this page shows; before one or two it is a decimal. */
 function parseSen(raw: unknown): number | null {
-  if (typeof raw !== 'string' || raw.length > 32) return null
-  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(raw)
+  if (typeof raw !== 'string') return null
+  const grouped = /^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(raw)
+  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(grouped ? raw.replaceAll(',', '') : raw)
   return match && Number(match[1] + (match[2] ?? '').padEnd(2, '0'))
 }
 
@@ -25,7 +27,7 @@ export function amountProblem(raw: string): 'minimum' | 'maximum' | 'invalid' | 
 export function formatRinggit(sen: number) {
   const digits = String(sen)
   const suffix = digits.endsWith('00') ? '' : `.${digits.slice(-2)}`
-  return `RM${digits.slice(0, -2)}${suffix}`
+  return `RM${digits.slice(0, -2).replace(/\B(?=(?:\d{3})+$)/g, ',')}${suffix}`
 }
 
 /** Provider-hosted checkout only, no credentials, user-supplied domains or redirects. */
