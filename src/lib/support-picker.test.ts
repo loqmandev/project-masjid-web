@@ -37,6 +37,8 @@ describe('CHIP review', () => {
       expect(document.activeElement).toBe(field)
       expect(screen.getByRole('alert')).toBeTruthy()
     }
+    // A prevented mousedown leaves focus in the field, so no blur message moves the button mid-press.
+    expect(fireEvent.mouseDown(button)).toBe(false)
     fireEvent.change(field, { target: { value: '4.99' } })
     fireEvent.blur(field)
     expect(screen.getByRole('alert').textContent).toMatch(/minimum/)

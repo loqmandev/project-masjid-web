@@ -47,7 +47,7 @@ describe('one-time CHIP contributions', () => {
       expect(data.send_receipt).toBe(true)
       expect(data.cancel_redirect).toBe(origin + '/#sokong')
     })
-  it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','1,00','1,0000','1,000,00','1,000.01','10,00,00','5,000','9'.repeat(400),'Infinity','NaN','1000.01','1000,01','1001','5000','999999999999999999999',5,null,{},true])(
+  it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','0,500','0,999','0,010','000,005','000,500','01,000','0,500.00','1,00','1,0000','1,000,00','1,000.01','10,00,00','5,000','9'.repeat(400),'Infinity','NaN','1000.01','1000,01','1001','5000','999999999999999999999',5,null,{},true])(
     'rejects invalid, below-minimum or above-maximum %j before CHIP', async amount => {
       const send = gateway()
       expect(amountInSen(amount)).toBeNull()

@@ -152,7 +152,9 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
       {error && <p className="ds-error" id="support-error" role="alert">{copy[refused]}</p>}
     </div>}
     <button type="button" className="ds-primary" aria-haspopup="dialog" disabled={!enabled || pending}
-      aria-describedby="support-terms" onClick={review}>
+      aria-describedby="support-terms" onClick={review}
+      // Keep focus in the amount field: its blur message would push this button away before the press ends.
+      onMouseDown={event => event.preventDefault()}>
       {copy.proceed}{display && ` · ${display}`}<ArrowRight aria-hidden="true" />
     </button>
     {!enabled && <p className="ds-hint">{copy.unavailable}</p>}
