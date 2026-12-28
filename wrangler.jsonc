@@ -9,7 +9,7 @@
     "nodejs_compat"
   ],
   "main": "@tanstack/react-start/server-entry",
-  "vars": { "MASJID_PAGES_ENABLED": "true", "MASJID_AJK_ENABLED": "false", "STATION_PAGES_ENABLED": "true", "WISHLIST_APP_LINKS": "true", "JM_API_BASE": "https://apiv2.jejakmasjid.my", "GOOGLE_MAPS_EMBED_KEY": "AIzaSyCf_ds-8aGX_IXC-VwD_ij-orPEe4NcXak" },
+  "vars": { "MASJID_PAGES_ENABLED": "true", "MASJID_AJK_ENABLED": "false", "STATION_PAGES_ENABLED": "true", "WISHLIST_APP_LINKS": "true", "JM_API_BASE": "https://apiv2.jejakmasjid.my", "SUPPORT_CHIP_MODE": "live", "SUPPORT_CHIP_BRAND_ID": "7e023b16-900d-4a2a-97bc-5b27b888df1b", "GOOGLE_MAPS_EMBED_KEY": "AIzaSyCf_ds-8aGX_IXC-VwD_ij-orPEe4NcXak" },
   "routes": [
     {
       "custom_domain": true,
