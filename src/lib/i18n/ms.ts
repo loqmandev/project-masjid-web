@@ -1,5 +1,5 @@
 export const ms = {
-  nav: { blog: 'Blog', languageShort: 'EN', faqFull: 'Soalan lazim', collaborate: 'Rakan kongsi', products: 'Produk', features: 'Ciri aplikasi', reviews: 'Ulasan', faq: 'Soalan', download: 'Muat turun', language: 'English', main: 'Navigasi utama', mobile: 'Navigasi mudah alih', open: 'Buka menu', close: 'Tutup menu', home: 'Laman utama Jejak Masjid', skip: 'Ke kandungan', external: 'Laman luar' },
+  nav: { blog: 'Blog', languageShort: 'EN', faqFull: 'Soalan lazim', collaborate: 'Rakan kongsi', supportUs: 'Sokong kami', products: 'Produk', features: 'Ciri aplikasi', reviews: 'Ulasan', faq: 'Soalan', download: 'Muat turun', language: 'English', main: 'Navigasi utama', mobile: 'Navigasi mudah alih', open: 'Buka menu', close: 'Tutup menu', home: 'Laman utama Jejak Masjid', skip: 'Ke kandungan', external: 'Laman luar' },
   products: {
     app: { name: 'Jejak Masjid', status: 'Aplikasi iOS & Android', description: 'Cari masjid berdekatan dan simpan jejak kunjungan anda.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Barangan rasmi', description: 'Kenali barangan rasmi Jejak Masjid.' },
@@ -46,7 +46,9 @@ export const ms = {
     ],
   },
   development: {
-    or: 'atau', link: 'Sokong Jejak Masjid', label: 'Sumbangan sukarela', title: 'Sokong pembangunan Jejak Masjid',
+    or: 'atau', link: 'Sokong kami', go: 'Lihat cara menyumbang',
+    description: 'Sokong aplikasi percuma Jejak Masjid dengan sumbangan sekali sahaja serendah RM5, melalui DuitNow QR atau CHIP.',
+    label: 'Sumbangan sukarela', title: 'Sokong pembangunan Jejak Masjid',
     intro: 'Bantu kami menambah baik peta dan carian masjid untuk semua.',
     purpose: 'Sumbangan ini untuk pembangunan aplikasi, bukan untuk tabung masjid atau surau.',
     once: 'Sekali sahaja', nonRefundable: 'Tiada bayaran balik',
@@ -65,6 +67,14 @@ export const ms = {
     pending: 'Membuka CHIP…', retry: 'CHIP tidak dapat dibuka. Tiada bayaran dibuat di laman ini. Sila cuba lagi.',
     limited: 'Terlalu banyak percubaan. Sila tunggu seminit sebelum mencuba lagi.',
     js: 'Aktifkan JavaScript untuk menggunakan CHIP atau gunakan DuitNow QR.',
+    factsTitle: 'Sebelum anda menyumbang',
+    facts: [
+      { q: 'Sumbangan saya untuk apa?', a: 'Untuk membangunkan aplikasi Jejak Masjid. Kami tidak mengutipnya bagi pihak mana-mana masjid atau surau. Jika anda ingin menderma kepada masjid, sila salurkan terus kepada masjid tersebut.' },
+      { q: 'Perlukah saya menyumbang untuk menggunakan aplikasi?', a: 'Tidak. Aplikasi ini percuma untuk dimuat turun dan digunakan.' },
+      { q: 'Adakah saya akan menerima resit?', a: 'Jika membayar melalui CHIP, resit akan dihantar ke alamat e-mel yang anda masukkan. Jika menggunakan DuitNow QR, simpan rekod transaksi dalam aplikasi bank anda.' },
+      { q: 'Siapa yang menerima bayaran ini?', a: 'Jejak Manfaat Digital Solutions, perniagaan yang mengendalikan Jejak Masjid.' },
+    ],
+    contact: 'Ada pertanyaan tentang bayaran anda? E-mel kami di',
   },
   faq: {
     title: 'Soalan yang sering ditanya', help: 'Perlukan bantuan?', support: 'Lihat halaman Support',

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, CircleCheck, Download, Heart, Maximize2, X } from 'lucide-react'
 import { Container } from './ui/Section'
 import { SITE } from '@/lib/site'
-import { t, type Locale } from '@/lib/i18n'
+import { SUPPORT_ALTERNATES, t, type Locale } from '@/lib/i18n'
 import { amountInSen, amountProblem, formatRinggit, isChipCheckout, supportPresets } from '@/lib/support-amount'
 import './development-support.css'
 
@@ -19,7 +19,7 @@ function DuitNow({ locale }: { locale: Locale }) {
     zoom.current.showModal()
   }
   return <section aria-labelledby="duitnow-title" className="ds-qr">
-    <h3 id="duitnow-title">DuitNow QR</h3>
+    <h2 id="duitnow-title">DuitNow QR</h2>
     <p className="ds-hint">{copy.scan}</p>
     <a className="ds-image" href={qr} onClick={expand} aria-describedby="support-terms">
       <img width={600} height={800} loading="lazy" decoding="async" src={qr} alt={`${copy.expand} DuitNow QR · ${SITE.legalName}`} />
@@ -130,7 +130,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   }
 
   return <section className="ds-chip" aria-labelledby="chip-title">
-    <h3 id="chip-title">{copy.chip}</h3>
+    <h2 id="chip-title">{copy.chip}</h2>
     <p className="ds-hint" id="chip-help">{copy.choose}</p>
     <fieldset ref={options} aria-describedby="chip-help support-terms">
       <legend className="sr-only">{copy.group}</legend>
@@ -162,7 +162,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
       <noscript>{copy.js}</noscript>
       <dialog className="ds-dialog" ref={dialog} aria-labelledby="support-review" onClose={resetCheckout}>
         <button className="ds-close" type="button" aria-label={copy.close} onClick={() => dialog.current?.close()}><X /></button>
-        <h3 id="support-review">{copy.review}</h3>
+        <h2 id="support-review">{copy.review}</h2>
         <p className="ds-total">{display}</p>
         <p className="ds-hint">{copy.title} · {copy.once} · {copy.nonRefundable}</p>
         <form method="post" action={checkoutPath} onSubmit={submit}>
@@ -178,18 +178,38 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   </section>
 }
 
-export default function DevelopmentSupport({ locale, enabled }: { locale: Locale; enabled: boolean }) {
+/** Homepage banner. It keeps the #sokong anchor because /#sokong and /en#sokong were shared before the page existed. */
+export function SupportBanner({ locale }: { locale: Locale }) {
   const copy = t(locale).development
   return <section id="sokong" aria-labelledby="support-title" className="pt-20 sm:pt-28">
+    <Container>
+      <div className="ds-card">
+        <div className="ds-story ds-banner">
+          <div className="ds-copy">
+            <h2 id="support-title">{copy.title}</h2>
+            <p>{copy.intro}</p><p>{copy.purpose}</p>
+            <a className="ds-go" href={SUPPORT_ALTERNATES[locale]}>{copy.go}<ArrowRight aria-hidden="true" /></a>
+          </div>
+          <img src="/support/support-skyline.svg" alt="" width={560} height={204} loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </Container>
+  </section>
+}
+
+/** The full contribution card, on /sokong and /en/support-us. */
+export default function DevelopmentSupport({ locale, enabled }: { locale: Locale; enabled: boolean }) {
+  const copy = t(locale).development
+  return <section aria-labelledby="support-title" className="pt-8 sm:pt-12">
     <Container>
       <div className="ds-card">
         <div className="ds-story">
           <div className="ds-copy">
             <p className="ds-label"><Heart aria-hidden="true" />{copy.label}</p>
-            <h2 id="support-title">{copy.title}</h2>
+            <h1 id="support-title">{copy.title}</h1>
             <p>{copy.intro}</p><p>{copy.purpose}</p>
           </div>
-          <img src="/support/support-skyline.svg" alt="" width={560} height={204} loading="lazy" decoding="async" />
+          <img src="/support/support-skyline.svg" alt="" width={560} height={204} decoding="async" />
         </div>
         <div className="ds-panel">
           <div id="support-terms"><span><CircleCheck aria-hidden="true" />{copy.once}</span><strong>{copy.nonRefundable}*</strong></div>

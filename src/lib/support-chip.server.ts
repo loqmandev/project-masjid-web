@@ -1,5 +1,5 @@
 import { amountInSen, isChipCheckout, uuid } from './support-amount'
-import { HOME_ALTERNATES } from './i18n'
+import { SUPPORT_ALTERNATES } from './i18n'
 import { SITE } from './site'
 import type { WebEnv } from './worker-env'
 
@@ -93,7 +93,7 @@ export async function supportPurchase(
         client: { email },
         purchase: { currency: 'MYR', products: [{ name: 'Jejak Masjid development support', price: sen }] },
         force_recurring: false, send_receipt: true,
-        cancel_redirect: `${SITE.url}${HOME_ALTERNATES[locale]}#sokong`,
+        cancel_redirect: `${SITE.url}${SUPPORT_ALTERNATES[locale]}`,
       }),
     })
     if (!response.ok) return failed('status', response.status)

@@ -1,4 +1,4 @@
-/* Only the development-support section. App help still lives at /support. */
+/* The contribution page (/sokong, /en/support-us) and its homepage banner. App help still lives at /support. */
 .ds-card {
   border: 1px solid var(--border);
   border-radius: 1.25rem;
@@ -13,9 +13,9 @@
   display: flex; gap: .6rem; align-items: center;
   font-size: .72rem; letter-spacing: .14em; font-weight: 700; text-transform: uppercase; color: var(--accent);
 }
-.ds-story h2 { font-size: clamp(1.65rem, 5cqi, 2.3rem); line-height: 1.14; margin: .85rem 0; text-wrap: balance; overflow-wrap: anywhere; }
-.ds-story h2 + p { line-height: 1.6; font-size: .96rem; }
-.ds-copy p:last-child { color: var(--deep-muted); font-size: .87rem; margin-top: .4rem; text-wrap: pretty; }
+.ds-story :is(h1, h2) { font-size: clamp(1.65rem, 5cqi, 2.3rem); line-height: 1.14; margin: .85rem 0; text-wrap: balance; overflow-wrap: anywhere; }
+.ds-story :is(h1, h2) + p { line-height: 1.6; font-size: .96rem; }
+.ds-copy :is(h1, h2) + p + p { color: var(--deep-muted); font-size: .87rem; margin-top: .4rem; text-wrap: pretty; }
 .ds-story img { width: 100%; height: auto; display: block; }
 .ds-panel { padding: 1.35rem clamp(.85rem, 4cqi, 2.5rem); }
 #support-terms, #support-terms span, .ds-tools, .ds-tools a, .ds-primary, .ds-close {
@@ -26,7 +26,7 @@
 .ds-methods { display: grid; gap: 1.2rem; text-align: center; }
 .ds-divider { display: flex; align-items: center; gap: 1rem; font-size: .82rem; color: var(--muted-foreground); }
 .ds-divider::before, .ds-divider::after { content: ''; height: 1px; flex: 1; background: var(--border); }
-.ds-card h3 { font-size: 1.4rem; line-height: 1.25; text-wrap: balance; }
+.ds-panel h2 { font-size: 1.4rem; line-height: 1.25; text-wrap: balance; }
 .ds-hint, .ds-terms, .ds-error { font-size: .84rem; color: var(--muted-foreground); line-height: 1.6; text-wrap: pretty; margin-top: .45rem; }
 .ds-terms { font-size: .78rem; border-top: 1px solid var(--border); margin-top: 1.4rem; padding-top: 1rem; text-align: center; }
 .ds-image { display: block; width: min(100%,16.75rem); margin: .4rem auto 0; cursor: zoom-in; }
@@ -76,13 +76,26 @@
 }
 .ds-dialog::backdrop { background: rgb(0 28 28 / 58%); }
 .ds-close { position: absolute; top: .65rem; right: .65rem; background: var(--primary-tint); border-radius: 50%; width: 2.75rem; height: 2.75rem; cursor: pointer; }
-.ds-dialog h3 { padding: 0 1.9rem 0 0; font-size: 1.3rem; text-align: left; }
+.ds-panel .ds-dialog h2 { padding: 0 1.9rem 0 0; font-size: 1.3rem; text-align: left; }
 .ds-total { font: 800 2rem/1.2 var(--font-display); margin-top: 1.5rem; overflow-wrap: anywhere; }
 .ds-zoom { width: min(38rem,calc(100% - 1rem)); padding: 1.1rem .8rem; }
 .ds-zoom img { width: min(100%,max(18rem,52dvh)); margin: 0 auto; }
 .ds-zoom .ds-hint { margin: .25rem auto .5rem; max-width: 42ch; }
+.ds-go {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; margin: 1.35rem 0 .5rem; padding: .6rem 1.4rem;
+  border-radius: 5rem; background: var(--accent); color: var(--deep); font: 800 .98rem/1.3 var(--font-display);
+}
+.ds-go:hover { filter: brightness(1.06); }
+.ds-facts { max-width: 46rem; margin: 3.5rem auto 0; }
+.ds-facts h2 { font-size: 1.5rem; }
+.ds-facts dl { margin: 1.1rem 0 1.5rem; }
+.ds-facts dl > div { border-top: 1px solid var(--border); padding: 1.05rem 0; }
+.ds-facts dt { font-weight: 750; }
+.ds-facts dd, .ds-facts > p { margin-top: .3rem; color: var(--muted-foreground); line-height: 1.65; text-wrap: pretty; }
+.ds-facts a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; overflow-wrap: anywhere; }
 @container (min-width: 42rem) {
   .ds-copy { width: 64%; padding: 2.25rem 0 2.25rem 2.4rem; }
+  .ds-banner .ds-copy { padding-bottom: 2rem; }
   .ds-story img { position: absolute; bottom: 0; right: 0; width: 40%; mask-image: linear-gradient(to right, transparent, black 25%); }
   .ds-methods { grid-template-columns: minmax(0,1fr) 2rem minmax(0,1fr); gap: clamp(.7rem,2.3cqi,1.75rem); }
   .ds-divider { flex-direction: column; }

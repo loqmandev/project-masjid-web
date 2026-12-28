@@ -45,7 +45,7 @@ describe('one-time CHIP contributions', () => {
       expect(data.client).toEqual({ email: input.email })
       expect(data.force_recurring).toBe(false)
       expect(data.send_receipt).toBe(true)
-      expect(data.cancel_redirect).toBe(origin + '/#sokong')
+      expect(data.cancel_redirect).toBe(origin + '/sokong')
     })
   it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','0,500','0,999','0,010','000,005','000,500','01,000','0,500.00','1,00','1,0000','1,000,00','1,000.01','10,00,00','5,000','9'.repeat(400),'Infinity','NaN','1000.01','1000,01','1001','5000','999999999999999999999',5,null,{},true])(
     'rejects invalid, below-minimum or above-maximum %j before CHIP', async amount => {
@@ -99,7 +99,7 @@ describe('one-time CHIP contributions', () => {
     const send=gateway(500,{is_test:true})
     expect((await supportPurchase(post(),env,send)).status).toBe(403)
     expect((await supportPurchase(post({...input, locale:'en'}, {}, 'http://127.0.0.1:4173'),env,send)).status).toBe(200)
-    expect(JSON.parse(String(send.mock.calls[0][1].body)).cancel_redirect).toBe(origin+'/en#sokong')
+    expect(JSON.parse(String(send.mock.calls[0][1].body)).cancel_redirect).toBe(origin+'/en/support-us')
   })
   it('accepts the documented link and the /details/ link that live CHIP really returns', async () => {
     for (const url of [checkout, checkout + 'details/']) {

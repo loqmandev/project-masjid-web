@@ -265,6 +265,10 @@ this change ships.
 The privacy policy still describes the former AJK form in BM/EN and its retention terms;
 leave it unchanged because it covers previously collected leads.
 
+The contribution page is `/sokong` (BM) and `/en/support-us` (EN): `SupportPage`, linked from the top bar, mobile menu,
+footer and a homepage banner. The banner keeps `id="sokong"` because `/#sokong` was shared before the page existed.
+`/support` is app help, not contributions. CHIP purchases are created by `/api/development-support`.
+
 The homepage order is hero → trust → optional numbers → features → reviews → media →
 collaboration → ecosystem → FAQ → download. Collaboration is a deep-teal band with three
 modest invitation cards (organisations/NGOs, brands/sponsors, media/researchers). It has a

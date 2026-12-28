@@ -3,7 +3,7 @@ import { Wordmark } from '@/components/ui/Logo'
 import { Container } from '@/components/ui/Section'
 import { APP_STORE_URL, PLAY_STORE_URL, PRODUCTS, productHref, SITE } from '@/lib/site'
 import { operatorLine } from '@/lib/company'
-import { localeForPath, t } from '@/lib/i18n'
+import { localeForPath, SUPPORT_ALTERNATES, t } from '@/lib/i18n'
 
 export default function Footer() {
   const path = useLocation({ select: location => location.pathname })
@@ -29,7 +29,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-deep-muted">
               <li><a href={APP_STORE_URL} className="hover:text-deep-foreground">App Store</a></li>
               <li><a href={PLAY_STORE_URL} className="hover:text-deep-foreground">Google Play</a></li>
-              <li><a href={locale === 'ms' ? '/#sokong' : '/en#sokong'} className="hover:text-deep-foreground">{copy.development.link}</a></li>
+              <li><a href={SUPPORT_ALTERNATES[locale]} className="hover:text-deep-foreground">{copy.development.link}</a></li>
               <li><a href="/download" className="hover:text-deep-foreground">{copy.nav.download}</a></li>
             </ul>
           </nav>

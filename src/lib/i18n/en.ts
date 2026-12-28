@@ -1,7 +1,7 @@
 import type { Dictionary } from './ms'
 
 export const en = {
-  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Partners', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
+  nav: { blog: 'Blog', languageShort: 'BM', faqFull: 'FAQ', collaborate: 'Partners', supportUs: 'Support us', products: 'Products', features: 'Features', reviews: 'Reviews', faq: 'Questions', download: 'Download', language: 'Bahasa Melayu', main: 'Main navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', home: 'Jejak Masjid home', skip: 'Skip to content', external: 'External site' },
   products: {
     app: { name: 'Jejak Masjid', status: 'iOS & Android app', description: 'Find nearby mosques and keep a record of your visits.' },
     shop: { name: 'Jejak Masjid Shop', status: 'Official merchandise', description: 'Get to know the official Jejak Masjid merchandise.' },
@@ -48,7 +48,9 @@ export const en = {
     ],
   },
   development: {
-    or: 'or', link: 'Support the app', label: 'Voluntary support', title: 'Support Jejak Masjid development',
+    or: 'or', link: 'Support us', go: 'Ways to contribute',
+    description: 'Support the free Jejak Masjid app with a one-time contribution from RM5, by DuitNow QR or CHIP.',
+    label: 'Voluntary support', title: 'Support Jejak Masjid development',
     intro: 'Help us improve the app’s maps and mosque search for everyone.',
     purpose: 'Your contribution funds app development, not individual mosques or surau.',
     once: 'One-time', nonRefundable: 'Non-refundable',
@@ -67,6 +69,14 @@ export const en = {
     pending: 'Opening CHIP…', retry: 'We couldn’t open CHIP. No payment was taken on this site. Please try again.',
     limited: 'Too many attempts. Please wait a minute before trying again.',
     js: 'Enable JavaScript to use CHIP, or use DuitNow QR.',
+    factsTitle: 'Before you contribute',
+    facts: [
+      { q: 'What is my contribution for?', a: 'Developing the Jejak Masjid app. It is not collected for any mosque or surau. To give to a mosque, please contribute to it directly.' },
+      { q: 'Do I have to contribute to use the app?', a: 'No. The app is free to download and use.' },
+      { q: 'Will I get a receipt?', a: 'With CHIP, a receipt is sent to the email address you enter. With DuitNow QR, keep the transaction record in your banking app.' },
+      { q: 'Who receives the payment?', a: 'Jejak Manfaat Digital Solutions, the business that operates Jejak Masjid.' },
+    ],
+    contact: 'Questions about your payment? Email us at',
   },
   faq: {
     title: 'Things people ask', help: 'Need a hand?', support: 'Visit Support',
