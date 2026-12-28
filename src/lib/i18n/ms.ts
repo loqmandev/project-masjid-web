@@ -60,7 +60,7 @@ export const ms = {
     minimum: 'Jumlah minimum untuk CHIP ialah RM5.', invalid: 'Masukkan jumlah dengan maksimum dua tempat perpuluhan, contohnya 12.50.',
     unavailable: 'CHIP tidak tersedia buat masa ini. Anda masih boleh menggunakan DuitNow QR.',
     review: 'Semak sumbangan anda', email: 'E-mel',
-    privacy: 'Anda akan membayar di halaman CHIP. Kami menghantar alamat e-mel dan jumlah sumbangan anda kepada CHIP untuk memproses bayaran ini dan menghantar resit melalui e-mel.',
+    privacy: 'Anda akan membayar di halaman CHIP, yang akan meminta nama penuh anda. Kami menghantar alamat e-mel dan jumlah sumbangan anda kepada CHIP untuk memproses bayaran ini dan menghantar resit melalui e-mel.',
     checkEmail: 'Sila semak alamat e-mel anda dan cuba lagi.',
     pending: 'Membuka CHIP…', retry: 'CHIP tidak dapat dibuka. Tiada bayaran dibuat di laman ini. Sila cuba lagi.',
     limited: 'Terlalu banyak percubaan. Sila tunggu seminit sebelum mencuba lagi.',

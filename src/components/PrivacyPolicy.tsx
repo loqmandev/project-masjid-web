@@ -94,7 +94,7 @@ const PrivacyPolicy = () => {
           Masjid pages can show a map from Google Maps. When the map loads, Google receives your IP address and may set cookies, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
         </p>
         <p>
-          If you support Jejak Masjid through CHIP on our website, we send your email address and contribution amount to CHIP so it can process the payment and email your receipt. You enter your payment details on CHIP's page, not on ours. We do not save your email address on our website, but we can see your contribution in our CHIP account. See <a href="https://www.chip-in.asia/privacy-policy" target="_blank" rel="noopener">CHIP's Privacy Policy</a>.
+          If you support Jejak Masjid through CHIP on our website, we send your email address and contribution amount to CHIP so it can process the payment and email your receipt. You enter your full name and payment details on CHIP's page, not on ours. We do not save your name or email address on our website, but we can see them with your contribution in our CHIP account. See <a href="https://www.chip-in.asia/privacy-policy" target="_blank" rel="noopener">CHIP's Privacy Policy</a>.
         </p>
         <p>
           We do not ask for your race, ethnicity, health or financial information. Jejak Masjid does record the masjids you visit and, when you check in at prayer times, which prayers you attended and your prayer streaks. This information can reveal your religious practice. We use it only to provide these features to you, keep it private to your account as described above, and never use it for advertising.

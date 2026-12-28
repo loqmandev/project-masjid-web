@@ -62,7 +62,7 @@ export const en = {
     minimum: 'The minimum CHIP contribution is RM5.', invalid: 'Use a number with up to two decimal places, e.g. 12.50.',
     unavailable: 'CHIP is unavailable. You can still use DuitNow QR.',
     review: 'Review your contribution', email: 'Email',
-    privacy: 'You’ll pay on CHIP’s page. We send your email address and contribution amount to CHIP to process this payment and email your receipt.',
+    privacy: 'You’ll pay on CHIP’s page, which asks for your full name. We send your email address and contribution amount to CHIP to process this payment and email your receipt.',
     checkEmail: 'Please check your email address and try again.',
     pending: 'Opening CHIP…', retry: 'We couldn’t open CHIP. No payment was taken on this site. Please try again.',
     limited: 'Too many attempts. Please wait a minute before trying again.',
