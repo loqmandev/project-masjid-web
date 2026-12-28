@@ -71,14 +71,21 @@ describe('privacy policy language twins', () => {
     expect(twinForPath('/privasi')).toBe('/privacy')
     expect(htmlLangForPath('/privasi')).toBe('ms')
   })
-  it('shows the Travel Mode revision date on both pages and in the sitemap', () => {
-    expect(PRIVACY_UPDATED).toEqual({ en: '22 December 2026', ms: '22 Disember 2026' })
+  it('names CHIP and what is sent to it in both languages', () => {
+    const en = renderToStaticMarkup(createElement(PrivacyPolicy))
+    const ms = renderToStaticMarkup(createElement(PrivacyPolicyMs))
+    for (const html of [en, ms]) expect(html).toContain('href="https://www.chip-in.asia/privacy-policy"')
+    expect(en).toContain('we send your email address and contribution amount to CHIP')
+    expect(ms).toContain('kami menghantar alamat e-mel dan jumlah sumbangan anda kepada CHIP')
+  })
+  it('shows the CHIP revision date on both pages and in the sitemap', () => {
+    expect(PRIVACY_UPDATED).toEqual({ en: '28 December 2026', ms: '28 Disember 2026' })
     expect(readFileSync('src/routes/privacy.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.en}')
     expect(readFileSync('src/routes/privasi.tsx', 'utf8')).toContain('updated={PRIVACY_UPDATED.ms}')
     const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8')
     for (const path of ['/privacy', '/privasi']) {
       const entry = sitemap.match(new RegExp(`<loc>https://jejakmasjid\\.my${path}</loc>[\\s\\S]*?</url>`))![0]
-      expect(entry).toContain('<lastmod>2026-12-22</lastmod>')
+      expect(entry).toContain('<lastmod>2026-12-28</lastmod>')
     }
   })
   it('lists both pages with hreflang in the sitemap', () => {

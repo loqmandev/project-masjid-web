@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, CircleCheck, Download, Heart, Maximize2, X } from 'lucide-react'
 import { Container } from './ui/Section'
 import { SITE } from '@/lib/site'
@@ -45,8 +45,15 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   const variable = choice === 'custom'
   const amount = variable ? custom : choice
   const sen = amountInSen(amount)
-  const error = variable && sen === null && (touched || !!custom)
+  const error = variable && sen === null && touched
   const display = sen === null ? '' : formatRinggit(sen)
+
+  // Coming back from CHIP can restore this page exactly as it was left: open dialog, "Opening CHIP…".
+  useEffect(() => {
+    const restored = (event: PageTransitionEvent) => { if (event.persisted) dialog.current?.close() }
+    window.addEventListener('pageshow', restored)
+    return () => window.removeEventListener('pageshow', restored)
+  }, [])
 
   function resetCheckout() {
     flight.current?.abort()
@@ -65,6 +72,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
     setPending(true)
     setProblem('')
     const timer = setTimeout(() => controller.abort(), 14000)
+    let leaving = false
     try {
       const response = await fetch(checkoutPath, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -73,19 +81,21 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
       })
       if (flight.current !== controller || !dialog.current?.open) return
       if (!response.ok) {
-        setProblem(response.status === 429 ? copy.limited : copy.retry)
+        // The amount is already checked here, so a 400 means the server did not accept the email.
+        setProblem(response.status === 429 ? copy.limited : response.status === 400 ? copy.checkEmail : copy.retry)
         return
       }
       const { checkout } = await response.json() as { checkout?: string }
       if (flight.current !== controller || !dialog.current?.open) return
       if (!isChipCheckout(checkout)) throw new Error('Unexpected checkout URL')
-      dialog.current.close()
+      leaving = true
       window.location.assign(checkout)
     } catch {
+      leaving = false
       if (flight.current === controller) setProblem(copy.retry)
     } finally {
       clearTimeout(timer)
-      if (flight.current === controller) {
+      if (flight.current === controller && !leaving) {
         flight.current = null
         setPending(false)
       }
@@ -96,7 +106,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
     <h3 id="chip-title">{copy.chip}</h3>
     <p className="ds-hint" id="chip-help">{copy.choose}</p>
     <fieldset aria-describedby="chip-help support-terms">
-      <legend className="sr-only">{copy.amount}</legend>
+      <legend className="sr-only">{copy.group}</legend>
       <div className="ds-options">
         {[...supportPresets, 'custom'].map(value => <label key={value}>
           <input className="sr-only" type="radio" name="support-amount" value={value} checked={choice === value}
@@ -110,7 +120,7 @@ function Chip({ locale, enabled }: { locale: Locale; enabled: boolean }) {
       <div className="ds-field"><span>RM</span>
         <input id="support-custom" type="text" inputMode="decimal" autoComplete="off" placeholder="5.00"
           aria-invalid={error} aria-describedby={error ? 'chip-help support-error' : 'chip-help'} value={custom}
-          onChange={event => { setCustom(event.target.value); setTouched(true) }} onBlur={() => setTouched(true)} />
+          onChange={event => setCustom(event.target.value)} onBlur={() => setTouched(true)} />
       </div>
       {error && <p className="ds-error" id="support-error" role="alert">
         {!custom || /^0*[0-4](?:[.,]\d{1,2})?$/.test(custom) ? copy.minimum : copy.invalid}

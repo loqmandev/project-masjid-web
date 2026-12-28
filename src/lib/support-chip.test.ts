@@ -35,7 +35,8 @@ describe('one-time CHIP contributions', () => {
       expect(send).toHaveBeenCalledTimes(1)
       const [url, init] = send.mock.calls[0]
       expect(url).toBe('https://gate.chip-in.asia/api/v1/purchases/')
-      expect(init).toMatchObject({ method: 'POST', redirect: 'error' })
+      // The Workers runtime rejects 'error' at this compatibility date before sending anything.
+      expect(init).toMatchObject({ method: 'POST', redirect: 'manual' })
       expect(new Headers(init.headers).get('Authorization')).toBe('Bearer fake-unit-test-key')
       const data = JSON.parse(String(init.body))
       expect(data.purchase.products).toEqual([{ name: 'Jejak Masjid development support', price: sen }])
@@ -43,6 +44,7 @@ describe('one-time CHIP contributions', () => {
       expect(data.purchase.currency).toBe('MYR')
       expect(data.client).toEqual({ email: input.email })
       expect(data.force_recurring).toBe(false)
+      expect(data.send_receipt).toBe(true)
       expect(data.cancel_redirect).toBe(origin + '/#sokong')
     })
   it.each(['', '0', '1','4.99','4,99','4.999','5.001','5.', ' 5', '+5','-5','5e1','1,000.00','Infinity','NaN','999999999999999999999',5,null,{},true])(
@@ -52,12 +54,14 @@ describe('one-time CHIP contributions', () => {
       expect((await supportPurchase(post({ ...input, amount }), config(), send)).status).toBe(400)
       expect(send).not.toHaveBeenCalled()
     })
-  it('only offers checkout on a matching site and mode', () => {
+  it('offers live checkout whatever host asked first, because the homepage HTML is cached for everyone', () => {
     const env = config()
     const test = { ...env, SUPPORT_CHIP_MODE: 'test' }
     expect(supportEnabled(env, new URL(origin))).toBe(true)
     expect(supportEnabled(env, new URL('https://www.jejakmasjid.my/en'))).toBe(true)
-    expect(supportEnabled(env, new URL('https://preview.example.org'))).toBe(false)
+    for (const host of ['https://jejakmasjid.my:8443/', 'https://jejakmasjid.my:2053/en', 'https://jejakmasjid.my./']) {
+      expect(supportEnabled(env, new URL(host))).toBe(true)
+    }
     expect(supportEnabled(test, new URL(origin))).toBe(false)
     expect(supportEnabled(test, new URL('http://127.0.0.1:8792/'))).toBe(true)
     expect(supportEnabled({}, new URL(origin))).toBe(false)

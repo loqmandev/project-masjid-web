@@ -95,6 +95,9 @@ const PrivacyPolicyMs = () => {
           Halaman masjid boleh memaparkan peta daripada Google Maps. Apabila peta dimuatkan, Google menerima alamat IP anda dan mungkin menetapkan kuki, tertakluk kepada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Dasar Privasi Google</a>.
         </p>
         <p>
+          Jika anda menyokong Jejak Masjid melalui CHIP di laman web kami, kami menghantar alamat e-mel dan jumlah sumbangan anda kepada CHIP supaya CHIP dapat memproses bayaran dan menghantar resit kepada anda melalui e-mel. Anda memasukkan butiran pembayaran di halaman CHIP, bukan di laman kami. Kami tidak menyimpan alamat e-mel anda di laman web kami, tetapi kami boleh melihat sumbangan anda dalam akaun CHIP kami. Lihat <a href="https://www.chip-in.asia/privacy-policy" target="_blank" rel="noopener">Dasar Privasi CHIP</a>.
+        </p>
+        <p>
           Kami tidak meminta maklumat tentang bangsa, etnik, kesihatan atau kewangan anda. Jejak Masjid merekodkan masjid yang anda kunjungi dan, apabila anda daftar masuk pada waktu solat, solat yang anda hadiri serta streak solat anda. Maklumat ini boleh menggambarkan amalan agama anda. Kami menggunakannya hanya untuk menyediakan ciri-ciri ini kepada anda, menyimpannya secara peribadi kepada akaun anda seperti yang diterangkan di atas, dan tidak sekali-kali menggunakannya untuk pengiklanan.
         </p>
 
@@ -143,7 +146,7 @@ const PrivacyPolicyMs = () => {
             <strong>Menurut Undang-undang atau untuk Melindungi Hak:</strong> Jika kami percaya bahawa pendedahan maklumat tentang anda perlu untuk mematuhi proses undang-undang, menyiasat atau memulihkan kemungkinan pelanggaran dasar kami, atau melindungi hak, harta dan keselamatan orang lain, kami boleh berkongsi maklumat anda seperti yang dibenarkan atau dikehendaki oleh mana-mana undang-undang, peraturan atau regulasi yang terpakai.
           </li>
           <li>
-            <strong>Penyedia Perkhidmatan Pihak Ketiga:</strong> Kami boleh berkongsi maklumat anda dengan pihak ketiga yang melaksanakan perkhidmatan untuk kami atau bagi pihak kami, termasuk analisis data, penghantaran e-mel, perkhidmatan pengehosan, khidmat pelanggan dan bantuan pemasaran. Kami tidak menggunakan analitik pihak ketiga yang menjejak aktiviti anda merentasi laman web.
+            <strong>Penyedia Perkhidmatan Pihak Ketiga:</strong> Kami boleh berkongsi maklumat anda dengan pihak ketiga yang melaksanakan perkhidmatan untuk kami atau bagi pihak kami, termasuk pemprosesan bayaran, analisis data, penghantaran e-mel, perkhidmatan pengehosan, khidmat pelanggan dan bantuan pemasaran. Kami tidak menggunakan analitik pihak ketiga yang menjejak aktiviti anda merentasi laman web.
           </li>
         </ul>
         <p>

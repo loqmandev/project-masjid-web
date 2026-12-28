@@ -21,7 +21,15 @@ function allowedHost(env: WebEnv, url: URL) {
 }
 
 export function supportEnabled(env: WebEnv, url: URL) {
-  return allowedHost(env, url) && chipConfigured(env)
+  // The homepage HTML is shared from the edge cache for every host and port, so in live mode this must not
+  // depend on who asked first. The purchase endpoint still checks the exact origin. Test mode is loopback only.
+  return chipConfigured(env) && (env.SUPPORT_CHIP_MODE === 'live' || allowedHost(env, url))
+}
+
+/** Fixed reason codes only: never the key, the payer's email or CHIP's response body. */
+function failed(reason: string, status?: number) {
+  console.error('support-chip', reason, status ?? '')
+  return reply(502)
 }
 
 // Bound streamed bodies too; Content-Length can be absent on a Worker.
@@ -68,6 +76,7 @@ export async function supportPurchase(
     const gate = await env.SUPPORT_CHIP_LIMITER!.limit({ key: `development:${ip}` })
     if (!gate.success) return reply(429)
   } catch {
+    console.error('support-chip', 'limiter')
     return reply(503)
   }
 
@@ -75,26 +84,28 @@ export async function supportPurchase(
   // arbitrary return targets or success claims based on the browser coming back.
   try {
     const response = await send(purchaseUrl, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(9000),
+      // 'manual', not 'error': the Workers runtime throws on 'error' at this compatibility date, before sending
+      // anything. A redirect is then a 3xx, which the ok check below rejects.
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(9000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.SUPPORT_CHIP_SECRET}` },
       body: JSON.stringify({
         brand_id: env.SUPPORT_CHIP_BRAND_ID,
         client: { email },
         purchase: { currency: 'MYR', products: [{ name: 'Jejak Masjid development support', price: sen }] },
-        force_recurring: false, send_receipt: false,
+        force_recurring: false, send_receipt: true,
         cancel_redirect: `${SITE.url}${HOME_ALTERNATES[locale]}#sokong`,
       }),
     })
-    if (!response.ok) return reply(502)
+    if (!response.ok) return failed('status', response.status)
     const created = await response.json() as {
       id?: string; checkout_url?: string; brand_id?: string; status?: string; is_test?: boolean
       purchase?: { currency?: string; total?: number }
     }
     if (!isChipCheckout(created?.checkout_url) || created.checkout_url.split('/')[4] !== created.id ||
         created.brand_id !== env.SUPPORT_CHIP_BRAND_ID || created.status !== 'created' || created.is_test !== test ||
-        created.purchase?.currency !== 'MYR' || created.purchase.total !== sen) return reply(502)
+        created.purchase?.currency !== 'MYR' || created.purchase.total !== sen) return failed('mismatch', response.status)
     return reply(200, created.checkout_url)
-  } catch {
-    return reply(502)
+  } catch (error) {
+    return failed(error instanceof Error ? error.name : 'unknown')
   }
 }

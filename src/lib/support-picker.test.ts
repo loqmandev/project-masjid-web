@@ -30,13 +30,47 @@ describe('CHIP review', () => {
     for (const value of ['4.99', '-10', '5.999', '1e2', '0', '5.', '']) {
       fireEvent.change(field, { target: { value } })
       expect(button.disabled).toBe(true)
+      expect(screen.queryByRole('alert')).toBeNull()
     }
+    fireEvent.change(field, { target: { value: '4.99' } })
+    fireEvent.blur(field)
+    expect(screen.getByRole('alert').textContent).toMatch(/minimum/)
     fireEvent.change(field, { target: { value: '8.45' } })
     expect(button.textContent).toContain('RM8.45')
     expect(button.disabled).toBe(false)
     fireEvent.click(screen.getByText('RM20'))
     expect(button.textContent).toContain('RM20')
     expect(button.textContent).not.toContain('8.45')
+  })
+  it('names the amount group on its own', () => {
+    mount()
+    expect(screen.getByRole('group', { name: 'Contribution amount' })).toBeTruthy()
+  })
+  it('says to check the email when the server refuses it', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 400 })))
+    const { button, container } = mount()
+    fireEvent.click(button)
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'reader@example' } })
+    fireEvent.submit(container.querySelector('form')!)
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/check your email/))
+  })
+  it('stays busy while leaving for CHIP and is usable again when the browser restores the page', async () => {
+    const checkout = 'https://gate.chip-in.asia/p/11111111-2222-3333-4444-555555555555/'
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ checkout })))
+    vi.spyOn(console, 'error').mockImplementation(() => {}) // jsdom cannot navigate
+    const { button, container } = mount()
+    fireEvent.click(button)
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'reader@example.org' } })
+    fireEvent.submit(container.querySelector('form')!)
+    await new Promise(done => setTimeout(done, 20))
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByText('Opening CHIP…')).toBeTruthy()
+    expect(button.disabled).toBe(true)
+    const back = new Event('pageshow')
+    Object.defineProperty(back, 'persisted', { value: true })
+    fireEvent(window, back)
+    await waitFor(() => expect(button.disabled).toBe(false))
+    expect(container.querySelector<HTMLDialogElement>('.ds-chip dialog')!.open).toBe(false)
   })
   it('reviews first; only posts exact amount, email and locale once; handles rate limiting and clears on close', async () => {
     let resolve!: (response: Response) => void
