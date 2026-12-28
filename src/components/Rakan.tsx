@@ -43,6 +43,7 @@ const ideas = [
     'Cadangan pautan ke panduan sedia ada dan teks untuk e-mel tempahan. Integrasi khas dibincangkan berasingan.',
   ],
 ] as const
+const draftLimit = 1200
 const general = 'kerjasama dengan Jejak Masjid'
 const intro = (topic: string) =>
   `Salam Loqman, saya berminat untuk berbincang tentang ${topic}.`
@@ -56,10 +57,11 @@ export default function Rakan({ stats }: { stats: Stats | null }) {
   const encoded = encodeURIComponent(message)
   function choose(next: string) {
     const old = intro(topic)
-    const note = message.startsWith(old)
-      ? message.slice(old.length).trimStart()
-      : message
-    setMessage(intro(next) + (note ? '\n' + note : ''))
+    // Only replace our own greeting. Never prepend to or truncate a visitor's text.
+    if (message && !message.startsWith(old)) return
+    const updated = intro(next) + message.slice(old.length)
+    if (updated.length > draftLimit) return
+    setMessage(updated)
     setTopic(next)
   }
   return (
@@ -285,7 +287,7 @@ export default function Rakan({ stats }: { stats: Stats | null }) {
               <textarea
                 id="message"
                 rows={4}
-                maxLength={1200}
+                maxLength={draftLimit}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />

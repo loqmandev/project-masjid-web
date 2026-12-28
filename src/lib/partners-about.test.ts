@@ -106,7 +106,7 @@ describe('Partners page', () => {
         fireEvent.click(container.querySelector('#choose')!)
         const message=container.querySelector('textarea')!
         expect(message.value).toContain(container.querySelector('#idea-title')!.textContent!)
-        fireEvent.change(message,{target:{value:'A & B + C?'}})
+        fireEvent.change(message,{target:{value:message.value.split('\n')[0]+'\nA & B + C?'}})
         for (const [id,key] of [['wa','text'],['email','body']]) {
           const url=new URL(container.querySelector('#'+id)!.getAttribute('href')!)
           expect(url.searchParams.get(key)).toBe(message.value)
@@ -128,6 +128,26 @@ describe('Partners page', () => {
     expect(container.querySelector('#angka time')).toBeTruthy()
     expect(container.querySelector('a[href="#maklumat-syarikat"]')!.textContent).toBe(copy.contact)
     expect(container.textContent).not.toMatch(/RM\s?\d|\bMYR\b/)
+  })
+  for (const draft of ['Assalamualaikum Loqman, saya ada idea.', 'A'.repeat(1200)]) {
+    it(`preserves a custom ${draft.length}-character draft when switching topics`, () => {
+      const { container } = render(createElement(Partners, { locale: 'ms', stats }))
+      const message = container.querySelector('textarea')!
+      fireEvent.change(message, { target: { value: draft } })
+      fireEvent.click(container.querySelector('#misi a')!)
+      fireEvent.click(container.querySelector('#choose')!)
+      expect(message.value).toBe(draft)
+      expect(new URL(container.querySelector('#wa')!.getAttribute('href')!).searchParams.get('text')).toBe(draft)
+    })
+  }
+  it('keeps the existing draft when a longer greeting would overflow', () => {
+    const { container } = render(createElement(Partners, { locale: 'ms', stats }))
+    const message = container.querySelector('textarea')!
+    fireEvent.click(container.querySelector('#misi a')!)
+    const draft = (message.value + '\n').padEnd(1200, 'x')
+    fireEvent.change(message, { target: { value: draft } })
+    fireEvent.click(container.querySelector('#choose')!)
+    expect(message.value).toBe(draft)
   })
   it('hides the PDF button while no profile is uploaded, and links it once there is one', () => {
     const { container } = render(createElement(Partners, { locale: 'en', stats }))
