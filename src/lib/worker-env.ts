@@ -16,6 +16,11 @@ export type WebEnv = AssociationEnv & {
   ABOUT_PAGE_ENABLED?: string
   /** JM-075 visitor template: comma-separated masjid slugs. Unset = no venue. wrangler.jsonc lists MyTOWN only; release still needs every evidence hold cleared. */
   VISUAL_DIRECTIONS_VENUES?: string
+  // Dedicated development-support configuration; never the Shop account or a browser key.
+  SUPPORT_CHIP_MODE?: string
+  SUPPORT_CHIP_BRAND_ID?: string
+  SUPPORT_CHIP_SECRET?: string
+  SUPPORT_CHIP_LIMITER?: { limit(input: { key: string }): Promise<{ success: boolean }> }
   JM_API_BASE?: string
   JM_API?: { fetch(request: Request): Promise<Response> }
 }

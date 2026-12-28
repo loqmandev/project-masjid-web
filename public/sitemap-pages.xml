@@ -20,7 +20,7 @@
     <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/privasi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/privacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/privacy" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -29,7 +29,7 @@
     <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/privasi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/privacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/privacy" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -61,6 +61,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/en/partners" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/en/partners" />
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://jejakmasjid.my/sokong</loc>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/sokong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/en/support-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/en/support-us" />
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://jejakmasjid.my/en/support-us</loc>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jejakmasjid.my/sokong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jejakmasjid.my/en/support-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jejakmasjid.my/en/support-us" />
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

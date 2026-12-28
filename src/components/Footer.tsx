@@ -3,7 +3,7 @@ import { Wordmark } from '@/components/ui/Logo'
 import { Container } from '@/components/ui/Section'
 import { APP_STORE_URL, PLAY_STORE_URL, PRODUCTS, productHref, SITE } from '@/lib/site'
 import { operatorLine } from '@/lib/company'
-import { localeForPath, t } from '@/lib/i18n'
+import { localeForPath, SUPPORT_ALTERNATES, t } from '@/lib/i18n'
 
 export default function Footer() {
   const path = useLocation({ select: location => location.pathname })
@@ -29,13 +29,14 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-deep-muted">
               <li><a href={APP_STORE_URL} className="hover:text-deep-foreground">App Store</a></li>
               <li><a href={PLAY_STORE_URL} className="hover:text-deep-foreground">Google Play</a></li>
+              <li><a href={SUPPORT_ALTERNATES[locale]} className="hover:text-deep-foreground">{copy.development.link}</a></li>
               <li><a href="/download" className="hover:text-deep-foreground">{copy.nav.download}</a></li>
             </ul>
           </nav>
           <nav aria-label={copy.footer.company}>
             <h2 className="mb-4 text-lg text-deep-foreground">{copy.footer.company}</h2>
             <ul className="space-y-3 text-sm text-deep-muted">
-              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/rakan' : '/en/partners'} className="hover:text-deep-foreground">{copy.nav.collaborate}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">Support</a></li><li>{locale === 'ms' ? <a href="/privasi">Dasar Privasi</a> : <a href="/privacy">Privacy Policy</a>}</li><li><a href="/tos">Terms of Service</a></li>
+              <li><a href="/blog" className="hover:text-deep-foreground">{copy.nav.blog}</a></li><li><a href={locale === 'ms' ? '/rakan' : '/en/partners'} className="hover:text-deep-foreground">{copy.nav.collaborate}</a></li><li><a href={locale === 'ms' ? '/#faq' : '/en#faq'} className="hover:text-deep-foreground">{copy.nav.faqFull}</a></li><li><a href="/support">{copy.footer.help}</a></li><li>{locale === 'ms' ? <a href="/privasi">Dasar Privasi</a> : <a href="/privacy">Privacy Policy</a>}</li><li><a href="/tos">Terms of Service</a></li>
               <li><a className="break-words" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             </ul>
           </nav>

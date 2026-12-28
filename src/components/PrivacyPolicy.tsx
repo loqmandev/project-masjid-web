@@ -94,6 +94,9 @@ const PrivacyPolicy = () => {
           Masjid pages can show a map from Google Maps. When the map loads, Google receives your IP address and may set cookies, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
         </p>
         <p>
+          If you support Jejak Masjid through CHIP on our website, we send your email address and contribution amount to CHIP so it can process the payment and email your receipt. You enter your full name and payment details on CHIP's page, not on ours. We do not save your name or email address on our website, but we can see them with your contribution in our CHIP account. See <a href="https://www.chip-in.asia/privacy-policy" target="_blank" rel="noopener">CHIP's Privacy Policy</a>.
+        </p>
+        <p>
           We do not ask for your race, ethnicity, health or financial information. Jejak Masjid does record the masjids you visit and, when you check in at prayer times, which prayers you attended and your prayer streaks. This information can reveal your religious practice. We use it only to provide these features to you, keep it private to your account as described above, and never use it for advertising.
         </p>
 
@@ -142,19 +145,19 @@ const PrivacyPolicy = () => {
             <strong>By Law or to Protect Rights:</strong> If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.
           </li>
           <li>
-            <strong>Third-Party Service Providers:</strong> We may share your information with third parties that perform services for us or on our behalf, including data analysis, email delivery, hosting services, customer service, and marketing assistance. We do not use third-party analytics that track your activities across websites.
+            <strong>Third-Party Service Providers:</strong> We may share your information with third parties that perform services for us or on our behalf, including payment processing, data analysis, email delivery, hosting services, customer service, and marketing assistance. We do not use third-party analytics that track your activities across websites.
           </li>
         </ul>
         <p>
           For Google OAuth verification purposes, we explicitly state that:
-          <ul>
-            <li>We only access your email address and basic profile information (name, profile picture) to facilitate your account creation and login experience.</li>
-            <li>We do not transfer this data to any other third parties.</li>
-            <li>We do not use this data for personalized advertising.</li>
-            <li>We do not sell user data.</li>
-            <li>We only use the data to provide the core functionality of Jejak Masjid, which is to help you track and remember your mosque visits.</li>
-          </ul>
         </p>
+        <ul>
+          <li>We only access your email address and basic profile information (name, profile picture) to facilitate your account creation and login experience.</li>
+          <li>We do not transfer this data to any other third parties.</li>
+          <li>We do not use this data for personalized advertising.</li>
+          <li>We do not sell user data.</li>
+          <li>We only use the data to provide the core functionality of Jejak Masjid, which is to help you track and remember your mosque visits.</li>
+        </ul>
 
         <h2>6. Data Security</h2>
         <p>

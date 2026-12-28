@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LogoMark, Wordmark } from '@/components/ui/Logo'
 import { Container } from '@/components/ui/Section'
 import { PRODUCTS, productHref } from '@/lib/site'
-import { localeForPath, t, twinForPath } from '@/lib/i18n'
+import { localeForPath, SUPPORT_ALTERNATES, t, twinForPath } from '@/lib/i18n'
 
 export default function Header() {
   const path = useLocation({ select: location => location.pathname })
@@ -24,6 +24,7 @@ export function HeaderContent({ path }: { path: string }) {
     { href: `${anchor}#ciri`, label: copy.nav.features },
     { href: '/blog', label: copy.nav.blog },
     { href: locale === 'ms' ? '/rakan' : '/en/partners', label: copy.nav.collaborate },
+    { href: SUPPORT_ALTERNATES[locale], label: copy.nav.supportUs },
   ]
   const menuProducts = PRODUCTS.filter(product => product.id !== 'collaboration')
   const [open, setOpen] = useState(false)
