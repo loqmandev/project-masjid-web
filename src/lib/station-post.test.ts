@@ -174,6 +174,55 @@ describe('server-rendered HTML', () => {
   })
 })
 
+describe('Asy-Syakirin KLCC FAQ', () => {
+  const question = 'Turun stesen mana untuk ke Masjid Asy-Syakirin KLCC?'
+  const answer = 'Untuk ke Masjid Asy-Syakirin di Taman KLCC (Jalan Pinang), turun di MRT Persiaran KLCC. LRT KLCC juga boleh.'
+  const faq = (d: StationPostData, flags: BlogFlags) => stationPostView(d, flags).faq.find((f) => f.q === question)!
+  it('uses the canonical mosque rather than the closer similarly named surau', () => {
+    expect(faq(data, ON)).toEqual({
+      q: question,
+      a: answer,
+      stationLinks: [
+        { label: 'MRT Persiaran KLCC', href: '/stesen/persiaran-klcc' },
+        { label: 'LRT KLCC', href: '/stesen/klcc' },
+      ],
+    })
+    expect(faq(data, OFF)).toEqual({ q: question, a: answer })
+    expect(data.stations['bandar-tun-razak'].places.some((p) => p.kind === 'surau' && p.name.includes('Syakirin'))).toBe(true)
+    expect(data.stations['muhibbah'].places.some((p) => p.kind === 'surau' && p.name.includes('Syakirin'))).toBe(true)
+  })
+
+  it('does not fall back to a different place or a surau if exact station data is absent', () => {
+    const copy = structuredClone(data)
+    for (const slug of ['persiaran-klcc', 'klcc']) {
+      const mosque = copy.stations[slug].places.find((p) => p.slug === 'masjid-asy-syakirin-kuala-lumpur')!
+      mosque.kind = 'surau'
+    }
+    const entry = faq(copy, ON)
+    expect(entry.a).toContain('Semak lokasi')
+    expect(entry.a).not.toMatch(/Bandar Tun Razak|Muhibbah|Ampang Park/)
+    expect(entry.stationLinks).toBeUndefined()
+  })
+
+  it('renders the same correct answer in the SSR FAQ and structured data', async () => {
+    const { renderStationPostHtml } = await import('./station-post-html')
+    const html = renderStationPostHtml(SLUG, ON)!
+    const visible = html.split('<h3>' + question + '</h3>')[1].split('</p>')[0]
+    expect(visible).toContain(answer)
+    expect(visible).toContain('href="/stesen/persiaran-klcc"')
+    expect(visible).toContain('href="/stesen/klcc"')
+    expect(visible).not.toMatch(/Bandar Tun Razak|Muhibbah/)
+    const ld = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
+    const schemaFaq = ld['@graph'].find((node: { '@type': string }) => node['@type'] === 'FAQPage')
+    const schemaQuestion = schemaFaq.mainEntity.find((node: { name: string }) => node.name === question)
+    expect(schemaQuestion.acceptedAnswer.text).toBe(answer)
+    const off = renderStationPostHtml(SLUG, OFF)!
+    const visibleOff = off.split('<h3>' + question + '</h3>')[1].split('</p>')[0]
+    expect(visibleOff).toContain(answer)
+    expect(visibleOff).not.toContain('href=')
+  })
+})
+
 describe('JSON-LD', () => {
   it('BlogPosting with the data date, BreadcrumbList, one ItemList per line, FAQPage', () => {
     const v = stationPostView(data, ON)

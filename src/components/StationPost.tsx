@@ -416,7 +416,20 @@ export function StationPostBody({ meta, view }: { meta: Pick<BlogMeta, 'title'>;
           {view.faq.map((f) => (
             <div key={f.q}>
               <h3>{f.q}</h3>
-              <p>{f.a}</p>
+              <p>
+                {f.a}
+                {f.stationLinks?.length ? (
+                  <>
+                    {' Lihat stesen: '}
+                    {f.stationLinks.map((link, i) => (
+                      <span key={link.href}>
+                        {i > 0 ? ' · ' : null}
+                        <a href={link.href}>{link.label}</a>
+                      </span>
+                    ))}
+                  </>
+                ) : null}
+              </p>
             </div>
           ))}
         </section>

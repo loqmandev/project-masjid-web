@@ -98,7 +98,7 @@ export type ViewLine = PostLine & {
   importHref: string | null
 }
 export type JumaatRow = { station: string; stationSlug: string; lines: string[]; place: ViewPlace }
-export type FaqItem = { q: string; a: string }
+export type FaqItem = { q: string; a: string; stationLinks?: Array<{ label: string; href: string }> }
 export type EnglishLine = { station: string; text: string }
 export type StationPostView = {
   updated: string
@@ -185,6 +185,29 @@ function whichStationAnswer(data: StationPostData, re: RegExp, label: string) {
   return `${cap(walkPhrase(first.station, first.p))}.${also}`
 }
 
+/** The KLCC mosque shares its name stem with several unrelated surau. Require its canonical identity. */
+function klccMosqueFaq(data: StationPostData, flags: BlogFlags): FaqItem {
+  const q = 'Turun stesen mana untuk ke Masjid Asy-Syakirin KLCC?'
+  const mosqueSlug = 'masjid-asy-syakirin-kuala-lumpur'
+  const options = [
+    { slug: 'persiaran-klcc', label: 'MRT Persiaran KLCC' },
+    { slug: 'klcc', label: 'LRT KLCC' },
+  ].filter(({ slug }) =>
+    data.stations[slug]?.places.some((p) => p.kind === 'masjid' && p.slug === mosqueSlug),
+  )
+
+  const [first, second] = options
+  if (!first) {
+    return { q, a: 'Semak lokasi Masjid Asy-Syakirin di Taman KLCC (Jalan Pinang) dalam aplikasi Jejak Masjid.' }
+  }
+  return {
+    q,
+    a: `Untuk ke Masjid Asy-Syakirin di Taman KLCC (Jalan Pinang), turun di ${first.label}.` +
+      (second ? ` ${second.label} juga boleh.` : ''),
+    ...(flags.stationPages ? { stationLinks: options.map(({ slug, label }) => ({ label, href: `/stesen/${slug}` })) } : {}),
+  }
+}
+
 /** Soalan lazim (BM). Answers are built from the data; anything not in the data is phrased generally. */
 export function faqItems(data: StationPostData, flags: BlogFlags): FaqItem[] {
   const trx = data.stations['tun-razak-exchange']
@@ -215,7 +238,7 @@ export function faqItems(data: StationPostData, flags: BlogFlags): FaqItem[] {
     { q: 'Masjid mana paling dekat dengan stesen TRX untuk solat Jumaat?', a: trxAnswer },
     { q: 'Turun stesen mana untuk ke Masjid Negara?', a: whichStationAnswer(data, /^masjid negara$/i, 'Masjid Negara') },
     { q: 'Turun stesen mana untuk ke Masjid Jamek Kuala Lumpur?', a: whichStationAnswer(data, /masjid jamek sultan abdul samad/i, 'Masjid Jamek Sultan Abdul Samad') },
-    { q: 'Turun stesen mana untuk ke Masjid As-Syakirin KLCC?', a: whichStationAnswer(data, /sy?akirin/i, 'Masjid As-Syakirin') },
+    klccMosqueFaq(data, flags),
     {
       q: 'Ada surau di dalam stesen?',
       a: uniqueInStation.length
