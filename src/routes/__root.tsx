@@ -19,35 +19,22 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#003130' },
+      { name: 'theme-color', content: '#052f2e' },
       { name: 'apple-mobile-web-app-title', content: SITE.name },
       { name: 'author', content: SITE.legalName },
       // Smart App Banner for Safari on iOS.
       { name: 'apple-itunes-app', content: 'app-id=6757920248' },
-      // Child routes may replace the image without knowing its dimensions.
+      // Child routes may replace the image with a different format or size.
       ...seo().meta.filter(
         (meta) =>
+          meta.property !== 'og:image:type' &&
           meta.property !== 'og:image:width' &&
           meta.property !== 'og:image:height',
       ),
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      // Fetch the two faces alongside the CSS rather than after it parses.
-      {
-        rel: 'preload',
-        as: 'font',
-        type: 'font/woff2',
-        href: '/fonts/nunito-latin.woff2',
-        crossOrigin: 'anonymous',
-      },
-      {
-        rel: 'preload',
-        as: 'font',
-        type: 'font/woff2',
-        href: '/fonts/plus-jakarta-sans-latin.woff2',
-        crossOrigin: 'anonymous',
-      },
+      { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/nunito-latin.woff2', crossOrigin: 'anonymous' },
       { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
       { rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },

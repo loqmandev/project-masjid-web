@@ -6,6 +6,7 @@ import { validPublicStats, statsDate, statsNumber } from '@/lib/public-stats'
 import { PressLinks } from './TrustStrip'
 import { Container } from './ui/Section'
 import { COMPANY, partnerProfileUrl } from '@/lib/company'
+import type { Locale } from '@/lib/i18n'
 import { partnersCopy } from '@/lib/partners-copy'
 import type { PublicStats as Stats } from '@/lib/public-stats'
 import './rakan.css'
@@ -47,6 +48,22 @@ const draftLimit = 1200
 const general = 'kerjasama dengan Jejak Masjid'
 const intro = (topic: string) =>
   `Salam Loqman, saya berminat untuk berbincang tentang ${topic}.`
+
+/** This is the live guide visitors can open, separate from the proposed campaign. */
+export function GuideCard({ locale }: { locale: Locale }) {
+  return (
+    <a className="jm-guide-card" href="/stesen/masjid-jamek">
+      <img src="/revamp/jamek.webp" width={810} height={579} alt="" />
+      <span className="jm-guide-lines">
+        <span>KJ</span> <span>AG</span> <span>SP</span>
+        {locale === 'ms' ? 'Stesen Masjid Jamek' : 'Masjid Jamek station'}
+      </span>
+      <b>Masjid Jamek Sultan Abdul Samad</b>
+      <span>{locale === 'ms' ? 'Buka panduan sebenar' : 'See a live station guide (Malay)'} ↗</span>
+    </a>
+  )
+}
+
 export default function Rakan({ stats }: { stats: Stats | null }) {
   const data = validPublicStats(stats),
     number = statsNumber('ms')
@@ -67,13 +84,13 @@ export default function Rakan({ stats }: { stats: Stats | null }) {
   return (
     <>
       <Header />
-      <main id="main-content" className="jm-rakan">
+      <main id="main-content" className="jm-interior jm-rakan">
         <div className="r-wrap">
-          <div className="r-inner">
-            <div className="r-grid">
+          <div className="jm-paper">
+            <div className="r-grid r-inner">
               <div>
                 <div className="k">Rakan kerjasama</div>
-                <h1>
+                <h1 className="jm-display">
                   Bantu orang ramai <br />
                   <em>singgah di masjid.</em>
                 </h1>
@@ -88,22 +105,14 @@ export default function Rakan({ stats }: { stats: Stats | null }) {
                 <a id="idea" onClick={() => choose(general)} href="#hubungi">
                   Saya ada idea ↗
                 </a>
+                <a className="jm-campaign-link" href="#misi">
+                  Terokai cadangan kempen ↓
+                </a>
               </div>
-              <a className="poster" href="#misi">
-                <span>Cadangan kempen · Terbuka untuk kerjasama</span>
-                <div>Jejak Masjid Malaysia</div>
-                <b>Misi 100,000 KM</b>
-                <img
-                  src="/rakan-2026/misi.svg"
-                  alt=""
-                  width={600}
-                  height={400}
-                />
-                <div className="poster-link">
-                  Bagaimana jenama anda boleh terlibat? ↓
-                </div>
-              </a>
+              <GuideCard locale="ms" />
             </div>
+          </div>
+          <div className="r-inner">
             {data && (
               <section
                 id="angka"
@@ -163,22 +172,28 @@ export default function Rakan({ stats }: { stats: Stats | null }) {
                     sebagai hari kunjungan, walaupun jarak tidak bertambah.
                   </b>
                 </div>
-                <div className="band">
-                  <h3>Contoh untuk jenama pelancongan</h3>
-                  <p>
-                    Pasukan anda pilih satu laluan popular. Kami sediakan
-                    panduan persinggahan dengan kredit kepada jenama anda untuk
-                    dikongsi kepada pelanggan sebelum mereka bertolak.
-                  </p>
-                  <p>
-                    Kita boleh semak jumlah klik jika tersedia. Bagi kempen,
-                    kita boleh bersetuju untuk melaporkan jumlah peserta dan
-                    berapa ramai yang kembali pada hari lain.
-                  </p>
-                  <a href="#hubungi" onClick={() => choose('Misi 100,000 KM')}>
-                    Bincang tentang misi ini →
-                  </a>
-                </div>
+                <figure className="poster">
+                  <span>Cadangan kempen · Terbuka untuk kerjasama</span>
+                  <div>Jejak Masjid Malaysia</div>
+                  <b>Misi 100,000 KM</b>
+                  <img src="/rakan-2026/misi.svg" alt="" loading="lazy" width={600} height={400} />
+                </figure>
+              </div>
+              <div className="band mt-6">
+                <h3>Contoh untuk jenama pelancongan</h3>
+                <p>
+                  Pasukan anda pilih satu laluan popular. Kami sediakan
+                  panduan persinggahan dengan kredit kepada jenama anda untuk
+                  dikongsi kepada pelanggan sebelum mereka bertolak.
+                </p>
+                <p>
+                  Kita boleh semak jumlah klik jika tersedia. Bagi kempen,
+                  kita boleh bersetuju untuk melaporkan jumlah peserta dan
+                  berapa ramai yang kembali pada hari lain.
+                </p>
+                <a href="#hubungi" onClick={() => choose('Misi 100,000 KM')}>
+                  Bincang tentang misi ini →
+                </a>
               </div>
             </section>
             <section className="r-block" id="peluang">

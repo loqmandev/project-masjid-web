@@ -14,8 +14,24 @@ describe('localized SEO', () => {
         { rel: 'alternate', hrefLang: 'x-default', href: SITE.url + alternates.en },
       ])
       expect(result.meta).toContainEqual({ property: 'og:locale', content: locale === 'ms' ? 'ms_MY' : 'en_US' })
+      const imageUrl = SITE.url + (locale === 'ms' ? SITE.ogImage : SITE.ogImageEn)
+      const alt = expect.stringContaining(locale === 'ms' ? 'Pasport Masjid?' : 'A mosque passport?')
+      expect(result.meta).toContainEqual({ property: 'og:image', content: imageUrl })
+      expect(result.meta).toContainEqual({ name: 'twitter:image', content: imageUrl })
+      expect(result.meta).toContainEqual({ property: 'og:image:alt', content: alt })
+      expect(result.meta).toContainEqual({ name: 'twitter:image:alt', content: alt })
+      expect(result.meta).toContainEqual({ property: 'og:image:type', content: 'image/png' })
     })
   }
+  it('keeps custom covers and their descriptions independent of the passport artwork', () => {
+    const image = 'https://bucket.jejakmasjid.my/masjid.jpg'
+    const title = 'Masjid Wilayah Persekutuan'
+    const { meta } = seo({ title, image })
+    expect(meta).toContainEqual({ property: 'og:image', content: image })
+    expect(meta).toContainEqual({ property: 'og:image:alt', content: title })
+    expect(meta).toContainEqual({ name: 'twitter:image:alt', content: title })
+    expect(meta.some(m => ['og:image:type', 'og:image:width', 'og:image:height'].includes(m.property))).toBe(false)
+  })
   it('preserves default SEO for pages without alternates', () => {
     const result = seo({ path: '/privacy' })
     expect(result.links).toHaveLength(1)

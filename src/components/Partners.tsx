@@ -1,4 +1,4 @@
-import Rakan from './Rakan'
+import Rakan, { GuideCard } from './Rakan'
 import Header from './Header'
 import Footer from './Footer'
 import { Container } from './ui/Section'
@@ -23,16 +23,19 @@ export default function Partners({ locale, stats = null }: { locale: Locale; sta
   if (locale === 'ms') return <Rakan stats={stats} />
   const copy = partnersCopy(locale).partners
   const pdf = partnerProfileUrl(locale)
-  return <><Header /><main id="main-content">
-    <section className="on-deep bg-deep py-16 text-deep-foreground sm:py-24"><Container>
-      <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl">{copy.hero}</h1>
-      <p className="mt-5 max-w-2xl text-lg">We’re looking for a venue, community project or publisher to make a free visitor guide. You check one detail. We prepare the card. Each side shares it once, only after both approve.</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a className={`${button} bg-accent text-accent-foreground`} href={`${COMPANY.whatsapp}?text=${encodeURIComponent('Hi Loqman, could we discuss a visitor guide with Jejak Masjid?')}`}>Discuss a guide</a>
-        <a className="self-center underline underline-offset-4" href="/stesen/masjid-jamek">See a live station guide (Malay)</a>
-        {pdf ? <a className={`${button} bg-accent text-accent-foreground hover:bg-accent/90`} href={pdf}>{copy.pdf}</a> : null}
-        <a className={`${button} border border-white/40 text-deep-foreground hover:bg-white/10`} href="#maklumat-syarikat">{copy.contact}</a>
+  return <><Header /><main id="main-content" className="jm-interior">
+    <section className="jm-paper"><Container className="jm-partner-grid">
+      <div>
+        <p className="eyebrow mb-3">{copy.title}</p>
+        <h1 className="jm-display">{copy.hero}</h1>
+        <p className="mt-5 max-w-2xl text-lg">We’re looking for a venue, community project or publisher to make a free visitor guide. You check one detail. We prepare the card. Each side shares it once, only after both approve.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a className={`${button} bg-deep text-deep-foreground hover:bg-primary-strong`} href={`${COMPANY.whatsapp}?text=${encodeURIComponent('Hi Loqman, could we discuss a visitor guide with Jejak Masjid?')}`}>Discuss a guide</a>
+          {pdf ? <a className={`${button} bg-accent text-accent-foreground hover:bg-accent/90`} href={pdf}>{copy.pdf}</a> : null}
+          <a className={`${button} border border-primary hover:bg-surface`} href="#maklumat-syarikat">{copy.contact}</a>
+        </div>
       </div>
+      <GuideCard locale="en" />
     </Container></section>
     <PublicStats locale={locale} stats={stats} summary />
     <Container className="space-y-16 py-16 sm:space-y-20 sm:py-24">

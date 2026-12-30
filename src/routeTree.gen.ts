@@ -17,10 +17,14 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RakanRouteImport } from './routes/rakan'
 import { Route as PrivasiRouteImport } from './routes/privasi'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PanduanTrenRouteImport } from './routes/panduan-tren'
+import { Route as MuatTurunRouteImport } from './routes/muat-turun'
 import { Route as KolaborasiRouteImport } from './routes/kolaborasi'
+import { Route as JejakIbadahRouteImport } from './routes/jejak-ibadah'
 import { Route as GoogleGroupsRouteImport } from './routes/google-groups'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as CiriRouteImport } from './routes/ciri'
 import { Route as BetaIosRouteImport } from './routes/beta-ios'
 import { Route as BetaAndroidRouteImport } from './routes/beta-android'
 import { Route as IndexRouteImport } from './routes/index'
@@ -35,6 +39,9 @@ import { Route as MasjidSlugRouteImport } from './routes/masjid.$slug'
 import { Route as LaluanCodeRouteImport } from './routes/laluan.$code'
 import { Route as EnSupportUsRouteImport } from './routes/en_.support-us'
 import { Route as EnPartnersRouteImport } from './routes/en_.partners'
+import { Route as EnJejakIbadahRouteImport } from './routes/en_.jejak-ibadah'
+import { Route as EnFeaturesRouteImport } from './routes/en_.features'
+import { Route as EnDownloadRouteImport } from './routes/en_.download'
 import { Route as EnCollaborationRouteImport } from './routes/en_.collaboration'
 import { Route as EnAboutRouteImport } from './routes/en_.about'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -87,9 +94,24 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PanduanTrenRoute = PanduanTrenRouteImport.update({
+  id: '/panduan-tren',
+  path: '/panduan-tren',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuatTurunRoute = MuatTurunRouteImport.update({
+  id: '/muat-turun',
+  path: '/muat-turun',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KolaborasiRoute = KolaborasiRouteImport.update({
   id: '/kolaborasi',
   path: '/kolaborasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JejakIbadahRoute = JejakIbadahRouteImport.update({
+  id: '/jejak-ibadah',
+  path: '/jejak-ibadah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoogleGroupsRoute = GoogleGroupsRouteImport.update({
@@ -105,6 +127,11 @@ const EnRoute = EnRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CiriRoute = CiriRouteImport.update({
+  id: '/ciri',
+  path: '/ciri',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BetaIosRoute = BetaIosRouteImport.update({
@@ -177,6 +204,21 @@ const EnPartnersRoute = EnPartnersRouteImport.update({
   path: '/en/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnJejakIbadahRoute = EnJejakIbadahRouteImport.update({
+  id: '/en_/jejak-ibadah',
+  path: '/en/jejak-ibadah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnFeaturesRoute = EnFeaturesRouteImport.update({
+  id: '/en_/features',
+  path: '/en/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnDownloadRoute = EnDownloadRouteImport.update({
+  id: '/en_/download',
+  path: '/en/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnCollaborationRoute = EnCollaborationRouteImport.update({
   id: '/en_/collaboration',
   path: '/en/collaboration',
@@ -239,10 +281,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/beta-android': typeof BetaAndroidRoute
   '/beta-ios': typeof BetaIosRoute
+  '/ciri': typeof CiriRoute
   '/download': typeof DownloadRoute
   '/en': typeof EnRoute
   '/google-groups': typeof GoogleGroupsRoute
+  '/jejak-ibadah': typeof JejakIbadahRoute
   '/kolaborasi': typeof KolaborasiRoute
+  '/muat-turun': typeof MuatTurunRoute
+  '/panduan-tren': typeof PanduanTrenRoute
   '/privacy': typeof PrivacyRoute
   '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
@@ -257,6 +303,9 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/en/download': typeof EnDownloadRoute
+  '/en/features': typeof EnFeaturesRoute
+  '/en/jejak-ibadah': typeof EnJejakIbadahRoute
   '/en/partners': typeof EnPartnersRoute
   '/en/support-us': typeof EnSupportUsRoute
   '/laluan/$code': typeof LaluanCodeRoute
@@ -278,10 +327,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/beta-android': typeof BetaAndroidRoute
   '/beta-ios': typeof BetaIosRoute
+  '/ciri': typeof CiriRoute
   '/download': typeof DownloadRoute
   '/en': typeof EnRoute
   '/google-groups': typeof GoogleGroupsRoute
+  '/jejak-ibadah': typeof JejakIbadahRoute
   '/kolaborasi': typeof KolaborasiRoute
+  '/muat-turun': typeof MuatTurunRoute
+  '/panduan-tren': typeof PanduanTrenRoute
   '/privacy': typeof PrivacyRoute
   '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
@@ -296,6 +349,9 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/collaboration': typeof EnCollaborationRoute
+  '/en/download': typeof EnDownloadRoute
+  '/en/features': typeof EnFeaturesRoute
+  '/en/jejak-ibadah': typeof EnJejakIbadahRoute
   '/en/partners': typeof EnPartnersRoute
   '/en/support-us': typeof EnSupportUsRoute
   '/laluan/$code': typeof LaluanCodeRoute
@@ -318,10 +374,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/beta-android': typeof BetaAndroidRoute
   '/beta-ios': typeof BetaIosRoute
+  '/ciri': typeof CiriRoute
   '/download': typeof DownloadRoute
   '/en': typeof EnRoute
   '/google-groups': typeof GoogleGroupsRoute
+  '/jejak-ibadah': typeof JejakIbadahRoute
   '/kolaborasi': typeof KolaborasiRoute
+  '/muat-turun': typeof MuatTurunRoute
+  '/panduan-tren': typeof PanduanTrenRoute
   '/privacy': typeof PrivacyRoute
   '/privasi': typeof PrivasiRoute
   '/rakan': typeof RakanRoute
@@ -336,6 +396,9 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/en_/about': typeof EnAboutRoute
   '/en_/collaboration': typeof EnCollaborationRoute
+  '/en_/download': typeof EnDownloadRoute
+  '/en_/features': typeof EnFeaturesRoute
+  '/en_/jejak-ibadah': typeof EnJejakIbadahRoute
   '/en_/partners': typeof EnPartnersRoute
   '/en_/support-us': typeof EnSupportUsRoute
   '/laluan/$code': typeof LaluanCodeRoute
@@ -359,10 +422,14 @@ export interface FileRouteTypes {
     | '/'
     | '/beta-android'
     | '/beta-ios'
+    | '/ciri'
     | '/download'
     | '/en'
     | '/google-groups'
+    | '/jejak-ibadah'
     | '/kolaborasi'
+    | '/muat-turun'
+    | '/panduan-tren'
     | '/privacy'
     | '/privasi'
     | '/rakan'
@@ -377,6 +444,9 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/en/about'
     | '/en/collaboration'
+    | '/en/download'
+    | '/en/features'
+    | '/en/jejak-ibadah'
     | '/en/partners'
     | '/en/support-us'
     | '/laluan/$code'
@@ -398,10 +468,14 @@ export interface FileRouteTypes {
     | '/'
     | '/beta-android'
     | '/beta-ios'
+    | '/ciri'
     | '/download'
     | '/en'
     | '/google-groups'
+    | '/jejak-ibadah'
     | '/kolaborasi'
+    | '/muat-turun'
+    | '/panduan-tren'
     | '/privacy'
     | '/privasi'
     | '/rakan'
@@ -416,6 +490,9 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/en/about'
     | '/en/collaboration'
+    | '/en/download'
+    | '/en/features'
+    | '/en/jejak-ibadah'
     | '/en/partners'
     | '/en/support-us'
     | '/laluan/$code'
@@ -437,10 +514,14 @@ export interface FileRouteTypes {
     | '/'
     | '/beta-android'
     | '/beta-ios'
+    | '/ciri'
     | '/download'
     | '/en'
     | '/google-groups'
+    | '/jejak-ibadah'
     | '/kolaborasi'
+    | '/muat-turun'
+    | '/panduan-tren'
     | '/privacy'
     | '/privasi'
     | '/rakan'
@@ -455,6 +536,9 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/en_/about'
     | '/en_/collaboration'
+    | '/en_/download'
+    | '/en_/features'
+    | '/en_/jejak-ibadah'
     | '/en_/partners'
     | '/en_/support-us'
     | '/laluan/$code'
@@ -477,10 +561,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BetaAndroidRoute: typeof BetaAndroidRoute
   BetaIosRoute: typeof BetaIosRoute
+  CiriRoute: typeof CiriRoute
   DownloadRoute: typeof DownloadRoute
   EnRoute: typeof EnRoute
   GoogleGroupsRoute: typeof GoogleGroupsRoute
+  JejakIbadahRoute: typeof JejakIbadahRoute
   KolaborasiRoute: typeof KolaborasiRoute
+  MuatTurunRoute: typeof MuatTurunRoute
+  PanduanTrenRoute: typeof PanduanTrenRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivasiRoute: typeof PrivasiRoute
   RakanRoute: typeof RakanRoute
@@ -495,6 +583,9 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnCollaborationRoute: typeof EnCollaborationRoute
+  EnDownloadRoute: typeof EnDownloadRoute
+  EnFeaturesRoute: typeof EnFeaturesRoute
+  EnJejakIbadahRoute: typeof EnJejakIbadahRoute
   EnPartnersRoute: typeof EnPartnersRoute
   EnSupportUsRoute: typeof EnSupportUsRoute
   LaluanCodeRoute: typeof LaluanCodeRoute
@@ -571,11 +662,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/panduan-tren': {
+      id: '/panduan-tren'
+      path: '/panduan-tren'
+      fullPath: '/panduan-tren'
+      preLoaderRoute: typeof PanduanTrenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/muat-turun': {
+      id: '/muat-turun'
+      path: '/muat-turun'
+      fullPath: '/muat-turun'
+      preLoaderRoute: typeof MuatTurunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kolaborasi': {
       id: '/kolaborasi'
       path: '/kolaborasi'
       fullPath: '/kolaborasi'
       preLoaderRoute: typeof KolaborasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jejak-ibadah': {
+      id: '/jejak-ibadah'
+      path: '/jejak-ibadah'
+      fullPath: '/jejak-ibadah'
+      preLoaderRoute: typeof JejakIbadahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/google-groups': {
@@ -597,6 +709,13 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ciri': {
+      id: '/ciri'
+      path: '/ciri'
+      fullPath: '/ciri'
+      preLoaderRoute: typeof CiriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/beta-ios': {
@@ -697,6 +816,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnPartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/jejak-ibadah': {
+      id: '/en_/jejak-ibadah'
+      path: '/en/jejak-ibadah'
+      fullPath: '/en/jejak-ibadah'
+      preLoaderRoute: typeof EnJejakIbadahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/features': {
+      id: '/en_/features'
+      path: '/en/features'
+      fullPath: '/en/features'
+      preLoaderRoute: typeof EnFeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/download': {
+      id: '/en_/download'
+      path: '/en/download'
+      fullPath: '/en/download'
+      preLoaderRoute: typeof EnDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en_/collaboration': {
       id: '/en_/collaboration'
       path: '/en/collaboration'
@@ -781,10 +921,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BetaAndroidRoute: BetaAndroidRoute,
   BetaIosRoute: BetaIosRoute,
+  CiriRoute: CiriRoute,
   DownloadRoute: DownloadRoute,
   EnRoute: EnRoute,
   GoogleGroupsRoute: GoogleGroupsRoute,
+  JejakIbadahRoute: JejakIbadahRoute,
   KolaborasiRoute: KolaborasiRoute,
+  MuatTurunRoute: MuatTurunRoute,
+  PanduanTrenRoute: PanduanTrenRoute,
   PrivacyRoute: PrivacyRoute,
   PrivasiRoute: PrivasiRoute,
   RakanRoute: RakanRoute,
@@ -800,6 +944,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnCollaborationRoute: EnCollaborationRoute,
+  EnDownloadRoute: EnDownloadRoute,
+  EnFeaturesRoute: EnFeaturesRoute,
+  EnJejakIbadahRoute: EnJejakIbadahRoute,
   EnPartnersRoute: EnPartnersRoute,
   EnSupportUsRoute: EnSupportUsRoute,
   LaluanCodeRoute: LaluanCodeRoute,

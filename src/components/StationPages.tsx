@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowDownUp } from 'lucide-react'
+import './rail-detail.css'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import PageLayout from '@/components/PageLayout'
@@ -32,6 +34,10 @@ import {
  * page. Malay copy, calm (BRAND.md). Owner, 9 Dec 2026: masjid and surau; a Masjid section, then a Surau section, each
  * row with a type chip ("mini surau" shows as Surau).
  */
+
+function GuideLink() {
+  return <a className="rg-back" href="/panduan-tren"><ArrowLeft size={18} aria-hidden /> Panduan tren</a>
+}
 
 function LineChip({ line }: { line: LineRef }) {
   return (
@@ -117,13 +123,18 @@ export function StationPageView({
 }) {
   const s = page.station
   const n = page.places.length
-  const masjids = page.places.filter((p) => placeKind(p) === 'masjid')
-  const suraus = page.places.filter((p) => placeKind(p) === 'surau')
+  const [filter, setFilter] = useState('Semua')
+  const places = page.places.filter((p) =>
+    filter === 'Semua' || (filter === 'Solat Jumaat' ? placeHoldsJumaat(p) : placeKind(p) === filter.toLowerCase()),
+  )
+  const masjids = places.filter((p) => placeKind(p) === 'masjid')
+  const suraus = places.filter((p) => placeKind(p) === 'surau')
   return (
     <>
       <Header />
-      <main lang="ms">
+      <main lang="ms" className="rg-detail">
         <Container className="max-w-3xl pt-6 pb-14">
+          <GuideLink />
           {s.lines.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {s.lines.map((l) => (
@@ -142,6 +153,19 @@ export function StationPageView({
 
           <div className="mt-6 grid gap-7">
             <MapEmbed mapKey={mapKey} lat={s.lat} lng={s.lng} name={stationLabel(s)} />
+
+            {n > 1 && (
+              <div className="rg-filter" role="group" aria-label="Tapis tempat solat">
+                {['Semua', 'Solat Jumaat', 'Masjid', 'Surau'].map((label) => (
+                  <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
+                    {label}
+                  </button>
+                ))}
+                <p role="status" className={places.length ? 'sr-only' : ''}>
+                  {places.length ? placeCounts(places) : 'Tiada tempat yang sepadan. Cuba pilihan lain.'}
+                </p>
+              </div>
+            )}
 
             {masjids.length > 0 && (
               <section aria-labelledby="station-masjid">
@@ -215,6 +239,7 @@ export function LinePageBody({ page, wishlist = false }: { page: LinePage; wishl
   return (
     <main lang="ms">
       <Container className="max-w-3xl pt-6 pb-14">
+        <GuideLink />
         <span className="m-tag inline-flex items-center gap-1.5">
           <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: l.colour ?? 'currentColor' }} />
           {lineDisplayName(l.name)}
@@ -230,6 +255,9 @@ export function LinePageBody({ page, wishlist = false }: { page: LinePage; wishl
           </div>
         )}
 
+        <button type="button" className="rg-reverse" hidden aria-pressed="false">
+          <ArrowDownUp size={18} aria-hidden /> Tukar arah
+        </button>
         <ol className="sx-st" style={{ ['--lc' as string]: l.colour ?? 'var(--color-border)' }}>
           {page.stations.map((s) => (
             <li key={s.slug}>
@@ -259,10 +287,24 @@ export function LinePageView({ html }: { html: string | null }) {
   const [body] = useState(
     () => html ?? (typeof document !== 'undefined' ? document.getElementById(LINE_BODY_ID)?.innerHTML : null) ?? '',
   )
+  // The line list is a static island. Move its existing nodes so keyboard order follows the visible direction.
+  const island = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const button = island.current?.querySelector<HTMLButtonElement>('.rg-reverse')
+    const list = island.current?.querySelector<HTMLOListElement>('.sx-st')
+    if (!button || !list || list.children.length < 2) return
+    const reverse = () => {
+      list.append(...Array.from(list.children).reverse())
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'))
+    }
+    button.hidden = false
+    button.addEventListener('click', reverse)
+    return () => button.removeEventListener('click', reverse)
+  }, [body])
   return (
     <>
       <Header />
-      <div id={LINE_BODY_ID} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
+      <div ref={island} id={LINE_BODY_ID} className="rg-detail" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
       <Footer />
     </>
   )

@@ -206,7 +206,7 @@ export default function DevelopmentSupport({ locale, enabled }: { locale: Locale
         <div className="ds-story">
           <div className="ds-copy">
             <p className="ds-label"><Heart aria-hidden="true" />{copy.label}</p>
-            <h1 id="support-title">{copy.title}</h1>
+            <h1 id="support-title" className="jm-display">{copy.title}</h1>
             <p>{copy.intro}</p><p>{copy.purpose}</p>
           </div>
           <img src="/support/support-skyline.svg" alt="" width={560} height={204} decoding="async" />

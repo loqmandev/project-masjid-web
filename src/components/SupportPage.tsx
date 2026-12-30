@@ -13,7 +13,7 @@ export function supportPageHead(locale: Locale) {
 
 export default function SupportPage({ locale, chipEnabled }: { locale: Locale; chipEnabled: boolean }) {
   const copy = t(locale).development
-  return <><Header /><main id="main-content" className="pb-20 sm:pb-28">
+  return <><Header /><main id="main-content" className="jm-interior jm-support pb-20 sm:pb-28">
     <DevelopmentSupport locale={locale} enabled={chipEnabled} />
     <Container>
       <section aria-labelledby="support-facts" className="ds-facts">

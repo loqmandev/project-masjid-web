@@ -34,12 +34,14 @@ it.each(['denied', 'unavailable'])('selects the email when clipboard is %s', asy
   expect(window.getSelection()?.toString()).toBe(SITE.email)
 })
 
-it('places stats before features and collaboration after reviews/media before the ecosystem', () => {
+it('places the app gallery before stats and collaboration after reviews/media before the ecosystem', () => {
   const stats = JSON.parse(readFileSync('src/lib/fixtures/public-stats.json', 'utf8'))
   const container = document.createElement('div')
   container.innerHTML = renderToStaticMarkup(createElement(Homepage, { locale: 'en', stats }))
   const ids = [...container.querySelectorAll('main > section')].map(section => section.id)
-  expect(ids.indexOf('angka')).toBeLessThan(ids.indexOf('ciri'))
+  expect(ids).toContain('angka')
+  expect(ids).toContain('ciri')
+  expect(ids.indexOf('ciri')).toBeLessThan(ids.indexOf('angka'))
   const band = container.querySelector('#kolaborasi')!
   expect(container.querySelector('#ulasan')!.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(band.nextElementSibling?.textContent).toContain(t('en').ecosystem.title)

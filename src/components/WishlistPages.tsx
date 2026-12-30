@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import './rail-detail.css'
 
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
@@ -20,7 +21,7 @@ export function WishlistShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <main className="relative overflow-hidden">
+      <main lang="ms" className="rg-wishlist relative overflow-hidden">
         <Container className="relative max-w-xl py-14 text-center sm:py-20">{children}</Container>
       </main>
       <Footer />
@@ -52,7 +53,7 @@ export function OpenInAppButton({ source, refValue, label }: { source: WishlistS
 
 export function PlaceList({ places, showWalk = false }: { places: WishlistPlace[]; showWalk?: boolean }) {
   return (
-    <ol className="space-y-2 text-left">
+    <ol className="rg-saved-places space-y-2 text-left">
       {places.map((p, i) => {
         const area = placeArea(p)
         return (

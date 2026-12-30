@@ -1,0 +1,148 @@
+/* Secondary pages share the stationery palette and compact display type. */
+.jm-interior {
+  --jm-cream: #fff3d2;
+  --jm-mist: #e1f7f2;
+  --jm-pink: #ffb8c2;
+  --jm-mint: #6fe5d3;
+  overflow-wrap: anywhere;
+}
+.jm-interior .jm-paper {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  background: var(--jm-cream);
+}
+.jm-interior h1.jm-display {
+  font-size: clamp(2rem, 4.1vw, 3.45rem);
+  line-height: 1.06;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+.jm-interior :is(h2, h3) { text-wrap: balance; }
+
+/* Long-form pages include blog posts, help, policies and programme details. */
+.jm-document { background: var(--surface); }
+.jm-document .jm-reading { max-width: 48rem; }
+.jm-document .prose-jm { font-size: clamp(1rem, 1.2vw, 1.09rem); }
+.jm-document .prose-jm :is(h2, h3) { line-height: 1.2; }
+.jm-document .prose-jm li::marker { color: #05605b; }
+.jm-document .prose-jm details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+.jm-document .prose-jm details > summary::-webkit-details-marker { display: none; }
+.jm-document .prose-jm details > summary::after {
+  margin: 0;
+  flex: none;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.jm-document .prose-jm details > p { margin: .75rem 0 .25rem; }
+.jm-document .prose-jm [data-blog-button] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: .8rem 1.35rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+}
+.jm-document .prose-jm [data-blog-button]:hover { background: var(--primary-strong); }
+.jm-document .prose-jm > section:has(> p > time) {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.jm-document .prose-jm > section:has(> p > time) h2 { margin-top: 0; }
+.jm-document .prose-jm time { font-variant-numeric: tabular-nums; }
+
+/* One linked, bilingual postcard. The CTA always opens the real station guide. */
+.jm-partner-grid, .jm-interior.jm-rakan .r-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+.jm-interior.jm-rakan .r-grid { padding: 0; }
+.jm-interior .jm-guide-card,
+.jm-interior.jm-rakan .r-inner a.jm-guide-card {
+  display: grid;
+  width: min(92%, 27rem);
+  margin: auto;
+  padding: clamp(.75rem, 1.4vw, 1rem);
+  border-radius: 1.15rem;
+  border: 2px solid var(--deep);
+  box-shadow: 6px 6px 0 var(--deep);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  transform: rotate(2deg);
+}
+.jm-guide-card img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: .7rem; }
+.jm-guide-lines { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .85rem 0 .6rem; }
+.jm-guide-lines span { padding: .28rem .46rem; border-radius: .42rem; background: var(--jm-pink); font-size: .85rem; }
+.jm-guide-lines span:nth-child(2) { background: var(--jm-mint); }
+.jm-guide-lines span:nth-child(3) { background: var(--accent); margin-right: .25rem; }
+.jm-guide-card b { font-size: clamp(1.1rem, 2.2vw, 1.38rem); }
+.jm-guide-card > span:last-child {
+  margin-top: .6rem;
+  color: #05605b;
+  font-size: .92rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 48rem) {
+  .jm-partner-grid, .jm-interior.jm-rakan .r-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+.jm-interior.jm-rakan .r-wrap {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+.jm-interior.jm-rakan h1 { font-family: var(--font-display); }
+.jm-interior.jm-rakan :is(h2, h3) { font-family: var(--font-sans); letter-spacing: -.025em; }
+.jm-interior.jm-rakan h1 em { color: #05605b; }
+.jm-interior.jm-rakan .jm-campaign-link { display: block; width: fit-content; padding: .75rem 0; }
+.jm-interior.jm-rakan .band { background: var(--jm-mist); }
+.jm-interior.jm-rakan #angka { margin-top: 2rem; }
+.jm-interior.jm-rakan .poster { background: var(--deep); align-self: center; }
+.jm-interior.jm-rakan .poster b { font-size: clamp(1.8rem, 4vw, 3.25rem); color: var(--accent); }
+.jm-interior.jm-rakan .r-grid .btn, .jm-interior.jm-rakan .contact { background: var(--deep); }
+.jm-interior.jm-rakan .contact .btn { background: var(--accent); color: var(--deep); }
+.jm-interior :is([aria-labelledby="vision-heading"], [aria-labelledby="mission-heading"], [aria-labelledby="ways-heading"] article) {
+  background: var(--jm-mist);
+  border-color: transparent;
+}
+.jm-interior :is([aria-labelledby="mission-heading"], [aria-labelledby="ways-heading"] article:nth-child(2)) {
+  background: #ffded8;
+}
+.jm-interior [aria-labelledby="ways-heading"] article:nth-child(3) { background: var(--jm-cream); }
+
+/* Masjid and venue pages retain their own gallery, prayer times and sticky actions. */
+main header span.m-tag { background: #e1f7f2; padding: .42rem .85rem; }
+main header span.m-tag + span.m-tag { background: #fff3d2; }
+main header:has(span.m-tag, .m-btn) h1 {
+  max-width: 28ch;
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+}
+main .m-btn { font-family: var(--font-sans); min-height: 3rem; }
+main .m-gallery .m-count { background: var(--deep); color: var(--deep-foreground); }
+main [aria-label="Prayer spaces"] article { border-radius: 1.5rem; }
+
+/* Preserve the branded QR and the native payment dialog, including focus/disabled states. */
+.jm-support { background: var(--jm-cream); }
+.jm-support .ds-card { border: 0; border-radius: 1.55rem; }
+.jm-support .ds-story h1.jm-display { font-size: clamp(1.8rem, 4.2cqi, 2.95rem); }
+.jm-support :is(.ds-options span, .ds-primary, .ds-total) { font-family: var(--font-sans); }
+.jm-support .ds-options input:checked + span { background: var(--jm-mist); }
+.jm-support .ds-facts {
+  max-width: 50rem;
+  background: var(--surface);
+  border-radius: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+}

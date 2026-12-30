@@ -1,0 +1,153 @@
+/* Percentages follow the original 731 × 542 postcard artboard. */
+.jm-album { position: absolute; inset: 0; color: var(--deep); }
+.jm-album-scene {
+  position: absolute; top: 5%; left: 16%; width: 93%; aspect-ratio: 731 / 542;
+  container-type: inline-size; isolation: isolate; user-select: none;
+  -webkit-user-select: none; touch-action: pan-y pinch-zoom;
+}
+.jm-album[data-ready="true"] .jm-album-scene { cursor: pointer; }
+.jm-album-scene * { pointer-events: none; }
+.jm-album-scene img { display: block; }
+.jm-flight { position: absolute; inset: 0; width: 100%; color: #05605b; }
+.jm-backing {
+  position: absolute; left: 17.8%; top: 15.3%; width: 67.7%; height: 71%;
+  transform-origin: 0 0; transform: rotate(-6.8deg);
+  background: #ffb8c2; border: max(1px,.32cqi) solid; border-radius: 1.25cqi;
+}
+.jm-stack {
+  position: absolute; left: 17.7%; top: 12.6%; width: 69.5%; height: 74.17%;
+  transform: rotate(4deg);
+}
+.jm-arrival, .jm-print, .jm-turn, .jm-face, .jm-reverse, .jm-shadow-window, .jm-shade {
+  position: absolute; inset: 0;
+}
+.jm-print, .jm-reverse {
+  background: #fff; border-radius: 1.1cqi;
+  box-shadow: inset 0 0 0 max(1px,.33cqi) currentColor;
+}
+.jm-arrival {
+  box-shadow: .62cqi .93cqi 0, 0 2cqi 3cqi -.8cqi #052f2e24;
+  border-radius: 1.1cqi;
+}
+.jm-photo {
+  position: absolute; width: 93.7%; height: 80.1%; left: 3.15%; top: 4%;
+  object-fit: cover; border-radius: .4cqi;
+}
+.jm-caption {
+  position: absolute; top: 84%; height: 15.5%; left: 4%; right: 21.3%;
+  display: flex; align-items: center; gap: 1.05cqi; white-space: nowrap;
+  line-height: 1; font-family: var(--font-display); font-size: 2.42cqi;
+}
+.jm-caption b { font-weight: 950; letter-spacing: -.028em; }
+.jm-caption svg { flex: none; width: 3.1cqi; height: 3.1cqi; color: #05605b; }
+.jm-caption span { margin-left: auto; font-size: 2.08cqi; font-weight: 650; color: #47615c; }
+.jm-print[data-mosque="mizan"] .jm-caption b { font-size: 2.18cqi; }
+.jm-tape {
+  position: absolute; width: 22%; height: 7.2%; left: 41.95%; top: 8.3%;
+  transform: rotate(-3deg); background: repeating-linear-gradient(94deg,#ffdb5e 0 1.35cqi,#f1c141 1.38cqi 1.5cqi);
+  clip-path: polygon(0 0,100% 0,97% 18%,100% 37%,97% 53%,100% 68%,97% 84%,100% 100%,0 100%,3% 82%,0 65%,3% 49%,0 32%,3% 14%);
+}
+.jm-postmark {
+  position: absolute; width: 22%; left: 72.75%; top: 64.8%; aspect-ratio: 1;
+}
+.jm-postmark img { width: 100%; position: relative; }
+.jm-ink { position: absolute; width: 94%; left: -10%; top: 52%; transform: rotate(8deg); }
+.jm-postmark i {
+  position: absolute; width: 15%; aspect-ratio: 1; left: 43%; top: 43%;
+  clip-path: polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,38% 64%,0 50%,38% 36%);
+  background: var(--deep); opacity: 0; --x: 260%; --y: -370%;
+}
+.jm-postmark i:nth-of-type(2) { --x: 450%; --y: -120%; background: var(--accent); }
+.jm-postmark i:nth-of-type(3) { --x: -420%; --y: 90%; background: #00a9a5; }
+.jm-postmark i:nth-of-type(4) { --x: -280%; --y: 360%; }
+/* The stamp, crease and backing move independently. No painted animation loop. */
+.jm-turn { z-index: 1; clip-path: inset(-35% -5% -8% -20%); }
+.jm-reverse {
+  overflow: hidden; transform-origin: 0 0; clip-path: inset(0 0 0 100%);
+  background: linear-gradient(115deg,#fff9e5,#fffdf6 68%,#e1dcca);
+  box-shadow: inset 0 0 0 .26cqi currentColor;
+}
+.jm-reverse span {
+  position: absolute; inset: 4%; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg,#ffb8c2 0 1.8cqi,transparent 1.8cqi 3cqi,#61b8ad 3cqi 4.8cqi,transparent 4.8cqi 6cqi);
+}
+.jm-reverse span::before { content: ''; position: absolute; inset: .9cqi; background: #f6f0db; }
+.jm-reverse img { width: 31%; opacity: .42; transform: scaleX(-1) rotate(-17deg); }
+.jm-shadow-window { overflow: hidden; border-radius: 1.1cqi; }
+.jm-shade {
+  opacity: 0; transform-origin: 0 0;
+  background: linear-gradient(90deg, transparent 30%, #614d2626 44%, #ffffff85 49.6%, #052f2e4f 50%, #052f2e15 59%, transparent 71%);
+}
+.jm-album-controls {
+  position: absolute; top: calc(97% - 9px); left: 55%; transform: translateX(-50%);
+  display: flex; align-items: center; width: max-content; visibility: hidden;
+}
+.jm-album[data-ready="true"] .jm-album-controls { visibility: visible; }
+.jm-album-controls button {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 50%;
+  color: var(--deep); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.jm-album-controls button:active { background: #052f2e12; }
+.jm-album-controls button svg { width: 19px; height: 19px; stroke-width: 2.8; }
+.jm-album-controls button:last-child { position: relative; }
+.jm-album-controls button:last-child::before {
+  content: ''; position: absolute; width: 1px; height: 14px; left: 0; background: #052f2e40;
+}
+.jm-album-controls button:last-child svg { width: 14px; height: 14px; fill: currentColor; }
+.jm-album-ticks { display: flex; align-items: center; gap: 6px; }
+.jm-album-ticks span { overflow: hidden; width: 6px; height: 6px; border-radius: 6px; background: #052f2e42; }
+.jm-album-ticks [data-current="true"] { width: 26px; background: var(--deep); }
+.jm-album-ticks [data-current="true"]::after { content: ''; background: var(--accent); display: block; height: 100%; transform: scaleX(0); transform-origin: left; }
+@media (hover:hover) {
+  .jm-album-controls button:hover { background: #052f2e0d; }
+}
+@media (max-width:760px) {
+  .jm-album-controls { left: 50%; }
+  .jm-hero-inner:has(.jm-album) { padding-bottom: 27px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion="on"] .jm-album[data-playing="true"] [data-current="true"]::after { animation: jm-countdown var(--album-hold) linear forwards; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-arrival { animation: jm-develop calc(var(--album-turn) * .885) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-tape { animation: jm-retape calc(var(--album-turn) * .905) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-backing { animation: jm-fan calc(var(--album-turn) * .865) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-postmark img { animation: jm-stamp calc(var(--album-turn) * .95) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-postmark i { animation: jm-spark calc(var(--album-turn) * .29) calc(var(--album-turn) * .69) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-ink { animation: jm-ink calc(var(--album-turn) * .815) both; }
+  html[data-motion="on"] .jm-album[data-turn="true"] .jm-flight { animation: jm-trace calc(var(--album-turn) * .95) ease-out; }
+}
+@keyframes jm-countdown { to { transform: scaleX(1); } }
+@keyframes jm-develop {
+  0%, 18% { transform: translate(-3%,2%) rotate(-5deg) scale(.966); }
+  66% { transform: translate(.3%,-.8%) rotate(1.8deg) scale(1.013); }
+  83% { transform: rotate(-.65deg) scale(.993); }
+  100% { transform: none; }
+}
+@keyframes jm-fan {
+  0%, 100% { transform: rotate(-6.8deg); }
+  37% { transform: translate(-1.5%,3%) rotate(-11deg); }
+  74% { transform: rotate(-5.85deg); }
+}
+@keyframes jm-retape {
+  0%,100% { transform: rotate(-3deg); }
+  23% { transform: translate(4%,-76%) rotate(7deg) scale(1.07); }
+  55% { transform: translate(-5%,-93%) rotate(-12deg) scale(1.06); }
+  78% { transform: translateY(7%) rotate(-4deg); }
+  88% { transform: translateY(-6%) rotate(-2deg); }
+}
+@keyframes jm-stamp {
+  0%,100% { transform: scale(1); }
+  20% { transform: translate(5%,-8%) rotate(16deg) scale(1.12); }
+  43% { transform: translate(5%,-14%) rotate(-26deg) scale(.82); }
+  64% { transform: translate(-6%,-12%) rotate(-7deg) scale(1.3); }
+  74% { transform: scale(.89); }
+  83% { transform: rotate(3deg) scale(1.06); }
+  92% { transform: rotate(-1deg) scale(.98); }
+}
+@keyframes jm-spark {
+  0% { transform: translate(calc(var(--x) * .5),calc(var(--y) * .5)) scale(.2); opacity: 0; }
+  24% { opacity: 1; }
+  54% { transform: translate(var(--x),var(--y)) rotate(42deg) scale(1); opacity: 1; }
+  100% { transform: translate(calc(var(--x) * 1.2),calc(var(--y) * 1.2)) rotate(75deg) scale(.2); opacity: 0; }
+}
+@keyframes jm-ink { 0%,83% {opacity:0} 93%,100% {opacity:1} }
+@keyframes jm-trace { to { stroke-dashoffset: -84; } }

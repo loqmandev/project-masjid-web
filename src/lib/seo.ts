@@ -25,7 +25,7 @@ export function seo({
   title,
   description = SITE.description,
   path = '/',
-  image = SITE.ogImage,
+  image,
   noindex = false,
   type = 'website',
   socialTitle,
@@ -39,7 +39,17 @@ export function seo({
     : `${SITE.name}: ${SITE.tagline}`
   const cardTitle = socialTitle ?? fullTitle
   const canonical = absoluteUrl(path)
-  const imageUrl = absoluteUrl(image)
+  const english = alternates
+    ? canonical === absoluteUrl(alternates.en)
+    : /^\/(?:en(?:\/|$)|privacy$|support$)/.test(path)
+  const artwork = image ?? (english ? SITE.ogImageEn : SITE.ogImage)
+  const imageUrl = absoluteUrl(artwork)
+  const isPassport = artwork === SITE.ogImage || artwork === SITE.ogImageEn
+  const imageAlt = artwork === SITE.ogImage
+    ? 'Pasport Masjid? Cari masjid berdekatan. Kumpul cop digital. Foto Masjid Wilayah Persekutuan dan pasport Jejak Masjid.'
+    : artwork === SITE.ogImageEn
+      ? 'A mosque passport? Find a mosque nearby. Collect digital stamps. A photo of Masjid Wilayah Persekutuan and the Jejak Masjid passport.'
+      : title ?? SITE.name
 
   const meta: Array<Record<string, string>> = [
     { title: fullTitle },
@@ -58,18 +68,20 @@ export function seo({
     { property: 'og:description', content: description },
     { property: 'og:url', content: canonical },
     { property: 'og:image', content: imageUrl },
-    ...(image === SITE.ogImage
+    ...(isPassport
       ? [
+          { property: 'og:image:type', content: 'image/png' },
           { property: 'og:image:width', content: '1200' },
           { property: 'og:image:height', content: '630' },
         ]
       : []),
-    { property: 'og:image:alt', content: `${SITE.name}: ${SITE.tagline}` },
+    { property: 'og:image:alt', content: imageAlt },
 
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: cardTitle },
     { name: 'twitter:description', content: description },
     { name: 'twitter:image', content: imageUrl },
+    { name: 'twitter:image:alt', content: imageAlt },
   ]
 
   return {

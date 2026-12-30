@@ -48,3 +48,15 @@ export function Wordmark({
     />
   )
 }
+
+/** Horizontal signature from the v0.1 identity kit, also used on compact screens. */
+export function Signature({ dark = false }: { dark?: boolean }) {
+  return <img
+    className="jm-signature"
+    src={dark ? '/revamp/logo-light.svg' : '/revamp/logo.svg'}
+    alt="Jejak Masjid"
+    loading={dark ? 'lazy' : 'eager'}
+    decoding="async"
+    width={408} height={100}
+  />
+}

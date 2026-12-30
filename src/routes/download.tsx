@@ -2,10 +2,12 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/site'
 
-const FALLBACK_URL = '/'
+const FALLBACK_URL = '/muat-turun'
 
 const getRedirectUrl = createServerFn({ method: 'GET' })
-  .handler(async ({ request }) => {
+  .handler(async () => {
+    const { getRequest } = await import('@tanstack/react-start/server')
+    const request = getRequest()
     const userAgent = request.headers.get('user-agent') || ''
 
     if (/iPad|iPhone|iPod/.test(userAgent)) {

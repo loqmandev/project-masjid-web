@@ -75,13 +75,19 @@ describe('masjid search and browse removal', () => {
     expect(renderToStaticMarkup(createElement(Header))).not.toMatch(REMOVED)
   })
 
-  it('keeps the homepage hero within four text elements', () => {
+  it('keeps the homepage hero focused on the app with no directory search', () => {
     for (const locale of ['ms', 'en'] as const) {
       const html = renderToStaticMarkup(createElement(Hero, { locale }))
-      const copy = html.slice(html.indexOf('class="hero-copy"'), html.indexOf('class="art-pane"'))
-      // h1, supporting paragraph and the two store badge links: four, with no search link.
-      expect(copy).not.toContain('hero-discovery')
-      expect(copy.match(/<(h1|p|a)\b/g)).toHaveLength(4)
+      const copy = html.slice(html.indexOf('class="jm-hero-copy"'), html.indexOf('class="jm-hero-media"'))
+      expect(copy).not.toMatch(REMOVED)
+      expect(copy).not.toMatch(/hero-discovery|<form|<input/)
+      expect(copy.match(/<h1\b/g)).toHaveLength(1)
+      expect(copy.match(/class="jm-lead"/g)).toHaveLength(1)
+      expect(hrefs(copy.slice(copy.indexOf('</h1>')))).toEqual([
+        locale === 'ms' ? '/muat-turun' : '/en/download',
+        '#ciri',
+        expect.stringMatching(/^https:\/\/apps\.apple\.com\//),
+      ])
     }
   })
 })

@@ -25,32 +25,28 @@ export default function PageLayout({
   return (
     <>
       <Header />
-      <main id="main-content">
-        <header className="on-deep bg-deep py-16 sm:py-20">
-          <Container className="max-w-3xl text-center">
-            <span
-              aria-hidden
-              className="mx-auto mb-6 block h-[5px] w-16 rounded-full bg-accent"
-            />
+      <main id="main-content" className="jm-interior jm-document">
+        <header className="jm-paper">
+          <Container className="jm-reading">
             {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
-            <h1 className="text-3xl leading-tight text-deep-foreground sm:text-5xl">
+            <h1 className="jm-display">
               {title}
             </h1>
             {intro ? (
-              <p className="mx-auto mt-5 max-w-xl leading-relaxed text-deep-muted">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed">
                 {intro}
               </p>
             ) : null}
             {actions}
             {updated ? (
-              <p className="mt-6 text-sm text-deep-muted">
+              <p className="mt-6 text-sm text-muted-foreground">
                 {updatedLabel}: {updated}
               </p>
             ) : null}
           </Container>
         </header>
 
-        <Container className="max-w-3xl py-14 sm:py-20">
+        <Container className="jm-reading py-10 sm:py-16">
           <article className="prose-jm">{children}</article>
         </Container>
       </main>

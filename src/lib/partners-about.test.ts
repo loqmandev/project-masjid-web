@@ -30,13 +30,10 @@ describe('footer operator line', () => {
 })
 
 describe('home page text bugs', () => {
-  it('never runs the Maghrib time into the streak number ("7:0712")', () => {
-    const html = renderToStaticMarkup(createElement(Hero, { locale: 'en' }))
-    const plain = text(html)
-    expect(plain).not.toContain('7:0712')
-    expect(plain).toContain('Maghrib 7:07 12')
-    // No letter or digit glued to a different kind inside the decorative widgets (names vs times).
-    expect(plain).not.toMatch(/[A-Za-z]\d/)
+  it('keeps the app introduction separate from widget examples', () => {
+    const plain = text(renderToStaticMarkup(createElement(Hero, { locale: 'en' })))
+    expect(plain).toContain('FIND A MOSQUE NEAR YOU.')
+    expect(plain).not.toMatch(/7:07|1:12:40/)
   })
   it('keeps decorative line codes out of the blog teaser text ("KJKGPYAGSPMRKBKD")', () => {
     for (const locale of ['ms', 'en'] as const) {

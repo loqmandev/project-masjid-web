@@ -50,7 +50,7 @@ src/
     [.]well-known.apple-app-site-association.ts   # iOS Universal Links (fail-closed)
     [.]well-known.assetlinks[.]json.ts            # Android App Links (fail-closed)
   components/
-    Header · Hero · TrustStrip · PublicStats · Features · Reviews · Media
+    Header · Hero · Features · AppHighlights · PublicStats · Reviews · Media
     CollaborationBand · Ecosystem · Faq · Cta · Footer
     Homepage · Collaboration · CollaborationContact # Localized pages and shared email/WhatsApp block
     PageLayout.tsx    # Header + title band + .prose-jm article + Footer
@@ -72,10 +72,10 @@ src/
     app-association.ts # AASA + assetlinks builders, var parsing, 404 response
     worker-env.ts     # Reads Worker vars via a dynamic `cloudflare:workers` import
   start.ts            # Request middleware: homepage HTML edge cache (`/`, `/en`)
-  hero.css            # Widget hero styles + float (imported by Hero.tsx)
+  hero.css            # Homepage, app highlights and marketing layouts
   styles.css          # Light-only brand tokens, .on-deep / .eyebrow / .path-rule / .prose-jm
 public/
-  screens/*.webp      # Real screenshots (480 / `@2x` 720 / `-320` px); the bento excludes unreleased 05-facilities
+  screens/features/   # App captures, paired with localized descriptions in lib/feature-gallery.ts
   logo.png · og-image.png · icon-*.png · apple-touch-icon.png · favicon.ico
                       # all derived from project-masjid-mobile/assets/images/icon.png
   sitemap-pages.xml · robots.txt · manifest.json · _headers
@@ -100,10 +100,12 @@ utilities without being asked.
 IntersectionObserver, never a scroll listener. Everything animated is gated behind
 `html[data-motion="on"]`, set by `MOTION_INIT` in `__root.tsx` only when JS runs and the
 visitor has not asked for reduced motion, so the page always renders complete and static
-otherwise. Animate only `transform` and `opacity`. The homepage hero follows the same rule (widget float, see "Widget hero" below).
+otherwise. The homepage album uses a mirrored paper fold, two complementary clip paths
+and a postmark. It starts with Wilayah and pauses on manual input or when out of view.
+Keep matching captions, crops and Wikimedia source filenames in `src/lib/album-photos.ts`.
 
-**Layout rhythm.** Max 1 section eyebrow per 3 sections, max 4 text elements in the hero, and
-no more than 2 consecutive image-and-text split rows. The feature bento is asymmetric; its map tile spans two rows on desktop.
+**Layout rhythm.** Keep the hero focused on the app, with download and feature links.
+The mobile gallery shows the next card at the right edge. Desktop shows three cards.
 
 **Server Functions**: `createServerFn` from `@tanstack/react-start`. See `src/routes/download.tsx`.
 
@@ -269,8 +271,8 @@ The contribution page is `/sokong` (BM) and `/en/support-us` (EN): `SupportPage`
 footer and a homepage banner. The banner keeps `id="sokong"` because `/#sokong` was shared before the page existed.
 `/support` is app help, not contributions. CHIP purchases are created by `/api/development-support`.
 
-The homepage order is hero → trust → optional numbers → features → reviews → media →
-collaboration → ecosystem → FAQ → download. Collaboration is a deep-teal band with three
+The homepage order is hero → feature gallery → widgets → Wrapped → optional numbers →
+reviews, media and blog → collaboration, ecosystem and support → FAQ → download. Collaboration is a deep-teal band with three
 modest invitation cards (organisations/NGOs, brands/sponsors, media/researchers). It has a
 top-level desktop/mobile nav link and stays in Products. `CollaborationContact` shows
 `SITE.email` as selectable text, provides clipboard copy with text-selection fallback,
@@ -296,8 +298,8 @@ Host evidence lives in `../.hermes/reviews/website-revamp/` relative to the proj
 `mock-stats.mjs [port] [200|404|503|invalid|timeout]` serves the synthetic fixture on loopback
 and proxies nothing. Start only the built local Worker using
 `npx wrangler dev -c dist/server/wrangler.json --local --var JM_API_BASE:http://127.0.0.1:8799`.
-The hero is checked by `check-widget-hero.mjs` in the same directory (the motion groups of
-`check-hero.mjs` describe the removed animation and are obsolete; its stats groups still apply).
+Use the homepage and feature-gallery tests for the redesigned hero and gallery.
+The previous hero motion checks are obsolete. The stats groups still apply.
 Run `STATS_EXPECT=present ONLY=stats node check-hero.mjs <local-worker-url>` with the 200 mock;
 use `STATS_EXPECT=absent` and another mock port/base for 404/failure checks to avoid a cached
 success. Optional `STATS_ABSENT_BASE` checks a second local Worker in the same run.
@@ -350,35 +352,20 @@ the future deploy operator must preserve the pilot setting. This change does not
 
 ### Homepage revamp (phase 1, local implementation 2026-10-26)
 
-Normative contract: `SPEC_website-revamp.md` (its H8 hero requirements are superseded by the
-widget hero below).
+**App landing page (December 2026).** The approved site uses a cream background, teal type,
+a photographic postcard and the map screen. Keep the header and H1 server-rendered.
+`BrandTitle` pairs outlined headline artwork in `public/revamp/titles.svg` with accessible
+text. Update both for copy changes. The original designer illustrations are still pending.
 
-**Widget hero (owner 2026-10-29, performance; replaces the static city-painting hero): deep-teal band, no hero image, no hero script.**
-The city painting (the LCP image, 70–190 KB, LCP 3.1–3.6 s) is gone, with its preload, sprites, route lines, floating
-phone, "Ilustrasi dijana AI" tag, `lib/hero-art.ts`, all of `public/hero/` and the footer AI-illustration disclosure
-(`footer.disclosure`, `hero.caption/city/phone/destinations` in both dictionaries). `Hero.tsx` is a plain server component:
-the `.on-deep` section (`#003130`) with a faint khatam pattern (inline SVG `<pattern>`, ivory stroke, 7 % opacity), the H1
-(spans, one block with `text-wrap: balance`), the supporting line, the two store badges, and three **decorative
-(`aria-hidden`) HTML/CSS widgets** that reproduce the app's home-screen widgets (sketch 104/109 B): Today (medium: "Next ·
-Maghrib 7:07", flame chip 12, countdown, five-stop day timeline), Prayer Times (small: "☾ Kuala Lumpur", Maghrib pill) and
-Streak (small: gold flame, 12, "✓ Done today"). Widget text stays **English** in both languages and the values are fixed
-samples. Desktop (>= 860 px): copy left, widgets right (Today top, Prayer Times lower-left, Streak lower-right); below that:
-Today on top, the two small widgets side by side, stage <= 480 px wide.
-- **LCP is the H1.** Keep the H1 one block (display:block spans make each line a separate LCP candidate and the supporting
-  paragraph wins) and keep the supporting paragraph's text area smaller than the H1's (phones: `.9rem`, `max-width: 36ch`).
-  Verify with Lighthouse after any hero edit (`largest-contentful-paint-element`).
-- **Motion.** The widgets float (`translateY` +-8 px, 5.5 s, staggered, fixed rotation from `--r`) only under
-  `html[data-motion="on"]`; `prefers-reduced-motion` and no-JS show the complete resting frame. Only `transform`; no
-  `opacity: 0` start, no JS. `src/lib/hero-widgets.test.ts` fails if another `@keyframes`, a gradient, `hero-motion`, a
-  `<picture>`, a hero image or `public/hero` comes back.
-- **Palette.** Gold only inside the white widgets (flame, checked-in dots); text accents inside widgets use `#007a77`
-  (brand teal `#00A9A5` is not text on light surfaces; rings and the timeline line keep brand teal).
-- **Logo bytes.** `Wordmark` (header and footer lockups) is `loading="lazy" decoding="async"`: the header lockup is
-  `display:none` on phones (never fetched) and the footer one is below the fold, so React emits no preload for them and the
-  homepage head carries no image preload at all. `LogoMark` (symbol) stays eager.
-- **Evidence.** `.hermes/reviews/widget-hero/BUILD-web.md` and `check-widget-hero.mjs` (host check, replaces
-  `check-static-hero.mjs`) in `.hermes/reviews/website-revamp/`. The bento keeps its own screenshots (`public/screens/`).
-- **Do not reintroduce** a hero image, canvas or script animation without the owner.
+- Keep discovery, prayer times and visit recording ahead of the rail guide. For the gallery,
+  pair each capture with its own feature explanation and crop in `src/lib/feature-gallery.ts`.
+  Keep sample data in the labelled examples section. The prayer widget is a static example.
+- `/ciri` and `/en/features` show the full gallery. `/panduan-tren` searches the station
+  catalogue. `/jejak-ibadah` and `/en/jejak-ibadah` explain the in-app interest form.
+- `/muat-turun` and `/en/download` show both stores. Preserve the existing `/download` link
+  for clients that expect automatic platform detection.
+- Check mobile swipes, keyboard navigation, close and focus return, language switching and
+  store destinations when changing these routes. Test gallery links with JS disabled too.
 
 **Homepage HTML edge cache.** `src/start.ts` registers a request middleware (`createStart`
 `requestMiddleware`) that serves `GET /` and `GET /en` (exact path, no query string, no `Range`) from
